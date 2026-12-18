@@ -5,7 +5,9 @@ name: Update live A380 data
 # which the static site reads same-origin.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # Offset from :00/:10/:20 — GitHub delays/skips scheduled runs most at
+    # round minutes under load.
+    - cron: '3,13,23,33,43,53 * * * *'
   workflow_dispatch:
 
 permissions:
