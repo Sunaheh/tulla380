@@ -240,7 +240,7 @@ const RUNWAYS = {
 const SPOTS = [
   { key:"sunbury",    name:"Sunbury Road viewing area", forText:"RWY 16 arrivals · 34 departures", lat:-37.6437, lon:144.8332,
     maps:"https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" },
-  { key:"operations", name:"Operations Road",           forText:"RWY 27 arrivals · 09 departures", lat:-37.6897, lon:144.8591,
+  { key:"operations", name:"Operations Road",           forText:"RWY 34 arrivals · 16 departures", lat:-37.6908, lon:144.8444,
     maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" },
   { key:"oaklands",   name:"Oaklands Road / Living Legends", forText:"RWY 34 departures · 16 arrivals overhead", lat:-37.6390, lon:144.8422,
     maps:"https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" }
@@ -493,9 +493,11 @@ function renderTimetable(items, next){
 }
 
 let map = null, tileLayer = null, spotMarkers = {}, runwayLines = {};
+// Actual runway thresholds (OurAirports / AIP), so the lines sit on the
+// runways drawn in the map tiles.
 const RUNWAY_LINES = {
-  "1634": [[-37.6579,144.8362],[-37.6887,144.8504]],
-  "0927": [[-37.6733,144.8303],[-37.6733,144.8563]]
+  "1634": [[-37.65320,144.83501],[-37.68580,144.84100]],
+  "0927": [[-37.66074,144.82226],[-37.66230,144.84801]]
 };
 function tileUrl(){
   // CARTO's keyless basemaps now demand an API key; use OSM tiles directly
