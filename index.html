@@ -1,1597 +1,673 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en-AU">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#000000">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>Tulla380 — YMML A380 Radar</title>
-    <meta name="description" content="Live A380 arrivals and departures at Melbourne Airport (Tullamarine), with runway and spotting info.">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Space Grotesk', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
-                    },
-                    colors: {
-                        canvas: '#000000',
-                        card: '#111317',
-                        elevated: '#181B20',
-                        borderLine: '#2A2E37',
-                        inkPrimary: '#F4F4F6',
-                        inkSecondary: '#9CA3AF',
-                        avOrange: '#FF5A1F',
-                        avEmerald: '#10B981',
-                        avSky: '#38BDF8',
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        html {
-            font-size: 16px;
-            overscroll-behavior-y: contain;
-        }
-        body {
-            background-color: #000000;
-            color: #F4F4F6;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            overscroll-behavior-y: contain;
-        }
-        .tabular {
-            font-variant-numeric: tabular-nums;
-        }
-        .card-surface {
-            background-color: #111317;
-            border: 1.5px solid #2A2E37;
-            border-radius: 12px;
-        }
-        .airfield-grid {
-            background-image: 
-                linear-gradient(to right, rgba(42, 46, 55, 0.35) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(42, 46, 55, 0.35) 1px, transparent 1px);
-            background-size: 22px 22px;
-        }
-        @keyframes windPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.72; }
-        }
-        .wind-arrow-anim {
-            animation: windPulse 2.4s ease-in-out infinite;
-        }
-        @keyframes spotPulseRing {
-            0% {
-                transform: scale(0.85);
-                opacity: 0.9;
-            }
-            70% {
-                transform: scale(2.1);
-                opacity: 0;
-            }
-            100% {
-                transform: scale(2.1);
-                opacity: 0;
-            }
-        }
-        .spot-pulse-ring {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: spotPulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-        }
-        #ptr-drawer {
-            transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-        }
-        #ptr-drawer.ptr-dragging {
-            transition: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tulla380 — A380s at Tullamarine</title>
+<meta name="description" content="Live A380 arrivals and departures at Melbourne Airport (Tullamarine), with runway and spotting info.">
+<meta name="theme-color" content="#141210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf8f3; --ink:#1a1714; --muted:#6f6a61; --faint:#a39c90;
+    --rule:#e3ddd2; --accent:#d94f16; --good:#177245;
+    --ek:#c8102e; --sq:#9a7b2d;
+  }
+  [data-theme="dark"]{
+    --paper:#141210; --ink:#f2ede4; --muted:#a49c8f; --faint:#6b655b;
+    --rule:#2c2822; --accent:#ff6a2b; --good:#3fb97a;
+    --ek:#e33; --sq:#c9a44a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-feature-settings:"tnum" 1,"cv05" 1;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:640px; margin:0 auto; padding:26px 22px 56px}
+  a{color:inherit}
+  button{font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer}
+
+  .mast{display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
+        border-bottom:3px solid var(--ink); padding-bottom:12px}
+  .logo{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1}
+  .logo em{font-style:normal; color:var(--accent)}
+  .logo-sub{font-size:12.5px; color:var(--muted); margin-top:5px}
+  .mast-meta{text-align:right; font-size:12.5px; color:var(--muted); line-height:1.65; white-space:nowrap}
+  .mast-meta .clock{color:var(--ink); font-weight:600}
+  .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--faint); margin-right:5px; vertical-align:1px}
+  .dot.live{background:var(--good)}
+  .dot.stale{background:var(--accent)}
+
+  .kicker{font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+          color:var(--muted); margin:30px 0 8px}
+  .hero-flight{font-size:clamp(54px,15vw,76px); font-weight:800; letter-spacing:-.035em; line-height:.98}
+  .hero-flight .airline{font-size:.34em; font-weight:600; letter-spacing:-.01em; color:var(--muted); margin-left:.35em}
+  .hero-route{font-size:18px; margin-top:10px}
+  .hero-route b{font-weight:700}
+  .hero-route .arrow{color:var(--accent); font-weight:700; padding:0 2px}
+  .hero-route .reg{color:var(--muted); font-size:15px}
+  .countdown{font-size:clamp(42px,12vw,58px); font-weight:700; letter-spacing:-.03em;
+             line-height:1.05; margin-top:22px; font-variant-numeric:tabular-nums}
+  .countdown small{display:block; font-size:13px; font-weight:600; letter-spacing:.02em;
+                   color:var(--muted); margin-top:4px}
+  .sentence{font-size:16.5px; line-height:1.6; margin:16px 0 0; max-width:36ch}
+  .sentence b{font-weight:700}
+  .sentence .late{color:var(--accent); font-weight:700}
+  .hero-links{margin-top:18px; font-size:14px; font-weight:600}
+  .hero-links a{text-decoration:none; border-bottom:2px solid var(--rule); padding-bottom:2px; margin-right:22px}
+  .hero-links a:active{border-color:var(--accent)}
+
+  section{margin-top:38px}
+  .sec-head{display:flex; justify-content:space-between; align-items:baseline;
+            border-top:1px solid var(--ink); padding-top:14px; margin-bottom:6px}
+  .sec-head h2{font-size:17px; font-weight:800; letter-spacing:-.01em; margin:0}
+  .sec-head span{font-size:12.5px; color:var(--muted)}
+
+  .row{display:flex; align-items:baseline; gap:14px; width:100%; text-align:left;
+       padding:14px 0 14px 14px; border-bottom:1px solid var(--rule); position:relative}
+  .row.next::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; background:var(--accent)}
+  .row.past{opacity:.38}
+  .row .time{font-size:18px; font-weight:700; width:56px; flex:none; font-variant-numeric:tabular-nums}
+  .row .what{flex:1; min-width:0}
+  .row .flight{font-size:16px; font-weight:700}
+  .tick{display:inline-block; width:8px; height:8px; margin-right:8px; vertical-align:1px}
+  .tick.ek{background:var(--ek)} .tick.sq{background:var(--sq)} .tick.other{background:var(--faint)}
+  .row .route{font-size:13.5px; color:var(--muted); margin-top:2px}
+  .row .status{text-align:right; flex:none; font-size:13.5px}
+  .row .status .late{color:var(--accent); font-weight:700}
+  .row .status .good{color:var(--good); font-weight:600}
+  .row .status .sub{color:var(--muted); font-size:12.5px; margin-top:2px; font-variant-numeric:tabular-nums}
+  .detail{padding:2px 0 18px 70px; border-bottom:1px solid var(--rule);
+          font-size:14px; line-height:1.65; color:var(--muted)}
+  .detail b{color:var(--ink); font-weight:600}
+  .detail .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px}
+  .detail a{font-weight:600; color:var(--ink); text-decoration:none;
+            border-bottom:2px solid var(--rule); padding-bottom:1px; margin-right:20px}
+  .detail .del{color:var(--accent); font-weight:600; margin-top:8px; display:inline-block}
+
+  .wind{font-size:16px; line-height:1.65; margin:10px 0 0; max-width:42ch}
+  .wind b{font-weight:700}
+  figure{margin:22px 0 0}
+  figure svg{width:100%; height:auto; display:block}
+  figcaption{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+  .rwy-pick{font-size:13.5px; color:var(--muted); margin-top:16px}
+  .rwy-pick button{font-weight:600; color:var(--muted); padding:6px 2px; margin-right:14px;
+                   border-bottom:2px solid transparent}
+  .rwy-pick button.on{color:var(--ink); border-color:var(--accent)}
+  .spots{margin-top:8px}
+  .spot{display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+        padding:14px 0; border-bottom:1px solid var(--rule); text-decoration:none}
+  .spot .name{font-size:15.5px; font-weight:600}
+  .spot .name .best{color:var(--accent); font-weight:700}
+  .spot .for{font-size:13px; color:var(--muted); text-align:right; flex:none}
+
+  footer{margin-top:44px; border-top:1px solid var(--ink); padding-top:16px;
+         font-size:13px; line-height:1.7; color:var(--muted)}
+  footer a{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:1px solid var(--rule)}
+  .foot-actions{margin-top:14px; font-size:14px; font-weight:600; color:var(--ink)}
+  .foot-actions button{margin-right:24px; padding:6px 0; border-bottom:2px solid var(--rule)}
+  #editor{display:none; margin-top:20px}
+  #editor.open{display:block}
+  #editor label{display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin:14px 0 4px}
+  #editor input,#editor select{width:100%; font:inherit; font-size:16px; color:var(--ink);
+    background:transparent; border:none; border-bottom:1.5px solid var(--rule);
+    padding:8px 0; border-radius:0; outline:none}
+  #editor input:focus,#editor select:focus{border-color:var(--accent)}
+  #editor .cols{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  #editor .save{margin-top:20px; font-weight:700; color:var(--accent); font-size:15px}
+  #editor .reset{margin-top:20px; margin-left:24px; font-weight:600; color:var(--muted); font-size:14px}
+</style>
 </head>
-<body class="bg-canvas text-inkPrimary font-display antialiased min-h-screen pb-14 selection:bg-avOrange/30 selection:text-white">
-    <!-- PULL-DOWN-TO-REFRESH TOP DRAWER -->
-    <div id="ptr-drawer" style="height: 0px; opacity: 0;" class="w-full overflow-hidden bg-elevated border-b border-avOrange/40 flex items-center justify-center">
-        <div class="max-w-[560px] w-full px-4 flex items-center justify-center gap-2.5">
-            <svg id="ptr-icon" class="w-5 h-5 text-avOrange transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-            <span id="ptr-label" class="font-mono text-[13px] font-bold uppercase tracking-wider text-avOrange">
-                PULL TO REFRESH RADAR
-            </span>
-        </div>
+<body>
+<main>
+  <header class="mast">
+    <div>
+      <div class="logo">Tulla<em>380</em></div>
+      <div class="logo-sub">A380s at Tullamarine</div>
     </div>
-    <main id="app-main" class="max-w-[560px] mx-auto px-4 pt-4 space-y-4">
-        <!-- 1. TOP HUD HEADER BAR -->
-        <header class="card-surface p-4 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-3 h-3 rounded-full bg-avOrange shrink-0"></span>
-                    <h1 class="font-display font-bold text-[22px] sm:text-[24px] leading-tight tracking-tight text-inkPrimary truncate">
-                        TULLA380
-                    </h1>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 mt-2">
-                    <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-canvas border border-borderLine font-mono text-[12px] font-semibold text-inkSecondary tabular">
-                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-avOrange"></span>
-                        <span id="sync-text">SYNCING...</span>
-                    </span>
-                    <span id="adsb-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-canvas border border-borderLine font-mono text-[12px] font-semibold text-inkSecondary tabular">
-                        <span id="adsb-dot" class="w-2 h-2 rounded-full bg-avSky"></span>
-                        <span id="adsb-text">ADS-B 250NM</span>
-                    </span>
-                </div>
-            </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="text-right">
-                    <div id="mel-clock" class="font-mono text-[20px] sm:text-[22px] font-bold text-inkPrimary tabular leading-none">
-                        --:--:--
-                    </div>
-                    <div id="mel-tz" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-avOrange mt-1">
-                        AEDT MEL
-                    </div>
-                </div>
-                <button id="refresh-btn" type="button" onclick="triggerFullRefresh(true)" aria-label="Refresh Radar"
-                    class="min-h-[44px] px-3 flex items-center justify-center gap-1.5 bg-elevated border-[1.5px] border-borderLine hover:border-avOrange active:bg-card rounded-lg font-mono text-[12px] font-bold text-inkPrimary transition">
-                    <svg id="refresh-icon" class="w-4 h-4 text-avOrange transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span class="hidden sm:inline">REFRESH</span>
-                </button>
-            </div>
-        </header>
-        <!-- 2. LIVE WIND & ACTIVE RUNWAY PREDICTOR + PERIMETER ROAD MAP -->
-        <section class="card-surface p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <div id="rwy-status-kicker" class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary">
-                        LIKELY ARRIVAL RWY
-                    </div>
-                    <div id="active-rwy-display" class="font-display font-bold text-[32px] leading-none text-avOrange mt-1">
-                        RWY 16
-                    </div>
-                </div>
-                <div class="bg-canvas border-[1.5px] border-avOrange/70 rounded-lg px-3.5 py-2.5">
-                    <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-avOrange">
-                        ACTIVE VANTAGE
-                    </div>
-                    <div id="best-spot-badge" class="font-display font-bold text-[16px] text-inkPrimary mt-0.5">
-                        SUNBURY RD
-                    </div>
-                </div>
-            </div>
-            <!-- YMML Airfield Schematic + Faint Perimeter Road Network & Spotting Dots + Live ADS-B Blips -->
-            <div class="airfield-grid bg-canvas border-[1.5px] border-borderLine rounded-xl p-3 relative flex flex-col items-center justify-center">
-                <div class="w-full flex items-center justify-between px-1 mb-1">
-                    <span class="font-mono text-[12px] font-semibold text-inkSecondary">NORTH UP</span>
-                    <span id="radar-status-sub" class="font-mono text-[12px] font-medium text-inkSecondary">TAP DOT FOR MAPS</span>
-                </div>
-                <svg viewBox="0 0 360 290" class="w-full max-w-[380px] h-auto overflow-visible my-1 select-none" role="img" aria-label="Melbourne Airport Runways and Surrounding Spotting Roads Map">
-                    <circle cx="180" cy="145" r="126" fill="none" stroke="#1E222B" stroke-width="1.2" stroke-dasharray="4 4" />
-                    <!-- FAINT PERIMETER ROAD NETWORK -->
-                    <g id="perimeter-roads" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Tullamarine Freeway (M2) -->
-                        <path d="M 272 282 L 266 232 Q 262 204 248 182 L 244 134" stroke="#2D3442" stroke-width="3.2" />
-                        <path d="M 272 282 L 266 232 Q 262 204 248 182 L 244 134" stroke="#3B4456" stroke-width="1" stroke-dasharray="4 4" />
-                        <!-- Melrose Drive -->
-                        <path d="M 218 258 L 248 182" stroke="#272D39" stroke-width="2.2" />
-                        <!-- Sharps Road -->
-                        <path d="M 78 242 L 266 232" stroke="#272D39" stroke-width="2.2" />
-                        <!-- Operations Road -->
-                        <path d="M 78 242 L 72 156 L 76 112" stroke="#2C3341" stroke-width="2.4" />
-                        <!-- Oaklands Road -->
-                        <path d="M 76 112 L 104 52 L 122 22" stroke="#2C3341" stroke-width="2.4" />
-                        <!-- Sunbury Road -->
-                        <path d="M 48 56 Q 130 40 206 34 L 288 28" stroke="#2C3341" stroke-width="2.6" />
-                    </g>
-                    <!-- FAINT ROAD LABELS -->
-                    <g font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#7D8798" letter-spacing="0.04em">
-                        <text x="234" y="25" text-anchor="middle">SUNBURY RD</text>
-                        <text x="304" y="206" text-anchor="middle" transform="rotate(-82 304 206)">TULLAMARINE FWY (M2)</text>
-                        <text x="242" y="218" text-anchor="middle" transform="rotate(-68 242 218)">MELROSE DR</text>
-                        <text x="165" y="253" text-anchor="middle">SHARPS RD</text>
-                        <text x="58" y="185" text-anchor="middle" transform="rotate(-86 58 185)">OPERATIONS RD</text>
-                        <text x="72" y="84" text-anchor="middle" transform="rotate(-62 72 84)">OAKLANDS RD</text>
-                    </g>
-                    <!-- Terminal Apron & Concourses -->
-                    <g transform="translate(202, 148)">
-                        <rect x="0" y="0" width="38" height="30" rx="4" fill="#181C24" stroke="#38BDF8" stroke-width="1.4" />
-                        <text x="19" y="18" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">TERM</text>
-                    </g>
-                    <!-- RUNWAY 09 / 27 -->
-                    <g id="svg-rwy-0927" transform="rotate(-4 180 120)">
-                        <rect id="rect-0927" x="88" y="112" width="174" height="16" rx="2.5" fill="#181B20" stroke="#4B5563" stroke-width="1.8" />
-                        <line x1="96" y1="120" x2="254" y2="120" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="5 5" />
-                        <text x="72" y="125" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">09</text>
-                        <text x="278" y="125" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">27</text>
-                    </g>
-                    <!-- RUNWAY 16 / 34 -->
-                    <g id="svg-rwy-1634" transform="rotate(-12 180 145)">
-                        <rect id="rect-1634" x="171" y="64" width="18" height="162" rx="2.5" fill="#181B20" stroke="#4B5563" stroke-width="1.8" />
-                        <line x1="180" y1="72" x2="180" y2="218" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="5 5" />
-                        <text x="180" y="55" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">16</text>
-                        <text x="180" y="238" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">34</text>
-                    </g>
-                    <!-- Active Arrival Threshold Arrow -->
-                    <g id="svg-threshold-pointer" transform="translate(162, 65) rotate(168)">
-                        <polygon points="0,-9 -7,5 0,2 7,5" fill="#10B981" />
-                    </g>
-                    <!-- Surface Wind Vector Arrow -->
-                    <g id="svg-wind-arrow" class="wind-arrow-anim" transform="rotate(180 180 145)">
-                        <line x1="180" y1="22" x2="180" y2="82" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" />
-                        <polygon points="180,96 170,76 190,76" fill="#FF5A1F" />
-                        <circle cx="180" cy="22" r="5" fill="#FF5A1F" />
-                    </g>
-                    <!-- INTERACTIVE SPOTTING VIEWING LOCATION DOTS -->
-                    <a href="https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" target="_blank" rel="noopener noreferrer" class="cursor-pointer">
-                        <g id="spot-node-sunbury" transform="translate(154, 37)">
-                            <circle id="pulse-sunbury" cx="0" cy="0" r="9" fill="#FF5A1F" class="spot-pulse-ring" />
-                            <circle cx="0" cy="0" r="14" fill="transparent" />
-                            <circle id="dot-sunbury" cx="0" cy="0" r="6" fill="#FF5A1F" stroke="#000000" stroke-width="2" />
-                            <rect x="-46" y="-25" width="92" height="15" rx="3" fill="#0B0D11" fill-opacity="0.92" stroke="#2A2E37" stroke-width="1" />
-                            <text id="label-sunbury" x="0" y="-15" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">SUNBURY VIEW</text>
-                        </g>
-                    </a>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" target="_blank" rel="noopener noreferrer" class="cursor-pointer">
-                        <g id="spot-node-operations" transform="translate(73, 146)">
-                            <circle id="pulse-operations" cx="0" cy="0" r="9" fill="#FF5A1F" class="spot-pulse-ring hidden" />
-                            <circle cx="0" cy="0" r="14" fill="transparent" />
-                            <circle id="dot-operations" cx="0" cy="0" r="5.5" fill="#38BDF8" stroke="#000000" stroke-width="2" />
-                            <rect x="-44" y="9" width="88" height="15" rx="3" fill="#0B0D11" fill-opacity="0.92" stroke="#2A2E37" stroke-width="1" />
-                            <text id="label-operations" x="0" y="19" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">OPERATIONS RD</text>
-                        </g>
-                    </a>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" target="_blank" rel="noopener noreferrer" class="cursor-pointer">
-                        <g id="spot-node-oaklands" transform="translate(97, 68)">
-                            <circle id="pulse-oaklands" cx="0" cy="0" r="9" fill="#FF5A1F" class="spot-pulse-ring hidden" />
-                            <circle cx="0" cy="0" r="14" fill="transparent" />
-                            <circle id="dot-oaklands" cx="0" cy="0" r="5.5" fill="#10B981" stroke="#000000" stroke-width="2" />
-                            <rect x="-48" y="-23" width="84" height="15" rx="3" fill="#0B0D11" fill-opacity="0.92" stroke="#2A2E37" stroke-width="1" />
-                            <text id="label-oaklands" x="-6" y="-13" text-anchor="middle" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">OAKLANDS RD</text>
-                        </g>
-                    </a>
-                    <!-- LIVE ADS-B AIRBORNE A380 RADAR BLIPS CONTAINER -->
-                    <g id="adsb-radar-blips-layer"></g>
-                </svg>
-            </div>
-            <!-- 3-Column Live Weather Stat Grid -->
-            <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-canvas border-[1.5px] border-borderLine rounded-lg p-3">
-                    <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary">WIND / GUST</div>
-                    <div id="stat-wind" class="font-mono text-[15px] sm:text-[17px] font-bold text-inkPrimary tabular mt-1 leading-snug">
-                        ---° @ -- KT
-                    </div>
-                </div>
-                <div class="bg-canvas border-[1.5px] border-borderLine rounded-lg p-3">
-                    <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary">QNH</div>
-                    <div id="stat-qnh" class="font-mono text-[15px] sm:text-[17px] font-bold text-inkPrimary tabular mt-1 leading-snug">
-                        ---- hPa
-                    </div>
-                </div>
-                <div class="bg-canvas border-[1.5px] border-borderLine rounded-lg p-3">
-                    <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary">OAT</div>
-                    <div id="stat-temp" class="font-mono text-[15px] sm:text-[17px] font-bold text-inkPrimary tabular mt-1 leading-snug">
-                        --°C
-                    </div>
-                </div>
-            </div>
-            <!-- Manual Runway Override Selector -->
-            <div>
-                <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary mb-2">
-                    RUNWAY SELECTION MODE
-                </div>
-                <div class="grid grid-cols-5 gap-1.5">
-                    <button type="button" data-rwy="AUTO" onclick="setRunwayMode('AUTO')"
-                        class="rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                        AUTO
-                    </button>
-                    <button type="button" data-rwy="16" onclick="setRunwayMode('16')"
-                        class="rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                        RWY 16
-                    </button>
-                    <button type="button" data-rwy="27" onclick="setRunwayMode('27')"
-                        class="rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                        RWY 27
-                    </button>
-                    <button type="button" data-rwy="34" onclick="setRunwayMode('34')"
-                        class="rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                        RWY 34
-                    </button>
-                    <button type="button" data-rwy="09" onclick="setRunwayMode('09')"
-                        class="rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                        RWY 09
-                    </button>
-                </div>
-            </div>
-        </section>
-        <!-- 3. NEXT A380 MOVEMENT SPOTLIGHT CARD -->
-        <section id="next-spotlight-card" class="card-surface border-avOrange p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-2 bg-avOrange text-black font-mono text-[13px] font-bold uppercase tracking-wider px-3 py-1 rounded-md">
-                    <span class="w-2 h-2 rounded-full bg-black"></span>
-                    NEXT A380
-                </span>
-                <div class="flex items-center gap-2">
-                    <span id="spot-status-badge" class="font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-canvas text-inkSecondary border border-borderLine">
-                        ON TIME / SCHED
-                    </span>
-                    <span id="spot-direction-badge" class="font-mono text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avEmerald/20 text-avEmerald border border-avEmerald/40">
-                        ARRIVAL
-                    </span>
-                </div>
-            </div>
-            <div class="flex items-end justify-between gap-3">
-                <div>
-                    <div id="spot-airline-flight" class="font-display font-bold text-[22px] sm:text-[24px] text-inkPrimary leading-tight">
-                        EMIRATES EK407
-                    </div>
-                    <div id="spot-route" class="font-mono text-[15px] font-semibold text-inkSecondary mt-1">
-                        MEL -> DXB (DUBAI)
-                    </div>
-                </div>
-                <div class="text-right shrink-0">
-                    <div id="spot-time-kicker" class="font-mono text-[12px] font-semibold uppercase text-inkSecondary">SCHED (AEDT)</div>
-                    <div id="spot-est-time" class="font-mono text-[24px] font-bold text-inkPrimary tabular leading-none mt-1">
-                        22:30
-                    </div>
-                    <div id="spot-sched-compare" class="hidden font-mono text-[12px] font-semibold text-avOrange tabular mt-1">
-                        SCHED 22:30 -> EST 22:55
-                    </div>
-                </div>
-            </div>
-            <!-- Live ADS-B Telemetry Strip -->
-            <div id="spot-adsb-live-strip" class="hidden bg-avEmerald/15 border-[1.5px] border-avEmerald/60 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-avEmerald animate-ping shrink-0"></span>
-                    <span id="spot-adsb-callsign" class="font-mono text-[13px] font-bold text-avEmerald">ADS-B LIVE • UAE408</span>
-                </div>
-                <span id="spot-adsb-metrics" class="font-mono text-[12px] font-bold text-inkPrimary tabular">
-                    48 NM • 14,200 FT • 310 KT
-                </span>
-            </div>
-            <div class="bg-canvas border-[1.5px] border-borderLine rounded-lg px-4 py-3 flex items-center justify-between gap-2">
-                <span id="spot-countdown-label" class="font-mono text-[13px] font-semibold uppercase tracking-wider text-inkSecondary">COUNTDOWN</span>
-                <span id="spot-countdown" class="font-mono text-[18px] sm:text-[20px] font-bold text-avOrange tabular text-right">
-                    IN 00H 00M 00S
-                </span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <a id="spot-fr24-link" href="https://www.flightradar24.com/data/flights/ek408" target="_blank" rel="noopener noreferrer"
-                    class="min-h-[46px] flex items-center justify-center bg-elevated border-[1.5px] border-borderLine hover:border-avOrange active:bg-card rounded-lg font-mono text-[13px] font-bold text-inkPrimary transition">
-                    FLIGHTRADAR24
-                </a>
-                <a id="spot-fa-link" href="https://www.flightaware.com/live/flight/UAE408" target="_blank" rel="noopener noreferrer"
-                    class="min-h-[46px] flex items-center justify-center bg-elevated border-[1.5px] border-borderLine hover:border-avSky active:bg-card rounded-lg font-mono text-[13px] font-bold text-inkPrimary transition">
-                    FLIGHTAWARE
-                </a>
-            </div>
-        </section>
-        <!-- 4. FULL DAILY A380 SCHEDULE -->
-        <section class="card-surface p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h2 class="font-display font-bold text-[20px] text-inkPrimary">DAILY A380 SCHEDULE</h2>
-                    <p class="font-mono text-[12px] text-inkSecondary mt-0.5">DEC 2026 MELBOURNE (AEDT) • 6 MOVEMENTS</p>
-                </div>
-                <button type="button" onclick="toggleEditorDrawer()" id="btn-toggle-editor"
-                    class="min-h-[44px] px-3.5 bg-elevated border-[1.5px] border-borderLine hover:border-avOrange active:bg-card rounded-lg font-mono text-[13px] font-bold text-inkPrimary transition">
-                    + EDIT SCHEDULE
-                </button>
-            </div>
-            <!-- Filter Tabs -->
-            <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="setFilter('ALL')" id="filter-ALL"
-                    class="filter-tab min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                    ALL
-                </button>
-                <button type="button" onclick="setFilter('ARR')" id="filter-ARR"
-                    class="filter-tab min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                    ARRIVALS
-                </button>
-                <button type="button" onclick="setFilter('DEP')" id="filter-DEP"
-                    class="filter-tab min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] transition">
-                    DEPARTURES
-                </button>
-            </div>
-            <!-- Add / Reset Custom Flight Drawer -->
-            <div id="editor-drawer" class="hidden bg-canvas border-[1.5px] border-borderLine rounded-xl p-4 space-y-3.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-[13px] font-bold uppercase tracking-wider text-avOrange">ADD CUSTOM A380 FLIGHT</span>
-                    <button type="button" onclick="resetScheduleToDefault()"
-                        class="min-h-[44px] px-3 bg-elevated border-[1.5px] border-borderLine hover:border-avOrange rounded-lg font-mono text-[12px] font-bold text-inkPrimary uppercase tracking-wider transition">
-                        RESET DEC 2026 AEDT
-                    </button>
-                </div>
-                <form onsubmit="handleAddFlight(event)" class="space-y-3">
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="f-flight" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">FLIGHT NO.</label>
-                            <input id="f-flight" type="text" placeholder="e.g. EK404" required maxlength="8"
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-mono text-[15px] font-bold text-inkPrimary uppercase outline-none">
-                        </div>
-                        <div>
-                            <label for="f-time" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">SCHED (AEDT)</label>
-                            <input id="f-time" type="time" required
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-mono text-[15px] font-bold text-inkPrimary outline-none">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="f-airline" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">AIRLINE</label>
-                            <input id="f-airline" type="text" placeholder="e.g. Emirates" required maxlength="24"
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-display text-[15px] font-semibold text-inkPrimary outline-none">
-                        </div>
-                        <div>
-                            <label for="f-type" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">DIRECTION</label>
-                            <select id="f-type"
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-mono text-[14px] font-bold text-inkPrimary outline-none">
-                                <option value="ARR">ARRIVAL (ARR)</option>
-                                <option value="DEP">DEPARTURE (DEP)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="f-city" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">CITY NAME</label>
-                            <input id="f-city" type="text" placeholder="e.g. Dubai" required maxlength="20"
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-display text-[15px] font-semibold text-inkPrimary outline-none">
-                        </div>
-                        <div>
-                            <label for="f-iata" class="block font-mono text-[12px] font-semibold text-inkSecondary mb-1">AIRPORT CODE</label>
-                            <input id="f-iata" type="text" placeholder="e.g. DXB" required maxlength="3"
-                                class="w-full min-h-[44px] bg-elevated border-[1.5px] border-borderLine focus:border-avOrange rounded-lg px-3 font-mono text-[15px] font-bold text-inkPrimary uppercase outline-none">
-                        </div>
-                    </div>
-                    <button type="submit"
-                        class="w-full min-h-[46px] bg-avOrange hover:bg-avOrange/90 text-black font-mono text-[14px] font-bold uppercase tracking-wider rounded-lg transition">
-                        SAVE TO SCHEDULE
-                    </button>
-                </form>
-            </div>
-            <!-- Flight List Container -->
-            <div id="timetable-list" class="space-y-3"></div>
-        </section>
-        <!-- 5. SPOTTING VANTAGE QUICK-LAUNCH FOOTER -->
-        <section class="card-surface p-4 sm:p-5 space-y-3">
-            <div>
-                <h2 class="font-display font-bold text-[20px] text-inkPrimary">SPOTTING VANTAGE QUICK-LAUNCH</h2>
-                <p class="font-mono text-[13px] text-inkSecondary mt-0.5">ONE-TAP GOOGLE MAPS DIRECTIONS</p>
-            </div>
-            <div class="space-y-3">
-                <a href="https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" target="_blank" rel="noopener noreferrer"
-                    class="min-h-[64px] p-4 bg-canvas border-[1.5px] border-borderLine hover:border-avOrange active:bg-elevated rounded-xl flex items-center justify-between gap-3 transition group">
-                    <div>
-                        <div class="font-display font-bold text-[17px] text-inkPrimary group-hover:text-avOrange transition">
-                            Sunbury Rd Viewing Area
-                        </div>
-                        <div class="font-mono text-[13px] font-medium text-inkSecondary mt-1">
-                            Best for RWY 16 Arrivals &amp; RWY 34 Departures
-                        </div>
-                    </div>
-                    <span class="shrink-0 font-mono text-[13px] font-bold text-avOrange">
-                        MAPS
-                    </span>
-                </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" target="_blank" rel="noopener noreferrer"
-                    class="min-h-[64px] p-4 bg-canvas border-[1.5px] border-borderLine hover:border-avSky active:bg-elevated rounded-xl flex items-center justify-between gap-3 transition group">
-                    <div>
-                        <div class="font-display font-bold text-[17px] text-inkPrimary group-hover:text-avSky transition">
-                            Operations Rd
-                        </div>
-                        <div class="font-mono text-[13px] font-medium text-inkSecondary mt-1">
-                            Best for RWY 27 Arrivals &amp; RWY 09 Departures
-                        </div>
-                    </div>
-                    <span class="shrink-0 font-mono text-[13px] font-bold text-avSky">
-                        MAPS
-                    </span>
-                </a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" target="_blank" rel="noopener noreferrer"
-                    class="min-h-[64px] p-4 bg-canvas border-[1.5px] border-borderLine hover:border-avEmerald active:bg-elevated rounded-xl flex items-center justify-between gap-3 transition group">
-                    <div>
-                        <div class="font-display font-bold text-[17px] text-inkPrimary group-hover:text-avEmerald transition">
-                            Oaklands Rd / Living Legends
-                        </div>
-                        <div class="font-mono text-[13px] font-medium text-inkSecondary mt-1">
-                            Best for RWY 34 Arrivals &amp; North-West Perimeter
-                        </div>
-                    </div>
-                    <span class="shrink-0 font-mono text-[13px] font-bold text-avEmerald">
-                        MAPS
-                    </span>
-                </a>
-            </div>
-        </section>
-        <footer class="card-surface p-4 space-y-1.5">
-            <p class="font-mono text-[12px] leading-relaxed text-inkSecondary">
-                LIVE DATA: community ADS-B via
-                <a class="text-avSky underline" href="https://adsb.lol" target="_blank" rel="noopener noreferrer">adsb.lol</a> (ODbL),
-                <a class="text-avSky underline" href="https://adsb.fi" target="_blank" rel="noopener noreferrer">adsb.fi</a> and
-                <a class="text-avSky underline" href="https://www.adsbdb.com" target="_blank" rel="noopener noreferrer">adsbdb.com</a>,
-                refreshed about every 10 minutes. Coverage has gaps (Indian Ocean / outback),
-                so a flight can drop out and reappear — last-seen positions are marked.
-                ETAs are estimates from live position and speed, not airline-published times.
-                Weather: Open-Meteo. Always confirm with the airline/airport before heading out.
-            </p>
-        </footer>
+    <div class="mast-meta">
+      <div><span class="clock" id="clock">--:--</span> <span id="tz">AEDT</span> · <span id="date">—</span></div>
+      <div><span class="dot" id="live-dot"></span><span id="live-age">checking live data…</span></div>
+    </div>
+  </header>
 
-<!-- Toast Feedback Banner -->
-        <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
-            <div class="bg-elevated border-[1.5px] border-avOrange text-inkPrimary font-mono text-[13px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-2xl">
-                <span id="toast-text">UPDATED</span>
-            </div>
-        </div>
-    </main>
-    <script>
-        // =========================================================================
-        // 1. CONSTANTS, VERIFIED DEC 2026 MELBOURNE AEDT SCHEDULE & RUNWAY CONFIG
-        // =========================================================================
-        const STORAGE_KEY = 'tulla380_schedule_v4';
-        const OFFSETS_STORAGE_KEY = 'tulla380_offsets_v4';
-        const LEGACY_KEYS = [
-            'ymml_a380_schedule_v3',
-            'ymml_a380_schedule_v2_aedt',
-            'ymml_a380_offsets_v1',
-            'ymml_a380_radar_v3',
-            'ymml_a380_radar_v2',
-            'ymml_a380_radar_v1'
-        ];
-        const YMML_LAT = -37.6733;
-        const YMML_LON = 144.8433;
-        // Verified December 2026 active A380-800 schedule at Melbourne Airport (AEDT)
-        const DEFAULT_FLIGHTS = [
-            { id: 'ek409', flight: 'EK409', icao: 'UAE409', airline: 'Emirates',           type: 'DEP', time: '06:15', city: 'Dubai',     iata: 'DXB', notes: 'Daily A380-800 (T2)', custom: false },
-            { id: 'ek406', flight: 'EK406', icao: 'UAE406', airline: 'Emirates',           type: 'ARR', time: '06:25', city: 'Dubai',     iata: 'DXB', notes: 'Daily A380-800 (T2)', custom: false },
-            { id: 'sq237', flight: 'SQ237', icao: 'SIA237', airline: 'Singapore Airlines', type: 'ARR', time: '12:10', city: 'Singapore', iata: 'SIN', notes: 'Daily A380-800 (T2)', custom: false },
-            { id: 'sq228', flight: 'SQ228', icao: 'SIA228', airline: 'Singapore Airlines', type: 'DEP', time: '16:20', city: 'Singapore', iata: 'SIN', notes: 'Daily A380-800 (T2)', custom: false },
-            { id: 'ek407', flight: 'EK407', icao: 'UAE407', airline: 'Emirates',           type: 'DEP', time: '22:30', city: 'Dubai',     iata: 'DXB', notes: 'Daily A380-800 (T2)', custom: false },
-            { id: 'ek408', flight: 'EK408', icao: 'UAE408', airline: 'Emirates',           type: 'ARR', time: '23:20', city: 'Dubai',     iata: 'DXB', notes: 'Daily A380-800 (T2)', custom: false }
-        ];
-        const RUNWAY_DETAILS = {
-            '16': {
-                name: 'RWY 16',
-                spot: 'SUNBURY RD',
-                activeDot: 'sunbury',
-                axis: '1634',
-                pointer: 'translate(162, 65) rotate(168)'
-            },
-            '27': {
-                name: 'RWY 27',
-                spot: 'OPERATIONS RD',
-                activeDot: 'operations',
-                axis: '0927',
-                pointer: 'translate(268, 114) rotate(266)'
-            },
-            '34': {
-                name: 'RWY 34',
-                spot: 'OAKLANDS RD',
-                activeDot: 'oaklands',
-                axis: '1634',
-                pointer: 'translate(198, 224) rotate(348)'
-            },
-            '09': {
-                name: 'RWY 09',
-                spot: 'OPERATIONS RD',
-                activeDot: 'operations',
-                axis: '0927',
-                pointer: 'translate(88, 126) rotate(86)'
-            }
-        };
-        const IATA_TO_ICAO_MAP = {
-            'EK': 'UAE',
-            'SQ': 'SIA',
-            'QR': 'QTR',
-            'QF': 'QFA',
-            'EY': 'ETD',
-            'BA': 'BAW',
-            'LH': 'DLH',
-            'KE': 'KAL',
-            'OZ': 'AAR',
-            'MH': 'MAS',
-            'TG': 'THA'
-        };
-        // =========================================================================
-        // 2. SAFE TIME, CLOCK & STORAGE HELPERS
-        // =========================================================================
-        function getMelbourneClock() {
-            const now = new Date();
-            try {
-                const parts = new Intl.DateTimeFormat('en-AU', {
-                    timeZone: 'Australia/Melbourne',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hourCycle: 'h23',
-                    timeZoneName: 'short'
-                }).formatToParts(now);
-                let hh = 0;
-                let mm = 0;
-                let ss = 0;
-                let tzName = 'AEDT';
-                for (const p of parts) {
-                    if (p.type === 'hour') hh = parseInt(p.value, 10) || 0;
-                    if (p.type === 'minute') mm = parseInt(p.value, 10) || 0;
-                    if (p.type === 'second') ss = parseInt(p.value, 10) || 0;
-                    if (p.type === 'timeZoneName') tzName = p.value || 'AEDT';
-                }
-                if (hh === 24) hh = 0;
-                const timeFormatted = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-                const secondsOfDay = hh * 3600 + mm * 60 + ss;
-                return { hh, mm, ss, timeFormatted, secondsOfDay, tzName };
-            } catch (e) {
-                const hh = now.getHours();
-                const mm = now.getMinutes();
-                const ss = now.getSeconds();
-                return {
-                    hh,
-                    mm,
-                    ss,
-                    timeFormatted: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`,
-                    secondsOfDay: hh * 3600 + mm * 60 + ss,
-                    tzName: 'MEL'
-                };
-            }
-        }
-        function formatDurationHMS(totalSeconds) {
-            const clamped = Math.max(0, Math.floor(totalSeconds));
-            const h = Math.floor(clamped / 3600);
-            const m = Math.floor((clamped % 3600) / 60);
-            const s = clamped % 60;
-            return `${String(h).padStart(2, '0')}H ${String(m).padStart(2, '0')}M ${String(s).padStart(2, '0')}S`;
-        }
-        function formatClockFromSeconds(totalSeconds) {
-            const wrapped = ((Math.floor(totalSeconds) % 86400) + 86400) % 86400;
-            const h = Math.floor(wrapped / 3600);
-            const m = Math.floor((wrapped % 3600) / 60);
-            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-        }
-        function deriveIcaoCallsign(flightCode, explicitIcao) {
-            if (explicitIcao && typeof explicitIcao === 'string') return explicitIcao.trim().toUpperCase();
-            const clean = String(flightCode || '').trim().toUpperCase();
-            const match = clean.match(/^([A-Z]{2})(\d+[A-Z]*)$/);
-            if (match && IATA_TO_ICAO_MAP[match[1]]) {
-                return `${IATA_TO_ICAO_MAP[match[1]]}${match[2]}`;
-            }
-            return clean;
-        }
-        function getAirlineAccentClass(airline) {
-            const name = String(airline || '').toLowerCase();
-            if (name.includes('emirates')) return 'border-l-4 border-l-red-500';
-            if (name.includes('singapore')) return 'border-l-4 border-l-amber-400';
-            if (name.includes('qatar')) return 'border-l-4 border-l-fuchsia-500';
-            if (name.includes('qantas')) return 'border-l-4 border-l-orange-500';
-            return 'border-l-4 border-l-sky-400';
-        }
-        function safeGetJSON(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) return fallback;
-                const parsed = JSON.parse(raw);
-                return parsed !== null && parsed !== undefined ? parsed : fallback;
-            } catch (e) {
-                try { localStorage.removeItem(key); } catch (_) {}
-                return fallback;
-            }
-        }
-        function safeSetJSON(key, value) {
-            try {
-                localStorage.setItem(key, JSON.stringify(value));
-            } catch (_) {}
-        }
-        // =========================================================================
-        // 3. STATE MANAGEMENT
-        // =========================================================================
-        function initScheduleFromStorage() {
-            try {
-                LEGACY_KEYS.forEach(oldKey => {
-                    try { localStorage.removeItem(oldKey); } catch (_) {}
-                });
-            } catch (_) {}
-            const stored = safeGetJSON(STORAGE_KEY, null);
-            if (Array.isArray(stored) && stored.length > 0) {
-                const valid = stored.filter(item =>
-                    item &&
-                    typeof item.id === 'string' &&
-                    typeof item.flight === 'string' &&
-                    typeof item.time === 'string' &&
-                    /^\d{2}:\d{2}$/.test(item.time)
-                );
-                if (valid.length > 0) {
-                    return valid.map(item => ({
-                        ...item,
-                        icao: deriveIcaoCallsign(item.flight, item.icao)
-                    }));
-                }
-            }
-            const fresh = DEFAULT_FLIGHTS.map(f => ({ ...f }));
-            safeSetJSON(STORAGE_KEY, fresh);
-            return fresh;
-        }
-        function initOffsetsFromStorage() {
-            const stored = safeGetJSON(OFFSETS_STORAGE_KEY, {});
-            return (stored && typeof stored === 'object' && !Array.isArray(stored)) ? stored : {};
-        }
-        let schedule = initScheduleFromStorage();
-        let flightOffsets = initOffsetsFromStorage();
-        let liveAdsbMatches = {};
-        let currentNextFlightId = null;
-        let activeFilter = 'ALL';
-        let runwayOverride = 'AUTO';
-        let expandedId = null;
-        let lastListRenderKey = '';
-        let isRefreshing = false;
-        let weatherData = {
-            windKt: null,
-            gustKt: null,
-            windDeg: null,
-            qnh: null,
-            temp: null
-        };
-        function getFlightOffsetMinutes(id) {
-            // Manual delay offsets removed: live ADS-B ETA is the source of truth.
-            return 0;
-        }
-        function adjustFlightOffset(id, deltaMinutes, event) {
-            if (event) event.stopPropagation();
-            const current = getFlightOffsetMinutes(id);
-            const next = Math.max(-180, Math.min(360, current + deltaMinutes));
-            if (next === 0) {
-                delete flightOffsets[id];
-            } else {
-                flightOffsets[id] = next;
-            }
-            safeSetJSON(OFFSETS_STORAGE_KEY, flightOffsets);
-            renderSchedule(true);
-            const sign = next > 0 ? `+${next}M` : `${next}M`;
-            showToast(next === 0 ? 'OFFSET RESET TO SCHEDULE' : `LIVE ETA OFFSET: ${sign}`);
-        }
-        function resetFlightOffset(id, event) {
-            if (event) event.stopPropagation();
-            delete flightOffsets[id];
-            safeSetJSON(OFFSETS_STORAGE_KEY, flightOffsets);
-            renderSchedule(true);
-            showToast('OFFSET RESET TO SCHEDULE');
-        }
-        function adjustNextFlightOffset(deltaMinutes) {
-            if (!currentNextFlightId) return;
-            adjustFlightOffset(currentNextFlightId, deltaMinutes);
-        }
-        function resetNextFlightOffset() {
-            if (!currentNextFlightId) return;
-            resetFlightOffset(currentNextFlightId);
-        }
-        // =========================================================================
-        // 4. MULTI-SOURCE REAL-TIME ADS-B RADAR ENGINE (AIRPLANES.LIVE + OPENSKY)
-        // =========================================================================
-        function calculateDistanceNm(lat1, lon1, lat2, lon2) {
-            const toRad = deg => (deg * Math.PI) / 180;
-            const R_NM = 3440.065;
-            const dLat = toRad(lat2 - lat1);
-            const dLon = toRad(lon2 - lon1);
-            const a =
-                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return R_NM * c;
-        }
-        function computeDynamicEtaSeconds(distanceNm, groundspeedKt, altitudeFt) {
-            // Account for approach deceleration (250kt below 10,000ft, 150kt final) + terminal vector buffer
-            const cruiseGs = Math.max(140, groundspeedKt || 280);
-            const effectiveGs = distanceNm > 40 ? cruiseGs * 0.88 : Math.max(145, cruiseGs * 0.78);
-            const approachBufferSec = altitudeFt > 12000 ? 240 : (altitudeFt > 4000 ? 120 : 45);
-            return Math.max(45, Math.round((distanceNm / effectiveGs) * 3600 + approachBufferSec));
-        }
-        
-// Live data comes from data/live.json, refreshed every ~10 minutes by a
-// GitHub Actions relay (scripts/update_live.py). Browsers cannot call the
-// community ADS-B APIs directly — they send no CORS headers — and Emirates
-// A380s broadcast alphanumeric callsigns (EK406 = UAE1CR etc.), so the relay
-// identifies Melbourne flights by callsign route lookup instead.
-let liveDataGeneratedAt = null;
+  <div id="hero"></div>
 
-async function fetchAdsbRadar() {
-    const adsbText = document.getElementById('adsb-text');
-    const adsbDot = document.getElementById('adsb-dot');
-    const radarSub = document.getElementById('radar-status-sub');
-    try {
-        const res = await fetch('data/live.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('live.json HTTP ' + res.status);
-        const data = await res.json();
-        liveDataGeneratedAt = data.generated_at ? Date.parse(data.generated_at) : null;
+  <section>
+    <div class="sec-head"><h2>Today at Tullamarine</h2><span id="sched-note"></span></div>
+    <div id="timetable"></div>
+  </section>
 
-        const freshMatches = {};
-        const nowMs = Date.now();
-        for (const [flightId, ac] of Object.entries(data.flights || {})) {
-            const etaMs = ac.eta_at ? Date.parse(ac.eta_at) : null;
-            freshMatches[flightId] = {
-                flightId,
-                flightCode: (schedule.find(f => f.id === flightId) || {}).flight || flightId.toUpperCase(),
-                callsign: ac.callsign || '',
-                reg: ac.reg || '',
-                source: ac.source || 'ADS-B',
-                distanceNm: typeof ac.distance_nm === 'number' ? ac.distance_nm : null,
-                groundspeedKt: ac.gs_kt || 0,
-                altitudeFt: ac.alt_ft || 0,
-                etaSeconds: etaMs ? Math.max(0, Math.round((etaMs - nowMs) / 1000)) : null,
-                etaAtMs: etaMs,
-                delayMin: typeof ac.delay_min === 'number' ? ac.delay_min : null,
-                onGround: Boolean(ac.on_ground),
-                stale: Boolean(ac.stale),
-                lastSeenAtMs: ac.last_seen_at ? Date.parse(ac.last_seen_at) : liveDataGeneratedAt,
-                lat: ac.lat,
-                lon: ac.lon,
-                bearingFromMel: ac.bearing_from_mel,
-                updatedAt: nowMs
-            };
-        }
-        // Aircraft parked at MEL that the relay could not tie to a flight:
-        // attach to the next departure of the same airline if there is one.
-        liveAdsbMatches = freshMatches;
+  <section>
+    <div class="sec-head"><h2>Airfield</h2><span>YMML · Melbourne</span></div>
+    <p class="wind" id="wind">Reading the wind…</p>
+    <figure>
+      <svg viewBox="0 0 360 240" role="img" aria-label="Runway diagram for Melbourne Airport">
+        <line x1="168" y1="18" x2="196" y2="222" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <line x1="52" y1="138" x2="322" y2="106" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <g font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="var(--muted)">
+          <text x="150" y="16">16</text>
+          <text x="200" y="234">34</text>
+          <text x="34" y="144">09</text>
+          <text x="326" y="108">27</text>
+        </g>
+        <g id="rwy-arrow" transform="translate(176,42) rotate(172)">
+          <path d="M0,-13 L6,4 L0,0 L-6,4 Z" fill="var(--accent)"/>
+        </g>
+        <g id="wind-arrow" opacity="0">
+          <line x1="322" y1="22" x2="322" y2="52" stroke="var(--muted)" stroke-width="2"/>
+          <path d="M322,58 L317,46 L327,46 Z" fill="var(--muted)"/>
+          <text x="322" y="14" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="var(--muted)">WIND</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600">
+          <circle id="dot-sunbury" cx="150" cy="34" r="4.5" fill="var(--faint)"/>
+          <text id="label-sunbury" x="140" y="38" text-anchor="end" fill="var(--muted)">Sunbury Rd</text>
+          <circle id="dot-operations" cx="238" cy="88" r="4.5" fill="var(--faint)"/>
+          <text id="label-operations" x="248" y="84" fill="var(--muted)">Operations Rd</text>
+          <circle id="dot-oaklands" cx="222" cy="206" r="4.5" fill="var(--faint)"/>
+          <text id="label-oaklands" x="232" y="210" fill="var(--muted)">Oaklands Rd</text>
+        </g>
+      </svg>
+      <figcaption id="fig-caption">Runways 16/34 and 09/27. The orange arrow marks the likely direction in use; the highlighted dot is the spot that suits it.</figcaption>
+    </figure>
+    <div class="rwy-pick" id="rwy-pick">
+      Runway in use:
+      <button data-rwy="AUTO" class="on">Auto (wind)</button><button data-rwy="16">16</button><button data-rwy="34">34</button><button data-rwy="27">27</button><button data-rwy="09">09</button>
+    </div>
+    <div class="spots" id="spots"></div>
+  </section>
 
-        const matchList = Object.values(freshMatches)
-            .filter(m => typeof m.lat === 'number')
-            .sort((a, b) => (a.distanceNm ?? 99999) - (b.distanceNm ?? 99999));
-        const ageMin = liveDataGeneratedAt ? Math.max(0, Math.round((nowMs - liveDataGeneratedAt) / 60000)) : null;
+  <footer>
+    <p>Live positions come from community ADS-B receivers via
+      <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a>,
+      <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> and
+      <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb.com</a>,
+      refreshed about every ten minutes. Coverage has gaps over the Indian Ocean and the outback,
+      so a flight can drop out and reappear — last-seen positions are marked as such.
+      ETAs are estimates from live position and speed, not airline times, and there's no gate or
+      cancellation information. Weather from Open-Meteo. Confirm with the airline before heading out.</p>
+    <div class="foot-actions">
+      <button id="theme-btn">Night</button>
+      <button id="edit-btn">Edit schedule</button>
+      <button id="refresh-btn">Refresh now</button>
+    </div>
+    <form id="editor">
+      <div class="cols">
+        <div><label for="f-flight">Flight</label><input id="f-flight" placeholder="EK406" autocomplete="off"></div>
+        <div><label for="f-time">Time (Melbourne)</label><input id="f-time" type="time"></div>
+      </div>
+      <div class="cols">
+        <div><label for="f-type">Movement</label>
+          <select id="f-type"><option value="ARR">Arrival</option><option value="DEP">Departure</option></select></div>
+        <div><label for="f-city">Other city</label><input id="f-city" placeholder="Dubai" autocomplete="off"></div>
+      </div>
+      <div class="cols">
+        <div><label for="f-airline">Airline</label><input id="f-airline" placeholder="Emirates" autocomplete="off"></div>
+        <div><label for="f-iata">Airport code</label><input id="f-iata" placeholder="DXB" autocomplete="off"></div>
+      </div>
+      <button type="submit" class="save">Add flight</button>
+      <button type="button" class="reset" id="reset-btn">Reset to standard schedule</button>
+    </form>
+  </footer>
+</main>
+<script>
+"use strict";
+/* Tulla380 — A380 movements at Melbourne (Tullamarine).
+   Schedule is local; live positions come from data/live.json, written by a
+   GitHub Actions relay polling community ADS-B feeds. */
 
-        if (matchList.length > 0) {
-            const primary = matchList[0];
-            if (adsbText) adsbText.textContent = 'LIVE: ' + (primary.callsign || primary.flightCode) +
-                (primary.stale ? ' (LAST SEEN)' : '');
-            if (adsbDot) adsbDot.className = 'w-2 h-2 rounded-full ' +
-                (primary.stale ? 'bg-avOrange' : 'bg-avEmerald animate-ping');
-            if (radarSub) radarSub.textContent = 'LIVE: ' + primary.flightCode + ' ' +
-                Math.round(primary.distanceNm) + ' NM' + (ageMin !== null ? ' • DATA ' + ageMin + 'M OLD' : '');
-            plotAdsbRadarBlips(matchList);
-        } else {
-            if (adsbText) adsbText.textContent = 'ADS-B: NO A380 IN RANGE' +
-                (ageMin !== null ? ' • ' + ageMin + 'M OLD' : '');
-            if (adsbDot) adsbDot.className = 'w-2 h-2 rounded-full bg-avSky';
-            if (radarSub) radarSub.textContent = 'TAP DOT FOR MAPS';
-            clearAdsbRadarBlips();
-        }
-        renderSchedule(true);
-    } catch (err) {
-        if (adsbText) adsbText.textContent = 'LIVE DATA UNAVAILABLE';
-        if (adsbDot) adsbDot.className = 'w-2 h-2 rounded-full bg-inkSecondary';
-        if (radarSub) radarSub.textContent = 'TAP DOT FOR MAPS';
-        clearAdsbRadarBlips();
+const STORAGE_KEY = "tulla380_schedule_v4";
+const THEME_KEY = "tulla380_theme";
+const YMML = { lat: -37.6733, lon: 144.8433 };
+
+const DEFAULT_FLIGHTS = [
+  { id:"ek409", flight:"EK409", icao:"UAE409", airline:"Emirates",           type:"DEP", time:"06:15", city:"Dubai",     iata:"DXB" },
+  { id:"ek406", flight:"EK406", icao:"UAE406", airline:"Emirates",           type:"ARR", time:"06:25", city:"Dubai",     iata:"DXB" },
+  { id:"sq237", flight:"SQ237", icao:"SIA237", airline:"Singapore Airlines", type:"ARR", time:"12:10", city:"Singapore", iata:"SIN" },
+  { id:"sq228", flight:"SQ228", icao:"SIA228", airline:"Singapore Airlines", type:"DEP", time:"16:20", city:"Singapore", iata:"SIN" },
+  { id:"ek407", flight:"EK407", icao:"UAE407", airline:"Emirates",           type:"DEP", time:"22:30", city:"Dubai",     iata:"DXB" },
+  { id:"ek408", flight:"EK408", icao:"UAE408", airline:"Emirates",           type:"ARR", time:"23:20", city:"Dubai",     iata:"DXB" }
+];
+
+const RUNWAYS = {
+  "16": { spot:"sunbury",    spotName:"Sunbury Road",    arrow:"translate(176,42) rotate(172)" },
+  "34": { spot:"oaklands",   spotName:"Oaklands Road",   arrow:"translate(190,198) rotate(352)" },
+  "27": { spot:"operations", spotName:"Operations Road", arrow:"translate(296,110) rotate(262)" },
+  "09": { spot:"operations", spotName:"Operations Road", arrow:"translate(80,134) rotate(82)" }
+};
+
+const SPOTS = [
+  { key:"sunbury",    name:"Sunbury Road viewing area", forText:"RWY 16 arrivals · 34 departures",
+    maps:"https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" },
+  { key:"operations", name:"Operations Road",           forText:"RWY 27 arrivals · 09 departures",
+    maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" },
+  { key:"oaklands",   name:"Oaklands Road / Living Legends", forText:"RWY 34 arrivals",
+    maps:"https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" }
+];
+
+const ICAO_PREFIX = { EK:"UAE", SQ:"SIA", QR:"QTR", QF:"QFA", EY:"ETD", BA:"BAW", LH:"DLH", KE:"KAL", MH:"MAS" };
+
+let schedule = loadSchedule();
+let live = {};
+let liveGeneratedAt = null;
+let liveOk = false;
+let weather = null;
+let runwayOverride = "AUTO";
+let expandedId = null;
+
+function loadSchedule(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if(Array.isArray(raw) && raw.length){
+      const valid = raw.filter(f => f && f.id && f.flight && /^\d{2}:\d{2}$/.test(f.time || ""));
+      if(valid.length) return valid;
     }
+  }catch(e){}
+  return DEFAULT_FLIGHTS.map(f => ({...f}));
+}
+function saveSchedule(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule)); }catch(e){} }
+
+function melNow(){
+  const parts = new Intl.DateTimeFormat("en-AU",{
+    timeZone:"Australia/Melbourne", hour:"2-digit", minute:"2-digit", second:"2-digit",
+    hourCycle:"h23", weekday:"short", day:"numeric", month:"short", timeZoneName:"short"
+  }).formatToParts(new Date());
+  const p = {}; for(const x of parts) p[x.type] = x.value;
+  const hh = (+p.hour) % 24, mm = +p.minute, ss = +p.second;
+  return { hh, mm, ss, seconds: hh*3600 + mm*60 + ss,
+           clock: String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0"),
+           date: p.weekday+" "+p.day+" "+p.month, tz: p.timeZoneName || "AEDT" };
+}
+function schedSeconds(f){ const [h,m] = f.time.split(":").map(Number); return h*3600 + m*60; }
+function fmtClockFromMs(ms){
+  return new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(ms));
+}
+function fmtCountdown(s){
+  s = Math.max(0, Math.floor(s));
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return h + ":" + String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+}
+function fmtIn(s){
+  if(s < 90) return "now";
+  const m = Math.round(s/60);
+  if(m < 60) return "in " + m + " min";
+  const h = Math.floor(m/60), r = m%60;
+  return "in " + h + "h" + (r ? " " + String(r).padStart(2,"0") + "m" : "");
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function resolveFlights(){
+  const now = melNow();
+  const items = schedule.map(f => {
+    const sched = schedSeconds(f);
+    const ac = live[f.id] || null;
+    let target = sched, etaMs = null, state = "scheduled";
+    if(ac && ac.eta_at){
+      etaMs = Date.parse(ac.eta_at);
+      if(!isNaN(etaMs)){
+        const parts = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date(etaMs));
+        const q = {}; for(const x of parts) q[x.type] = +x.value;
+        target = (q.hour%24)*3600 + q.minute*60 + q.second;
+        if(target - sched > 12*3600) target -= 86400;
+        if(sched - target > 12*3600) target += 86400;
+      }
+    }
+    if(ac){
+      if(f.type === "ARR" && ac.on_ground) state = "landed";
+      else if(f.type === "DEP" && !ac.on_ground) state = "airborne";
+      else if(f.type === "DEP" && ac.on_ground) state = "at-gate";
+      else state = "enroute";
+    }
+    let until = target - now.seconds;
+    const done = (state === "landed" || state === "airborne") || (!ac && until < -45*60);
+    const tomorrow = until < -45*60 && !done;
+    if(tomorrow) until += 86400;
+    return { ...f, sched, ac, etaMs, target, until, state, done, tomorrow };
+  });
+  items.sort((a,b) => a.sched - b.sched);
+  const next = items.filter(i => !i.done).sort((a,b) => a.until - b.until)[0] || null;
+  return { items, next, now };
 }
 
-
-function plotAdsbRadarBlips(matches) {
-    const layer = document.getElementById('adsb-radar-blips-layer');
-    if (!layer) return;
-    layer.innerHTML = matches.map(m => {
-        let x, y;
-        if (m.distanceNm !== null && m.distanceNm <= 260) {
-            const normX = (m.lon - (YMML_LON - 2.5)) / 5.0;
-            const normY = ((YMML_LAT + 2.5) - m.lat) / 5.0;
-            x = Math.max(54, Math.min(306, Math.round(45 + normX * 270)));
-            y = Math.max(36, Math.min(256, Math.round(25 + normY * 240)));
-        } else {
-            // Far away: pin to the edge of the scope in the correct bearing.
-            const brg = ((m.bearingFromMel ?? 0) * Math.PI) / 180;
-            x = Math.round(180 + Math.sin(brg) * 118);
-            y = Math.round(145 - Math.cos(brg) * 108);
-        }
-        const label = m.flightCode + ' ' + Math.round(m.distanceNm) + 'NM' + (m.stale ? ' ?' : '');
-        return `
-            <g transform="translate(${x}, ${y})">
-                <circle cx="0" cy="0" r="11" fill="#10B981" class="spot-pulse-ring" />
-                <circle cx="0" cy="0" r="5.5" fill="#10B981" stroke="#000000" stroke-width="2" />
-                <rect x="-50" y="-24" width="100" height="16" rx="3" fill="#064E3B" stroke="#10B981" stroke-width="1.2" />
-                <text x="0" y="-13" text-anchor="middle" fill="#F4F4F6" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">${label}</text>
-            </g>
-        `;
-    }).join('');
+function delayText(item){
+  const d = item.ac && typeof item.ac.delay_min === "number" ? item.ac.delay_min : null;
+  if(d === null) return null;
+  if(d >= 8)  return { cls:"late", text:"~" + d + " min late" };
+  if(d <= -8) return { cls:"good", text:"~" + Math.abs(d) + " min early" };
+  return { cls:"good", text:"On time" };
 }
 
-function clearAdsbRadarBlips() {
-            const layer = document.getElementById('adsb-radar-blips-layer');
-            if (layer) layer.innerHTML = '';
-        }
-        // =========================================================================
-        // 5. LIVE WEATHER & RUNWAY PREDICTOR (OPEN-METEO)
-        // =========================================================================
-        function predictRunwayFromWind(deg, kt) {
-            if (deg === null || kt === null || kt < 5) return '16';
-            const d = ((deg % 360) + 360) % 360;
-            if (d >= 110 && d <= 220) return '16';
-            if (d >= 221 && d <= 315) return '27';
-            if (d >= 316 || d <= 45) return '34';
-            return '09';
-        }
-        async function fetchWeather() {
-            const syncText = document.getElementById('sync-text');
-            const syncDot = document.getElementById('sync-dot');
-            if (syncText) syncText.textContent = 'SYNCING...';
-            if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-avOrange animate-ping';
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 8000);
-            try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${YMML_LAT}&longitude=${YMML_LON}&current=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn`;
-                const response = await fetch(url, { signal: controller.signal });
-                clearTimeout(timeoutId);
-                if (!response.ok) throw new Error('Weather API unavailable');
-                const data = await response.json();
-                if (data && data.current) {
-                    weatherData = {
-                        windKt: Math.round(data.current.wind_speed_10m),
-                        gustKt: typeof data.current.wind_gusts_10m === 'number' ? Math.round(data.current.wind_gusts_10m) : null,
-                        windDeg: Math.round(data.current.wind_direction_10m),
-                        qnh: Math.round(data.current.surface_pressure),
-                        temp: Math.round(data.current.temperature_2m)
-                    };
-                    const clock = getMelbourneClock();
-                    if (syncText) syncText.textContent = `SYNCED ${clock.timeFormatted}`;
-                    if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-avEmerald';
-                    renderWeatherAndRunway();
-                }
-            } catch (err) {
-                clearTimeout(timeoutId);
-                if (syncText) syncText.textContent = 'OFFLINE / CACHED';
-                if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-inkSecondary';
-                renderWeatherAndRunway();
-            }
-        }
-        function setRunwayMode(mode) {
-            runwayOverride = mode;
-            renderWeatherAndRunway();
-        }
-        function highlightActiveSpottingDot(activeKey) {
-            const dots = ['sunbury', 'operations', 'oaklands'];
-            const defaultColors = {
-                sunbury: '#38BDF8',
-                operations: '#38BDF8',
-                oaklands: '#10B981'
-            };
-            dots.forEach(key => {
-                const pulse = document.getElementById(`pulse-${key}`);
-                const dot = document.getElementById(`dot-${key}`);
-                const label = document.getElementById(`label-${key}`);
-                if (!pulse || !dot || !label) return;
-                if (key === activeKey) {
-                    pulse.classList.remove('hidden');
-                    dot.setAttribute('fill', '#FF5A1F');
-                    dot.setAttribute('r', '6.5');
-                    label.setAttribute('fill', '#FF5A1F');
-                } else {
-                    pulse.classList.add('hidden');
-                    dot.setAttribute('fill', defaultColors[key]);
-                    dot.setAttribute('r', '5');
-                    label.setAttribute('fill', '#9CA3AF');
-                }
-            });
-        }
-        function renderWeatherAndRunway() {
-            const { windKt, gustKt, windDeg, qnh, temp } = weatherData;
-            const windEl = document.getElementById('stat-wind');
-            const qnhEl = document.getElementById('stat-qnh');
-            const tempEl = document.getElementById('stat-temp');
-            const windArrow = document.getElementById('svg-wind-arrow');
-            if (windKt !== null && windDeg !== null && windEl && qnhEl && tempEl && windArrow) {
-                const gustPart = (gustKt !== null && gustKt > windKt + 2) ? ` G${gustKt}` : '';
-                windEl.textContent = `${String(windDeg).padStart(3, '0')}° ${windKt}${gustPart}KT`;
-                qnhEl.textContent = `${qnh} hPa`;
-                tempEl.textContent = `${temp}°C`;
-                windArrow.setAttribute('transform', `rotate(${windDeg} 180 145)`);
-                windArrow.style.opacity = '1';
-            } else if (windArrow) {
-                windArrow.style.opacity = '0.25';
-            }
-            const chosenRwy = runwayOverride === 'AUTO'
-                ? predictRunwayFromWind(windDeg, windKt)
-                : runwayOverride;
-            const info = RUNWAY_DETAILS[chosenRwy] || RUNWAY_DETAILS['16'];
-            const isManual = runwayOverride !== 'AUTO';
-            const kickerEl = document.getElementById('rwy-status-kicker');
-            const rwyEl = document.getElementById('active-rwy-display');
-            const spotEl = document.getElementById('best-spot-badge');
-            if (kickerEl) kickerEl.textContent = isManual ? 'MANUAL OVERRIDE RWY' : 'LIKELY ARRIVAL RWY';
-            if (rwyEl) rwyEl.textContent = info.name;
-            if (spotEl) spotEl.textContent = info.spot;
-            highlightActiveSpottingDot(info.activeDot);
-            const rect1634 = document.getElementById('rect-1634');
-            const rect0927 = document.getElementById('rect-0927');
-            const pointer = document.getElementById('svg-threshold-pointer');
-            if (rect1634 && rect0927) {
-                if (info.axis === '1634') {
-                    rect1634.setAttribute('fill', '#064E3B');
-                    rect1634.setAttribute('stroke', '#10B981');
-                    rect0927.setAttribute('fill', '#181B20');
-                    rect0927.setAttribute('stroke', '#4B5563');
-                } else {
-                    rect0927.setAttribute('fill', '#064E3B');
-                    rect0927.setAttribute('stroke', '#10B981');
-                    rect1634.setAttribute('fill', '#181B20');
-                    rect1634.setAttribute('stroke', '#4B5563');
-                }
-            }
-            if (pointer) {
-                pointer.setAttribute('transform', info.pointer);
-            }
-            document.querySelectorAll('.rwy-btn').forEach(btn => {
-                const val = btn.getAttribute('data-rwy');
-                if (val === runwayOverride) {
-                    btn.className = 'rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] bg-avOrange text-black border-avOrange transition';
-                } else {
-                    btn.className = 'rwy-btn min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] bg-canvas text-inkPrimary border-borderLine hover:border-avOrange transition';
-                }
-            });
-        }
-        // =========================================================================
-        // 6. FULL REFRESH & TOUCH/MOUSE PULL-DOWN-TO-REFRESH GESTURE
-        // =========================================================================
-        async function triggerFullRefresh(showFeedback = false) {
-            if (isRefreshing) return;
-            isRefreshing = true;
-            const icon = document.getElementById('refresh-icon');
-            if (icon) icon.classList.add('animate-spin');
-            try {
-                await Promise.allSettled([fetchWeather(), fetchAdsbRadar()]);
-                renderSchedule(true);
-                if (showFeedback) {
-                    const activeCount = Object.keys(liveAdsbMatches).length;
-                    showToast(activeCount > 0 ? `RADAR SYNCED • ${activeCount} A380 LIVE` : 'RADAR & METAR SYNCED');
-                }
-            } finally {
-                isRefreshing = false;
-                if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 350);
-            }
-        }
-        function initPullToRefresh() {
-            const drawer = document.getElementById('ptr-drawer');
-            const label = document.getElementById('ptr-label');
-            const icon = document.getElementById('ptr-icon');
-            if (!drawer || !label || !icon) return;
-            let startY = 0;
-            let pulling = false;
-            let currentPull = 0;
-            const THRESHOLD = 74;
-            const MAX_PULL = 112;
-            function onTouchStart(e) {
-                if (isRefreshing) return;
-                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-                if (scrollTop <= 2 && e.touches && e.touches.length === 1) {
-                    startY = e.touches[0].clientY;
-                    pulling = true;
-                    currentPull = 0;
-                    drawer.classList.add('ptr-dragging');
-                }
-            }
-            function onTouchMove(e) {
-                if (!pulling || !e.touches || e.touches.length !== 1) return;
-                const deltaY = e.touches[0].clientY - startY;
-                if (deltaY <= 0) {
-                    currentPull = 0;
-                    drawer.style.height = '0px';
-                    drawer.style.opacity = '0';
-                    return;
-                }
-                // Rubber-band resistance
-                currentPull = Math.min(MAX_PULL, Math.round(deltaY * 0.52));
-                drawer.style.height = `${currentPull}px`;
-                drawer.style.opacity = `${Math.min(1, currentPull / 48)}`;
-                if (currentPull >= THRESHOLD) {
-                    label.textContent = 'RELEASE TO SYNC';
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    label.textContent = 'PULL TO REFRESH RADAR';
-                    icon.style.transform = 'rotate(0deg)';
-                }
-            }
-            async function onTouchEnd() {
-                if (!pulling) return;
-                pulling = false;
-                drawer.classList.remove('ptr-dragging');
-                if (currentPull >= THRESHOLD) {
-                    drawer.style.height = '54px';
-                    drawer.style.opacity = '1';
-                    label.textContent = 'SYNCING LIVE DATA...';
-                    icon.style.transform = 'rotate(0deg)';
-                    icon.classList.add('animate-spin');
-                    await triggerFullRefresh(true);
-                    icon.classList.remove('animate-spin');
-                    drawer.style.height = '0px';
-                    drawer.style.opacity = '0';
-                    label.textContent = 'PULL TO REFRESH RADAR';
-                } else {
-                    drawer.style.height = '0px';
-                    drawer.style.opacity = '0';
-                }
-                currentPull = 0;
-            }
-            window.addEventListener('touchstart', onTouchStart, { passive: true });
-            window.addEventListener('touchmove', onTouchMove, { passive: true });
-            window.addEventListener('touchend', onTouchEnd, { passive: true });
-            window.addEventListener('touchcancel', onTouchEnd, { passive: true });
-        }
-        // =========================================================================
-        // 7. SCHEDULE COMPUTATION, DELAY DELTA & TIMETABLE RENDER
-        // =========================================================================
-        function setFilter(filter) {
-            activeFilter = filter;
-            updateFilterButtons();
-            renderSchedule(true);
-        }
-        function updateFilterButtons() {
-            ['ALL', 'ARR', 'DEP'].forEach(key => {
-                const btn = document.getElementById(`filter-${key}`);
-                if (!btn) return;
-                if (key === activeFilter) {
-                    btn.className = 'filter-tab min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] bg-inkPrimary text-black border-inkPrimary transition';
-                } else {
-                    btn.className = 'filter-tab min-h-[44px] font-mono text-[13px] font-bold rounded-lg border-[1.5px] bg-canvas text-inkSecondary border-borderLine hover:text-inkPrimary transition';
-                }
-            });
-        }
-        function toggleExpandRow(id) {
-            expandedId = (expandedId === id) ? null : id;
-            renderSchedule(true);
-        }
-        function toggleEditorDrawer() {
-            const drawer = document.getElementById('editor-drawer');
-            if (drawer) drawer.classList.toggle('hidden');
-        }
-        function handleAddFlight(e) {
-            e.preventDefault();
-            const flight = document.getElementById('f-flight').value.trim().toUpperCase();
-            const time = document.getElementById('f-time').value;
-            const airline = document.getElementById('f-airline').value.trim();
-            const type = document.getElementById('f-type').value;
-            const city = document.getElementById('f-city').value.trim();
-            const iata = document.getElementById('f-iata').value.trim().toUpperCase();
-            if (!flight || !time || !airline || !city || !iata) return;
-            const id = `${flight.toLowerCase()}_${Date.now()}`;
-            schedule.push({
-                id,
-                flight,
-                icao: deriveIcaoCallsign(flight),
-                airline,
-                type,
-                time,
-                city,
-                iata,
-                notes: 'Custom A380 Entry (T2)',
-                custom: true
-            });
-            safeSetJSON(STORAGE_KEY, schedule);
-            e.target.reset();
-            const drawer = document.getElementById('editor-drawer');
-            if (drawer) drawer.classList.add('hidden');
-            triggerFullRefresh(false);
-            showToast(`ADDED ${flight} TO SCHEDULE`);
-        }
-        function deleteFlight(event, id) {
-            if (event) event.stopPropagation();
-            if (schedule.length <= 1) {
-                showToast('KEEP AT LEAST ONE FLIGHT');
-                return;
-            }
-            schedule = schedule.filter(item => item.id !== id);
-            delete flightOffsets[id];
-            safeSetJSON(STORAGE_KEY, schedule);
-            safeSetJSON(OFFSETS_STORAGE_KEY, flightOffsets);
-            if (expandedId === id) expandedId = null;
-            renderSchedule(true);
-            showToast('FLIGHT REMOVED');
-        }
-        function resetScheduleToDefault() {
-            schedule = DEFAULT_FLIGHTS.map(f => ({ ...f }));
-            flightOffsets = {};
-            safeSetJSON(STORAGE_KEY, schedule);
-            safeSetJSON(OFFSETS_STORAGE_KEY, flightOffsets);
-            expandedId = null;
-            const drawer = document.getElementById('editor-drawer');
-            if (drawer) drawer.classList.add('hidden');
-            triggerFullRefresh(false);
-            showToast('DEC 2026 AEDT SCHEDULE RESTORED');
-        }
-        function computeFlightStates(nowSeconds) {
-            const PASSED_GRACE_SECONDS = 15 * 60;
-            const nowEpochMs = Date.now();
-            const enriched = schedule.map(item => {
-                const parts = String(item.time || '00:00').split(':');
-                const hh = parseInt(parts[0], 10) || 0;
-                const mm = parseInt(parts[1], 10) || 0;
-                const schedSeconds = hh * 3600 + mm * 60;
-                const offsetMinutes = getFlightOffsetMinutes(item.id);
-                const offsetSeconds = offsetMinutes * 60;
-                const adsb = liveAdsbMatches[item.id];
-                const hasLiveAdsb = Boolean(adsb);
-                let effectiveTargetSeconds = schedSeconds + offsetSeconds;
-                let delta = effectiveTargetSeconds - nowSeconds;
-                let liveDelayMinutes = offsetMinutes;
-                if (hasLiveAdsb && item.type === 'ARR' && adsb.etaAtMs && !adsb.onGround) {
-                    if (true) {
-                        delta = Math.max(0, Math.round((adsb.etaAtMs - nowEpochMs) / 1000));
-                        effectiveTargetSeconds = nowSeconds + delta;
-                        // Calculate real-time delay vs scheduled arrival time (accounting for midnight wrap)
-                        let rawDiffSec = effectiveTargetSeconds - schedSeconds;
-                        if (rawDiffSec < -43200) rawDiffSec += 86400;
-                        if (rawDiffSec > 43200) rawDiffSec -= 86400;
-                        liveDelayMinutes = (typeof adsb.delayMin === 'number') ? adsb.delayMin : Math.round(rawDiffSec / 60) + 10;
-                    }
-                } else if (hasLiveAdsb && item.type === 'DEP' && !adsb.onGround) {
-                    delta = 0;
-                    effectiveTargetSeconds = nowSeconds;
-                    liveDelayMinutes = 0;
-                } else if (hasLiveAdsb && item.type === 'ARR' && adsb.onGround) {
-                    delta = 0;
-                    effectiveTargetSeconds = nowSeconds;
-                }
-                const isPassed = !hasLiveAdsb && delta < -PASSED_GRACE_SECONDS;
-                const isImminent = !isPassed && delta <= 45 * 60;
-                const sortKey = isPassed ? effectiveTargetSeconds + 86400 : effectiveTargetSeconds;
-                const secondsUntil = isPassed ? (86400 + delta) : delta;
-                return {
-                    ...item,
-                    icao: deriveIcaoCallsign(item.flight, item.icao),
-                    schedSeconds,
-                    offsetMinutes,
-                    liveDelayMinutes,
-                    effectiveTargetSeconds,
-                    effectiveTimeFormatted: formatClockFromSeconds(effectiveTargetSeconds),
-                    hasLiveAdsb,
-                    adsbData: hasLiveAdsb ? adsb : null,
-                    delta,
-                    secondsUntil,
-                    isPassed,
-                    isImminent,
-                    sortKey,
-                    isNext: false,
-                    isTomorrow: isPassed
-                };
-            });
-            enriched.sort((a, b) => a.sortKey - b.sortKey);
-            let nextFlight = enriched.find(f => !f.isPassed);
-            if (!nextFlight && enriched.length > 0) {
-                nextFlight = enriched[0];
-            }
-            if (nextFlight) {
-                nextFlight.isNext = true;
-            }
-            return { allSorted: enriched, nextFlight };
-        }
-        function updateSpotlightBanner(nextFlight) {
-            if (!nextFlight) return;
-            currentNextFlightId = nextFlight.id;
-            const isArr = nextFlight.type === 'ARR';
-            const badge = document.getElementById('spot-direction-badge');
-            if (badge) {
-                badge.textContent = isArr ? 'ARRIVAL' : 'DEPARTURE';
-                badge.className = isArr
-                    ? 'font-mono text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avEmerald/20 text-avEmerald border border-avEmerald/40'
-                    : 'font-mono text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avSky/20 text-avSky border border-avSky/40';
-            }
-            const statusBadge = document.getElementById('spot-status-badge');
-            if (statusBadge) {
-                if (nextFlight.hasLiveAdsb) {
-                    if (!isArr) {
-                        statusBadge.textContent = (nextFlight.adsbData && nextFlight.adsbData.onGround) ? 'ON GROUND AT MEL' : 'LIVE AIRBORNE';
-                        statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avEmerald text-black';
-                    } else if (nextFlight.liveDelayMinutes >= 5) {
-                        statusBadge.textContent = `ADS-B • +${nextFlight.liveDelayMinutes}M LATE`;
-                        statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avOrange text-black';
-                    } else if (nextFlight.liveDelayMinutes <= -5) {
-                        statusBadge.textContent = `ADS-B • ${Math.abs(nextFlight.liveDelayMinutes)}M EARLY`;
-                        statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avEmerald text-black';
-                    } else {
-                        statusBadge.textContent = 'ADS-B LIVE • ON TIME';
-                        statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avEmerald text-black';
-                    }
-                } else if (nextFlight.offsetMinutes >= 5) {
-                    statusBadge.textContent = `DELAYED +${nextFlight.offsetMinutes}M`;
-                    statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avOrange/20 text-avOrange border border-avOrange/50';
-                } else if (nextFlight.offsetMinutes !== 0) {
-                    const sign = nextFlight.offsetMinutes > 0 ? `+${nextFlight.offsetMinutes}M` : `${nextFlight.offsetMinutes}M`;
-                    statusBadge.textContent = `EST (${sign})`;
-                    statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-avSky/20 text-avSky border border-avSky/50';
-                } else {
-                    statusBadge.textContent = 'ON TIME / SCHED';
-                    statusBadge.className = 'font-mono text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-canvas text-inkSecondary border border-borderLine';
-                }
-            }
-            const airlineEl = document.getElementById('spot-airline-flight');
-            const routeEl = document.getElementById('spot-route');
-            if (airlineEl) airlineEl.textContent = `${nextFlight.airline.toUpperCase()} ${nextFlight.flight}`;
-            if (routeEl) {
-                routeEl.textContent = isArr
-                    ? `${nextFlight.iata} -> MEL (${nextFlight.city.toUpperCase()})`
-                    : `MEL -> ${nextFlight.iata} (${nextFlight.city.toUpperCase()})`;
-            }
-            const timeKicker = document.getElementById('spot-time-kicker');
-            const estTimeEl = document.getElementById('spot-est-time');
-            const schedCompareEl = document.getElementById('spot-sched-compare');
-            if (timeKicker && estTimeEl && schedCompareEl) {
-                const hasShift = nextFlight.hasLiveAdsb || nextFlight.offsetMinutes !== 0;
-                if (hasShift && nextFlight.effectiveTimeFormatted !== nextFlight.time) {
-                    timeKicker.textContent = nextFlight.hasLiveAdsb ? 'LIVE ADS-B EST' : 'ADJUSTED EST';
-                    estTimeEl.textContent = nextFlight.effectiveTimeFormatted;
-                    schedCompareEl.textContent = `SCHED ${nextFlight.time} -> EST ${nextFlight.effectiveTimeFormatted}`;
-                    schedCompareEl.classList.remove('hidden');
-                } else if (nextFlight.hasLiveAdsb) {
-                    timeKicker.textContent = 'ADS-B EST (AEDT)';
-                    estTimeEl.textContent = nextFlight.effectiveTimeFormatted;
-                    schedCompareEl.textContent = `SCHED ${nextFlight.time} (ON TIME)`;
-                    schedCompareEl.classList.remove('hidden');
-                } else {
-                    timeKicker.textContent = 'SCHED (AEDT)';
-                    estTimeEl.textContent = nextFlight.time;
-                    schedCompareEl.classList.add('hidden');
-                }
-            }
-            const adsbStrip = document.getElementById('spot-adsb-live-strip');
-            if (adsbStrip) {
-                if (nextFlight.hasLiveAdsb && nextFlight.adsbData) {
-                    const a = nextFlight.adsbData;
-                    const csEl = document.getElementById('spot-adsb-callsign');
-                    const mEl = document.getElementById('spot-adsb-metrics');
-                                    const ageM = a.lastSeenAtMs ? Math.max(0, Math.round((Date.now() - a.lastSeenAtMs) / 60000)) : null;
-                if (csEl) csEl.textContent = (a.stale ? 'LAST SEEN • ' : 'ADS-B LIVE • ') +
-                    [a.callsign, a.reg].filter(Boolean).join(' • ');
-                if (mEl) mEl.textContent = `${Math.round(a.distanceNm)} NM • ${a.altitudeFt.toLocaleString()} FT • ${a.groundspeedKt} KT` +
-                    (ageM !== null && ageM > 2 ? ` • ${ageM}M AGO` : '');
-                    if (mEl) mEl.textContent = `${a.distanceNm} NM • ${a.altitudeFt.toLocaleString()} FT • ${a.groundspeedKt} KT`;
-                    adsbStrip.classList.remove('hidden');
-                } else {
-                    adsbStrip.classList.add('hidden');
-                }
-            }
-            const countdownLabel = document.getElementById('spot-countdown-label');
-            if (countdownLabel) {
-                countdownLabel.textContent = nextFlight.hasLiveAdsb
-                    ? (isArr ? 'LIVE TOUCHDOWN ETA' : (nextFlight.adsbData && nextFlight.adsbData.onGround ? 'ON GROUND AT MEL' : 'DEPARTED YMML'))
-                    : (nextFlight.offsetMinutes !== 0 ? 'ADJUSTED COUNTDOWN' : 'COUNTDOWN');
-            }
-            const countdownEl = document.getElementById('spot-countdown');
-            if (countdownEl) {
-                if (nextFlight.hasLiveAdsb && !isArr) {
-                    countdownEl.textContent = nextFlight.adsbData.onGround ? 'ON GROUND AT MEL' : `AIRBORNE (${Math.round(nextFlight.adsbData.distanceNm)} NM OUT)`;
-                } else if (nextFlight.isTomorrow) {
-                    countdownEl.textContent = `TOMORROW IN ${formatDurationHMS(nextFlight.secondsUntil)}`;
-                } else if (nextFlight.delta <= 0) {
-                    countdownEl.textContent = `DUE NOW (+${Math.floor(Math.abs(nextFlight.delta) / 60)}M)`;
-                } else {
-                    countdownEl.textContent = `IN ${formatDurationHMS(nextFlight.delta)}`;
-                }
-            }
-            const offsetStatusEl = document.getElementById('spot-offset-status');
-            if (offsetStatusEl) {
-                if (nextFlight.offsetMinutes === 0) {
-                    offsetStatusEl.textContent = 'ON SCHEDULE (0M)';
-                    offsetStatusEl.className = 'font-mono text-[12px] font-bold text-inkSecondary tabular';
-                } else {
-                    const sign = nextFlight.offsetMinutes > 0 ? `+${nextFlight.offsetMinutes}M LATE` : `${Math.abs(nextFlight.offsetMinutes)}M EARLY`;
-                    offsetStatusEl.textContent = `${nextFlight.time} -> ${formatClockFromSeconds(nextFlight.schedSeconds + nextFlight.offsetMinutes * 60)} (${sign})`;
-                    offsetStatusEl.className = 'font-mono text-[12px] font-bold text-avOrange tabular';
-                }
-            }
-            const fr24Link = document.getElementById('spot-fr24-link');
-            const faLink = document.getElementById('spot-fa-link');
-            if (fr24Link) fr24Link.href = `https://www.flightradar24.com/data/flights/${nextFlight.flight.toLowerCase()}`;
-            if (faLink) faLink.href = `https://www.flightaware.com/live/flight/${nextFlight.icao}`;
-        }
-        function getRowCountdownText(item) {
-            if (item.hasLiveAdsb && item.type === 'DEP') {
-                return item.adsbData && item.adsbData.onGround ? 'ON GROUND' : 'AIRBORNE';
-            }
-            if (item.isTomorrow) {
-                return `IN ${formatDurationHMS(item.secondsUntil)}`;
-            }
-            if (item.delta <= 0) {
-                return 'DUE NOW';
-            }
-            return `IN ${formatDurationHMS(item.delta)}`;
-        }
-        function renderSchedule(forceRebuild = false) {
-            const clock = getMelbourneClock();
-            const { allSorted, nextFlight } = computeFlightStates(clock.secondsOfDay);
-            updateSpotlightBanner(nextFlight);
-            const visibleList = allSorted.filter(item => {
-                if (activeFilter === 'ALL') return true;
-                return item.type === activeFilter;
-            });
-            const container = document.getElementById('timetable-list');
-            if (!container) return;
-            const renderKey = visibleList.map(f => `${f.id}:${f.isPassed}:${f.isNext}:${f.offsetMinutes}:${f.hasLiveAdsb}:${f.liveDelayMinutes}:${expandedId === f.id}`).join('|');
-            if (forceRebuild || renderKey !== lastListRenderKey) {
-                lastListRenderKey = renderKey;
-                if (visibleList.length === 0) {
-                    container.innerHTML = `
-                        <div class="p-6 bg-canvas border-[1.5px] border-borderLine rounded-xl text-center font-mono text-[14px] text-inkSecondary">
-                            NO FLIGHTS IN THIS FILTER
-                        </div>
-                    `;
-                    return;
-                }
-                container.innerHTML = visibleList.map(item => buildFlightCardHTML(item)).join('');
-            } else {
-                visibleList.forEach(item => {
-                    const el = document.getElementById(`row-timer-${item.id}`);
-                    if (el) el.textContent = getRowCountdownText(item);
-                });
-            }
-        }
-        function buildFlightCardHTML(item) {
-            const isArr = item.type === 'ARR';
-            const isExpanded = expandedId === item.id;
-            const airlineAccent = getAirlineAccentClass(item.airline);
-            const hasOffset = item.offsetMinutes !== 0;
-            const pillClass = isArr
-                ? 'bg-avEmerald/20 text-avEmerald border border-avEmerald/40'
-                : 'bg-avSky/20 text-avSky border border-avSky/40';
-            const routeText = isArr
-                ? `${item.city} (${item.iata}) -> MEL`
-                : `MEL -> ${item.city} (${item.iata})`;
-            let statusColor = 'text-inkPrimary';
-            let statusSub = isArr ? 'SCHED ARR' : 'SCHED DEP';
-            if (item.hasLiveAdsb) {
-                statusColor = 'text-avEmerald';
-                if (!isArr) {
-                    statusSub = item.adsbData.onGround ? 'ON GROUND AT MEL' : `AIRBORNE ${Math.round(item.adsbData.distanceNm)}NM`;
-                } else if (item.liveDelayMinutes >= 5) {
-                    statusColor = 'text-avOrange';
-                    statusSub = `LATE +${item.liveDelayMinutes}M`;
-                } else if (item.adsbData.onGround) {
-                    statusSub = 'LANDED';
-                } else {
-                    statusSub = `ADS-B ${Math.round(item.adsbData.distanceNm)}NM`;
-                }
-            } else if (hasOffset) {
-                const sign = item.offsetMinutes > 0 ? `+${item.offsetMinutes}M` : `${item.offsetMinutes}M`;
-                statusColor = 'text-avOrange';
-                statusSub = item.offsetMinutes > 0 ? `DELAYED ${sign}` : `EST ${sign}`;
-            } else if (item.isNext) {
-                statusColor = 'text-avOrange';
-                statusSub = item.isTomorrow ? 'TOMORROW' : 'NEXT UP';
-            } else if (item.isTomorrow) {
-                statusColor = 'text-inkSecondary';
-                statusSub = 'TOMORROW';
-            } else if (item.isImminent) {
-                statusColor = 'text-avOrange';
-                statusSub = isArr ? 'ON APPROACH' : 'BOARDING';
-            }
-            const borderStyle = item.hasLiveAdsb
-                ? 'border-avEmerald bg-avEmerald/[0.08]'
-                : (item.isNext ? 'border-avOrange bg-avOrange/[0.06]' : 'border-borderLine bg-canvas');
-            const opacityStyle = (item.isTomorrow && !item.isNext && !isExpanded) ? 'opacity-75' : 'opacity-100';
-            const timeDisplay = (item.hasLiveAdsb || hasOffset) ? item.effectiveTimeFormatted : item.time;
-            const timeLabel = item.hasLiveAdsb
-                ? `ADS-B (SCHED ${item.time})`
-                : (hasOffset ? `EST (SCHED ${item.time})` : 'SCHED AEDT');
-            const offsetLabelText = item.offsetMinutes === 0
-                ? '0M (ON SCHEDULE)'
-                : (item.offsetMinutes > 0 ? `+${item.offsetMinutes}M LATE` : `${Math.abs(item.offsetMinutes)}M EARLY`);
-            return `
-                <div class="border-[1.5px] ${borderStyle} ${airlineAccent} ${opacityStyle} rounded-xl overflow-hidden transition">
-                    <div onclick="toggleExpandRow('${item.id}')" role="button" tabindex="0"
-                        class="p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-elevated active:bg-card transition select-none">
-                        <div class="shrink-0">
-                            <div class="font-mono text-[22px] font-bold text-inkPrimary tabular leading-none">
-                                ${timeDisplay}
-                            </div>
-                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider ${item.hasLiveAdsb ? 'text-avEmerald' : (hasOffset ? 'text-avOrange' : 'text-inkSecondary')} mt-1">
-                                ${timeLabel}
-                            </div>
-                            <span class="inline-block mt-1.5 px-2 py-0.5 rounded font-mono text-[12px] font-bold uppercase tracking-wider ${pillClass}">
-                                ${item.type}
-                            </span>
-                        </div>
-                        <div class="min-w-0 flex-1 px-1">
-                            <div class="font-display text-[19px] font-bold text-inkPrimary leading-tight truncate">
-                                ${item.flight} <span class="font-normal text-inkSecondary">/</span> ${item.airline}
-                            </div>
-                            <div class="font-mono text-[14px] font-medium text-inkSecondary mt-1 truncate">
-                                ${routeText}
-                            </div>
-                            ${item.hasLiveAdsb && item.adsbData ? `
-                                <div class="font-mono text-[12px] font-bold text-avEmerald mt-0.5 truncate">
-                                    ${[item.adsbData.callsign, item.adsbData.reg].filter(Boolean).join(' • ')} • ${Math.round(item.adsbData.distanceNm)} NM • ${item.adsbData.altitudeFt.toLocaleString()} FT • ${item.adsbData.groundspeedKt} KT${item.adsbData.stale ? ' • LAST SEEN' : ''}
-                                </div>
-                            ` : (item.notes ? `
-                                <div class="font-mono text-[12px] text-inkSecondary/80 mt-0.5 truncate">
-                                    ${item.notes}
-                                </div>
-                            ` : '')}
-                        </div>
-                        <div class="text-right shrink-0">
-                            <div id="row-timer-${item.id}" class="font-mono text-[16px] font-bold tabular leading-tight ${statusColor}">
-                                ${getRowCountdownText(item)}
-                            </div>
-                            <div class="font-mono text-[12px] font-semibold uppercase tracking-wider text-inkSecondary mt-1.5">
-                                ${statusSub}
-                            </div>
-                        </div>
-                    </div>
-                    ${isExpanded ? `
-                        <div class="p-4 bg-elevated border-t-[1.5px] border-borderLine space-y-3">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <a href="https://www.flightradar24.com/data/flights/${item.flight.toLowerCase()}" target="_blank" rel="noopener noreferrer"
-                                    class="min-h-[46px] flex items-center justify-center bg-canvas border-[1.5px] border-borderLine hover:border-avOrange rounded-lg font-mono text-[13px] font-bold text-inkPrimary text-center px-2 transition">
-                                    FLIGHTRADAR24
-                                </a>
-                                <a href="https://www.flightaware.com/live/flight/${item.icao}" target="_blank" rel="noopener noreferrer"
-                                    class="min-h-[46px] flex items-center justify-center bg-canvas border-[1.5px] border-borderLine hover:border-avSky rounded-lg font-mono text-[13px] font-bold text-inkPrimary text-center px-2 transition">
-                                    FLIGHTAWARE (${item.icao})
-                                </a>
-                            </div>
-                            ${item.custom ? `
-                                <button type="button" onclick="deleteFlight(event, '${item.id}')"
-                                    class="w-full min-h-[44px] bg-canvas border-[1.5px] border-red-500/50 hover:bg-red-500/15 rounded-lg font-mono text-[13px] font-bold text-red-400 uppercase tracking-wider transition">
-                                    DELETE CUSTOM FLIGHT
-                                </button>
-                            ` : ''}
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-        // =========================================================================
-        // 8. TOAST & ROCK-SOLID 1-SECOND MASTER TICK LOOP
-        // =========================================================================
-        let toastTimeout = null;
-        function showToast(message) {
-            const banner = document.getElementById('toast-banner');
-            const text = document.getElementById('toast-text');
-            if (!banner || !text) return;
-            text.textContent = message;
-            banner.classList.remove('opacity-0');
-            banner.classList.add('opacity-100');
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                banner.classList.remove('opacity-100');
-                banner.classList.add('opacity-0');
-            }, 2400);
-        }
-        function tick() {
-            try {
-                const clock = getMelbourneClock();
-                const clockEl = document.getElementById('mel-clock');
-                const tzEl = document.getElementById('mel-tz');
-                if (clockEl) clockEl.textContent = clock.timeFormatted;
-                if (tzEl) tzEl.textContent = `${clock.tzName} MEL`;
-                renderSchedule(false);
-            } catch (err) {
-                console.error('Tick recovery:', err);
-            }
-        }
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                updateFilterButtons();
-                renderWeatherAndRunway();
-                initPullToRefresh();
-                tick();
-            } catch (err) {
-                console.error('Initial render recovery:', err);
-            }
-            // Start 1-second clock and countdown loop immediately
-            setInterval(tick, 1000);
-            // Immediately sync live weather & ADS-B radar on page load/refresh
-            triggerFullRefresh(false);
-            // Background auto-polling intervals
-            setInterval(() => fetchWeather(), 10 * 60 * 1000);
-            setInterval(() => fetchAdsbRadar(), 60 * 1000);
-        });
-    </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js').catch(() => {});
-            });
-        }
-    </script>
+function statusFor(item){
+  const ac = item.ac;
+  if(item.state === "landed")   return { main:"Landed", sub:"on the ground" };
+  if(item.state === "airborne") return { main:"Departed", sub:"airborne" };
+  if(item.state === "at-gate")  return { main:"At the gate", sub:fmtIn(item.until) };
+  if(item.state === "enroute"){
+    const d = delayText(item);
+    const eta = item.etaMs ? "ETA " + fmtClockFromMs(item.etaMs) : fmtIn(item.until);
+    return { main: d ? d.text : "En route", cls: d ? d.cls : "", sub: eta + (ac.stale ? " · last seen" : "") };
+  }
+  if(item.done) return { main:"—", sub:"earlier today" };
+  return { main:"Scheduled", sub: item.tomorrow ? "tomorrow" : fmtIn(item.until) };
+}
+
+function tickClass(f){
+  if(/^EK/.test(f.flight)) return "ek";
+  if(/^SQ/.test(f.flight)) return "sq";
+  return "other";
+}
+function routeText(f){
+  return f.type === "ARR" ? esc(f.city) + " → Melbourne" : "Melbourne → " + esc(f.city);
+}
+function predictRunway(){
+  if(runwayOverride !== "AUTO") return runwayOverride;
+  if(!weather || weather.windDeg === null || weather.windKt < 5) return "16";
+  const d = ((weather.windDeg % 360) + 360) % 360;
+  if(d >= 110 && d <= 220) return "16";
+  if(d >= 221 && d <= 315) return "27";
+  if(d >= 316 || d <= 45) return "34";
+  return "09";
+}
+
+function heroSentence(item, rwy){
+  const spot = RUNWAYS[rwy].spotName;
+  const ac = item.ac;
+  const d = delayText(item);
+  let lead;
+  if(item.state === "enroute" && item.etaMs){
+    lead = d && d.cls === "late"
+      ? "Running <span class='late'>" + esc(d.text.replace("~","about ")) + "</span> — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> against a " + item.time + " schedule."
+      : "On time — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> for a " + item.time + " schedule.";
+    if(ac && typeof ac.distance_nm === "number")
+      lead += " Currently " + Math.round(ac.distance_nm).toLocaleString("en-AU") + " nm out" +
+              (ac.stale ? ", last seen a while ago — it may be in a coverage gap." : ".");
+  } else if(item.state === "at-gate"){
+    lead = "The aircraft is on the ground at Tullamarine, due out at <b>" + item.time + "</b>.";
+  } else if(item.type === "ARR"){
+    lead = "Due in at <b>" + item.time + "</b>. No live position yet — it will appear here once receivers pick it up.";
+  } else {
+    lead = "Due out at <b>" + item.time + "</b>.";
+  }
+  const watch = item.type === "ARR"
+    ? " Wind favours <b>runway " + rwy + "</b> for the arrival; <b>" + spot + "</b> is the spot."
+    : " Wind favours <b>runway " + rwy + "</b> for departure; watch the climb from <b>" + spot + "</b>.";
+  return lead + watch;
+}
+
+function renderHero(next, rwy){
+  const el = document.getElementById("hero");
+  if(!next){ el.innerHTML = "<p class='sentence'>No movements left today.</p>"; return; }
+  const ac = next.ac;
+  const reg = ac && ac.reg ? " <span class='reg'>· " + esc(ac.reg) + "</span>" : "";
+  const callsign = ac && ac.callsign && ac.callsign !== next.icao
+    ? " <span class='reg'>· flying as " + esc(ac.callsign) + "</span>" : "";
+  const route = next.type === "ARR"
+    ? "<b>" + esc(next.city) + "</b> <span class='arrow'>→</span> <b>Melbourne</b>"
+    : "<b>Melbourne</b> <span class='arrow'>→</span> <b>" + esc(next.city) + "</b>";
+  const countLabel = next.state === "enroute" ? "to touchdown"
+                   : next.type === "ARR" ? "to scheduled arrival" : "to pushback";
+  el.innerHTML =
+    "<div class='kicker'>Next movement · " + (next.type === "ARR" ? "Arrival" : "Departure") +
+      (next.tomorrow ? " · tomorrow" : "") + "</div>" +
+    "<div class='hero-flight'>" + esc(next.flight) +
+      "<span class='airline'>" + esc(next.airline || "") + "</span></div>" +
+    "<div class='hero-route'>" + route + reg + callsign + "</div>" +
+    "<div class='countdown' id='countdown'>" + fmtCountdown(next.until) +
+      "<small>" + countLabel + "</small></div>" +
+    "<p class='sentence'>" + heroSentence(next, rwy) + "</p>" +
+    "<div class='hero-links'>" +
+      "<a href='https://www.flightradar24.com/data/flights/" + esc(next.flight.toLowerCase()) +
+        "' target='_blank' rel='noopener'>Flightradar24</a>" +
+      "<a href='https://www.flightaware.com/live/flight/" + esc(next.icao || next.flight) +
+        "' target='_blank' rel='noopener'>FlightAware</a>" +
+    "</div>";
+}
+
+function detailHtml(item){
+  const ac = item.ac;
+  let lines = [];
+  lines.push("<b>" + esc(item.airline || "") + "</b> · A380-800 · " +
+             (item.type === "ARR" ? "arrives" : "departs") + " " + item.time +
+             (item.iata ? " · " + esc(item.iata) : ""));
+  if(ac){
+    const bits = [];
+    if(ac.reg) bits.push("aircraft <b>" + esc(ac.reg) + "</b>");
+    if(ac.callsign) bits.push("callsign <span class='mono'>" + esc(ac.callsign) + "</span>");
+    if(typeof ac.distance_nm === "number" && !ac.on_ground)
+      bits.push(Math.round(ac.distance_nm).toLocaleString("en-AU") + " nm from Melbourne");
+    if(ac.alt_ft) bits.push(Math.round(ac.alt_ft).toLocaleString("en-AU") + " ft");
+    if(ac.gs_kt) bits.push(ac.gs_kt + " kt");
+    if(bits.length) lines.push("Live: " + bits.join(" · ") + (ac.stale ? " · <b>last seen</b>, in a coverage gap" : ""));
+    if(item.etaMs && item.state === "enroute")
+      lines.push("Estimated touchdown <b>" + fmtClockFromMs(item.etaMs) + "</b>" +
+                 (typeof ac.delay_min === "number"
+                   ? " (" + (ac.delay_min >= 0 ? "+" : "") + ac.delay_min + " min against the gate schedule)" : ""));
+  } else if(!item.done){
+    lines.push("No live position yet.");
+  }
+  let html = lines.join("<br>");
+  html += "<br><a href='https://www.flightradar24.com/data/flights/" + esc(item.flight.toLowerCase()) +
+          "' target='_blank' rel='noopener'>Flightradar24</a>" +
+          "<a href='https://www.flightaware.com/live/flight/" + esc(item.icao || item.flight) +
+          "' target='_blank' rel='noopener'>FlightAware</a>";
+  if(item.custom)
+    html += "<br><button class='del' data-del='" + esc(item.id) + "'>Remove this flight</button>";
+  return html;
+}
+
+function renderTimetable(items, next){
+  const el = document.getElementById("timetable");
+  document.getElementById("sched-note").textContent =
+    items.length + " movements · tap one for detail";
+  el.innerHTML = items.map(item => {
+    const st = statusFor(item);
+    const cls = "row" + (next && item.id === next.id ? " next" : "") + (item.done ? " past" : "");
+    let html = "<button class='" + cls + "' data-id='" + esc(item.id) + "'>" +
+      "<span class='time'>" + item.time + "</span>" +
+      "<span class='what'><span class='flight'><span class='tick " + tickClass(item) + "'></span>" +
+        esc(item.flight) + "</span>" +
+        "<span class='route' style='display:block'>" + routeText(item) +
+        (item.ac && item.ac.reg ? " · " + esc(item.ac.reg) : "") + "</span></span>" +
+      "<span class='status'><span class='" + (st.cls || "") + "'>" + esc(st.main) + "</span>" +
+        "<span class='sub' style='display:block'>" + esc(st.sub) + "</span></span>" +
+      "</button>";
+    if(expandedId === item.id)
+      html += "<div class='detail'>" + detailHtml(item) + "</div>";
+    return html;
+  }).join("");
+  el.querySelectorAll(".row").forEach(row => {
+    row.addEventListener("click", () => {
+      expandedId = expandedId === row.dataset.id ? null : row.dataset.id;
+      render();
+    });
+  });
+  el.querySelectorAll("[data-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      schedule = schedule.filter(f => f.id !== btn.dataset.del);
+      saveSchedule(); expandedId = null; render();
+    });
+  });
+}
+
+function renderAirfield(rwy){
+  const windEl = document.getElementById("wind");
+  if(weather && weather.windDeg !== null){
+    const gust = weather.gustKt && weather.gustKt > weather.windKt + 2
+      ? ", gusting " + weather.gustKt : "";
+    windEl.innerHTML = "Wind <b>" + String(weather.windDeg).padStart(3,"0") + "° at " +
+      weather.windKt + " kt</b>" + gust + ". QNH " + weather.qnh + ", " + weather.temp +
+      "°C. Arrivals and departures most likely on <b>runway " + rwy + "</b>" +
+      (runwayOverride !== "AUTO" ? " (your override)" : "") + ".";
+    const wa = document.getElementById("wind-arrow");
+    wa.setAttribute("opacity", "1");
+    wa.setAttribute("transform", "rotate(" + ((weather.windDeg + 180) % 360) + " 322 40)");
+  } else {
+    windEl.innerHTML = "Wind unavailable just now. Runway <b>" + rwy + "</b> assumed.";
+  }
+  document.getElementById("rwy-arrow").setAttribute("transform", RUNWAYS[rwy].arrow);
+  const best = RUNWAYS[rwy].spot;
+  for(const s of SPOTS){
+    const dot = document.getElementById("dot-" + s.key);
+    const label = document.getElementById("label-" + s.key);
+    const on = s.key === best;
+    dot.setAttribute("fill", on ? "var(--accent)" : "var(--faint)");
+    dot.setAttribute("r", on ? "6" : "4.5");
+    label.setAttribute("fill", on ? "var(--ink)" : "var(--muted)");
+  }
+  document.getElementById("spots").innerHTML = SPOTS.map(s =>
+    "<a class='spot' href='" + s.maps + "' target='_blank' rel='noopener'>" +
+      "<span class='name'>" + esc(s.name) +
+        (s.key === best ? " <span class='best'>— best for runway " + rwy + "</span>" : "") + "</span>" +
+      "<span class='for'>" + esc(s.forText) + " →</span></a>"
+  ).join("");
+  document.querySelectorAll("#rwy-pick button").forEach(b =>
+    b.classList.toggle("on", b.dataset.rwy === runwayOverride));
+}
+
+function renderMasthead(now){
+  document.getElementById("clock").textContent = now.clock;
+  document.getElementById("tz").textContent = now.tz;
+  document.getElementById("date").textContent = now.date;
+  const dot = document.getElementById("live-dot");
+  const age = document.getElementById("live-age");
+  if(!liveOk){
+    dot.className = "dot";
+    age.textContent = liveGeneratedAt ? "live data unavailable" : "checking live data…";
+    return;
+  }
+  const ageMin = Math.max(0, Math.round((Date.now() - liveGeneratedAt) / 60000));
+  const anyLive = Object.keys(live).length > 0;
+  dot.className = "dot " + (ageMin > 25 ? "stale" : "live");
+  age.textContent = (anyLive ? "live · " : "") + "data " +
+    (ageMin < 1 ? "just updated" : ageMin + " min old");
+}
+
+let lastRenderKey = "";
+function render(force){
+  const { items, next, now } = resolveFlights();
+  const rwy = predictRunway();
+  // Rebuild at most once a minute (or on change); tick the countdown every second.
+  const key = [now.hh, now.mm, next && next.id, expandedId, rwy,
+               liveGeneratedAt, weather && weather.windDeg,
+               items.map(i => i.state + (i.ac ? i.ac.callsign : "")).join(",")].join("|");
+  renderMasthead(now);
+  if(force || key !== lastRenderKey){
+    lastRenderKey = key;
+    renderHero(next, rwy);
+    renderTimetable(items, next);
+    renderAirfield(rwy);
+  } else if(next){
+    const cd = document.getElementById("countdown");
+    if(cd) cd.firstChild.textContent = fmtCountdown(next.until);
+  }
+}
+
+/* ---------- data ---------- */
+async function fetchLive(){
+  try{
+    const res = await fetch("data/live.json?t=" + Date.now(), { cache:"no-store" });
+    if(!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    live = data.flights || {};
+    liveGeneratedAt = data.generated_at ? Date.parse(data.generated_at) : Date.now();
+    liveOk = true;
+  }catch(e){
+    liveOk = false;
+  }
+  render(true);
+}
+
+async function fetchWeather(){
+  try{
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + YMML.lat +
+      "&longitude=" + YMML.lon +
+      "&current=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn";
+    const res = await fetch(url);
+    if(!res.ok) throw new Error(res.status);
+    const c = (await res.json()).current;
+    weather = {
+      windKt: Math.round(c.wind_speed_10m),
+      gustKt: typeof c.wind_gusts_10m === "number" ? Math.round(c.wind_gusts_10m) : null,
+      windDeg: Math.round(c.wind_direction_10m),
+      qnh: Math.round(c.surface_pressure),
+      temp: Math.round(c.temperature_2m)
+    };
+  }catch(e){ /* keep last weather */ }
+  render(true);
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.getElementById("theme-btn").textContent = t === "dark" ? "Day" : "Night";
+  try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
+}
+(function initTheme(){
+  let t = null;
+  try{ t = localStorage.getItem(THEME_KEY); }catch(e){}
+  if(t !== "dark" && t !== "light")
+    t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(t);
+})();
+document.getElementById("theme-btn").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+/* ---------- controls ---------- */
+document.querySelectorAll("#rwy-pick button").forEach(b => {
+  b.addEventListener("click", () => { runwayOverride = b.dataset.rwy; render(true); });
+});
+document.getElementById("refresh-btn").addEventListener("click", () => { fetchLive(); fetchWeather(); });
+document.getElementById("edit-btn").addEventListener("click", () => {
+  document.getElementById("editor").classList.toggle("open");
+});
+document.getElementById("reset-btn").addEventListener("click", () => {
+  schedule = DEFAULT_FLIGHTS.map(f => ({...f}));
+  saveSchedule(); expandedId = null; render(true);
+});
+document.getElementById("editor").addEventListener("submit", e => {
+  e.preventDefault();
+  const flight = document.getElementById("f-flight").value.trim().toUpperCase();
+  const time = document.getElementById("f-time").value;
+  if(!flight || !/^\d{2}:\d{2}$/.test(time)) return;
+  const m = flight.match(/^([A-Z]{2})(\d+[A-Z]*)$/);
+  schedule.push({
+    id: "custom-" + Date.now(),
+    flight,
+    icao: m && ICAO_PREFIX[m[1]] ? ICAO_PREFIX[m[1]] + m[2] : flight,
+    airline: document.getElementById("f-airline").value.trim() || "—",
+    type: document.getElementById("f-type").value,
+    time,
+    city: document.getElementById("f-city").value.trim() || "—",
+    iata: document.getElementById("f-iata").value.trim().toUpperCase(),
+    custom: true
+  });
+  saveSchedule();
+  e.target.reset();
+  render(true);
+});
+
+/* ---------- go ---------- */
+render(true);
+fetchLive();
+fetchWeather();
+setInterval(() => render(false), 1000);
+setInterval(fetchLive, 60000);
+setInterval(fetchWeather, 600000);
+document.addEventListener("visibilitychange", () => {
+  if(!document.hidden){ fetchLive(); render(true); }
+});
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("service-worker.js").catch(() => {});
+}
+</script>
 </body>
 </html>
