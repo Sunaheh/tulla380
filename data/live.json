@@ -1,13 +1,11 @@
 {
- "generated_at": "2026-12-18T17:09:02.677604+00:00",
- "generated_at_mel": "2026-12-19 04:09:02 AEDT",
+ "generated_at": "2026-12-18T17:12:40.832230+00:00",
+ "generated_at_mel": "2026-12-19 04:12:40 AEDT",
  "flights": {},
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 0,
- "errors": [
-  "adsb.lol: <urlopen error _ssl.c:1063: The handshake operation timed out>"
- ],
+ "a380_seen_worldwide": 40,
+ "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
