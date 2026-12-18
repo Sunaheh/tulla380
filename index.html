@@ -102,6 +102,7 @@
   .wind b{font-weight:700}
   figure{margin:22px 0 0}
   #map{height:360px; width:100%; background:var(--rule); z-index:0}
+  [data-theme="dark"] .leaflet-tile-pane{filter:invert(88%) hue-rotate(185deg) saturate(.55) brightness(.92) contrast(.95)}
   .leaflet-container{font-family:inherit}
   .spot-label{background:transparent; border:none; box-shadow:none;
     font-size:12px; font-weight:700; color:var(--ink);
@@ -185,7 +186,7 @@
       refreshed about every ten minutes. Coverage has gaps over the Indian Ocean and the outback,
       so a flight can drop out and reappear — last-seen positions are marked as such.
       ETAs are estimates from live position and speed, not airline times, and there's no gate or
-      cancellation information. Weather from Open-Meteo, map © OpenStreetMap contributors and CARTO. Confirm with the airline before heading out.</p>
+      cancellation information. Weather from Open-Meteo, map © OpenStreetMap contributors. Confirm with the airline before heading out.</p>
     <div class="foot-actions">
       <button id="theme-btn">Night</button>
       <button id="edit-btn">Edit schedule</button>
@@ -497,14 +498,15 @@ const RUNWAY_LINES = {
   "0927": [[-37.6733,144.8303],[-37.6733,144.8563]]
 };
 function tileUrl(){
-  const dark = document.documentElement.dataset.theme === "dark";
-  return "https://{s}.basemaps.cartocdn.com/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png";
+  // CARTO's keyless basemaps now demand an API key; use OSM tiles directly
+  // and darken them with a CSS filter in night mode.
+  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 }
 function initMap(){
   if(map || typeof L === "undefined") return;
   map = L.map("map", { scrollWheelZoom:false, attributionControl:true });
   tileLayer = L.tileLayer(tileUrl(), {
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom:18
   }).addTo(map);
   for(const [axis, pts] of Object.entries(RUNWAY_LINES)){
