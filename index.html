@@ -76,6 +76,9 @@
   .row.next::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; background:var(--accent)}
   .row.past{opacity:.38}
   .row .time{font-size:18px; font-weight:700; width:56px; flex:none; font-variant-numeric:tabular-nums}
+  .row .dir{display:block; font-size:10.5px; font-weight:700; letter-spacing:.14em; margin-top:3px}
+  .row .dir.dep{color:var(--accent)}
+  .row .dir.arr{color:var(--good)}
   .row .what{flex:1; min-width:0}
   .row .flight{font-size:16px; font-weight:700}
   .tick{display:inline-block; width:8px; height:8px; margin-right:8px; vertical-align:1px}
@@ -365,7 +368,7 @@ function tickClass(f){
   return "other";
 }
 function routeText(f){
-  return f.type === "ARR" ? esc(f.city) + " → Melbourne" : "Melbourne → " + esc(f.city);
+  return f.type === "ARR" ? "from " + esc(f.city) : "to " + esc(f.city);
 }
 function predictRunway(){
   if(runwayOverride !== "AUTO") return runwayOverride;
@@ -471,7 +474,9 @@ function renderTimetable(items, next){
     const st = statusFor(item);
     const cls = "row" + (next && item.id === next.id ? " next" : "") + (item.done ? " past" : "");
     let html = "<button class='" + cls + "' data-id='" + esc(item.id) + "'>" +
-      "<span class='time'>" + item.time + "</span>" +
+      "<span class='time'>" + item.time +
+        "<span class='dir " + (item.type === "ARR" ? "arr" : "dep") + "'>" +
+        (item.type === "ARR" ? "ARRIVES" : "DEPARTS") + "</span></span>" +
       "<span class='what'><span class='flight'><span class='tick " + tickClass(item) + "'></span>" +
         esc(item.flight) + "</span>" +
         "<span class='route' style='display:block'>" + routeText(item) +
