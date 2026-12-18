@@ -368,6 +368,10 @@ function predictRunway(){
   return "09";
 }
 
+function distText(nm){
+  const km = Math.round(nm * 1.852 / 10) * 10;
+  return km.toLocaleString("en-AU") + " km (" + Math.round(nm).toLocaleString("en-AU") + " nm)";
+}
 function heroSentence(item, rwy){
   const spot = RUNWAYS[rwy].spotName;
   const ac = item.ac;
@@ -378,7 +382,7 @@ function heroSentence(item, rwy){
       ? "Running <span class='late'>" + esc(d.text.replace("~","about ")) + "</span> — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> against a " + item.time + " schedule."
       : "On time — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> for a " + item.time + " schedule.";
     if(ac && typeof ac.distance_nm === "number")
-      lead += " Currently " + Math.round(ac.distance_nm).toLocaleString("en-AU") + " nm out" +
+      lead += " Currently " + distText(ac.distance_nm) + " out" +
               (ac.stale ? ", last seen a while ago — it may be in a coverage gap." : ".");
   } else if(item.state === "at-gate"){
     lead = "The aircraft is on the ground at Tullamarine, due out at <b>" + item.time + "</b>.";
@@ -433,7 +437,7 @@ function detailHtml(item){
     if(ac.reg) bits.push("aircraft <b>" + esc(ac.reg) + "</b>");
     if(ac.callsign) bits.push("callsign <span class='mono'>" + esc(ac.callsign) + "</span>");
     if(typeof ac.distance_nm === "number" && !ac.on_ground)
-      bits.push(Math.round(ac.distance_nm).toLocaleString("en-AU") + " nm from Melbourne");
+      bits.push(distText(ac.distance_nm) + " from Melbourne");
     if(ac.alt_ft) bits.push(Math.round(ac.alt_ft).toLocaleString("en-AU") + " ft");
     if(ac.gs_kt) bits.push(ac.gs_kt + " kt");
     if(bits.length) lines.push("Live: " + bits.join(" · ") + (ac.stale ? " · <b>last seen</b>, in a coverage gap" : ""));
