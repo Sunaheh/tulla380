@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18T22:20:31.733143+00:00",
- "generated_at_mel": "2026-12-19 09:20:31 AEDT",
+ "generated_at": "2026-12-18T22:30:40.577133+00:00",
+ "generated_at_mel": "2026-12-19 09:30:40 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd79",
@@ -25,7 +25,7 @@
    "flight_id": "sq237",
    "scheduled_at": "2026-12-19T12:10:00+11:00",
    "delay_min": 33,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-18T22:20:28.580143+00:00"
   },
   "ek409": {
