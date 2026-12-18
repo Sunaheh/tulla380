@@ -54,13 +54,23 @@ ADSBFI_POINTS = [
     ("ASP", -23.8067, 133.9020),
     ("DRW", -12.4147, 130.8767),
     ("BNE", -27.3842, 153.1175),
+    ("SIN", 1.3644, 103.9915),
+    ("DXB", 25.2532, 55.3657),
 ]
 
 
-def fetch_json(url, timeout=20):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8", "replace"))
+def fetch_json(url, timeout=30, retries=2):
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8", "replace"))
+        except Exception as e:  # noqa: BLE001 - retry transient network/TLS failures
+            last_err = e
+            if attempt < retries:
+                time.sleep(3 * (attempt + 1))
+    raise last_err
 
 
 def distance_nm(lat1, lon1, lat2, lon2):
