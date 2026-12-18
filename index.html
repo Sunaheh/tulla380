@@ -365,39 +365,6 @@
                     IN 00H 00M 00S
                 </span>
             </div>
-            <!-- Quick Delay Offset Adjustment Pill -->
-            <div class="bg-canvas border-[1.5px] border-borderLine rounded-lg p-3 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[12px] font-bold uppercase tracking-wider text-inkSecondary">
-                        DELAY / ETA ADJUST
-                    </span>
-                    <span id="spot-offset-status" class="font-mono text-[12px] font-bold text-inkSecondary tabular">
-                        ON SCHEDULE (0M)
-                    </span>
-                </div>
-                <div class="grid grid-cols-5 gap-1.5">
-                    <button type="button" onclick="adjustNextFlightOffset(-15)"
-                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avSky active:bg-card rounded-md font-mono text-[13px] font-bold text-avSky transition">
-                        -15m
-                    </button>
-                    <button type="button" onclick="adjustNextFlightOffset(-5)"
-                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avSky active:bg-card rounded-md font-mono text-[13px] font-bold text-avSky transition">
-                        -5m
-                    </button>
-                    <button type="button" onclick="adjustNextFlightOffset(5)"
-                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avOrange active:bg-card rounded-md font-mono text-[13px] font-bold text-avOrange transition">
-                        +5m
-                    </button>
-                    <button type="button" onclick="adjustNextFlightOffset(15)"
-                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avOrange active:bg-card rounded-md font-mono text-[13px] font-bold text-avOrange transition">
-                        +15m
-                    </button>
-                    <button type="button" onclick="resetNextFlightOffset()"
-                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-inkPrimary active:bg-card rounded-md font-mono text-[12px] font-bold text-inkSecondary hover:text-inkPrimary transition">
-                        RESET
-                    </button>
-                </div>
-            </div>
             <div class="grid grid-cols-2 gap-2.5">
                 <a id="spot-fr24-link" href="https://www.flightradar24.com/data/flights/ek408" target="_blank" rel="noopener noreferrer"
                     class="min-h-[46px] flex items-center justify-center bg-elevated border-[1.5px] border-borderLine hover:border-avOrange active:bg-card rounded-lg font-mono text-[13px] font-bold text-inkPrimary transition">
@@ -771,8 +738,8 @@
             temp: null
         };
         function getFlightOffsetMinutes(id) {
-            const val = Number(flightOffsets[id]);
-            return Number.isFinite(val) ? val : 0;
+            // Manual delay offsets removed: live ADS-B ETA is the source of truth.
+            return 0;
         }
         function adjustFlightOffset(id, deltaMinutes, event) {
             if (event) event.stopPropagation();
@@ -1551,38 +1518,6 @@ function clearAdsbRadarBlips() {
                     </div>
                     ${isExpanded ? `
                         <div class="p-4 bg-elevated border-t-[1.5px] border-borderLine space-y-3">
-                            <div class="bg-canvas border border-borderLine rounded-lg p-3 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-[12px] font-bold uppercase tracking-wider text-inkSecondary">
-                                        DELAY / ETA ADJUST
-                                    </span>
-                                    <span class="font-mono text-[12px] font-bold ${hasOffset ? 'text-avOrange' : 'text-inkSecondary'} tabular">
-                                        ${offsetLabelText}
-                                    </span>
-                                </div>
-                                <div class="grid grid-cols-5 gap-1.5">
-                                    <button type="button" onclick="adjustFlightOffset('${item.id}', -15, event)"
-                                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avSky rounded-md font-mono text-[13px] font-bold text-avSky transition">
-                                        -15m
-                                    </button>
-                                    <button type="button" onclick="adjustFlightOffset('${item.id}', -5, event)"
-                                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avSky rounded-md font-mono text-[13px] font-bold text-avSky transition">
-                                        -5m
-                                    </button>
-                                    <button type="button" onclick="adjustFlightOffset('${item.id}', 5, event)"
-                                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avOrange rounded-md font-mono text-[13px] font-bold text-avOrange transition">
-                                        +5m
-                                    </button>
-                                    <button type="button" onclick="adjustFlightOffset('${item.id}', 15, event)"
-                                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-avOrange rounded-md font-mono text-[13px] font-bold text-avOrange transition">
-                                        +15m
-                                    </button>
-                                    <button type="button" onclick="resetFlightOffset('${item.id}', event)"
-                                        class="min-h-[44px] bg-elevated border border-borderLine hover:border-inkPrimary rounded-md font-mono text-[12px] font-bold text-inkSecondary hover:text-inkPrimary transition">
-                                        RESET
-                                    </button>
-                                </div>
-                            </div>
                             <div class="grid grid-cols-2 gap-2.5">
                                 <a href="https://www.flightradar24.com/data/flights/${item.flight.toLowerCase()}" target="_blank" rel="noopener noreferrer"
                                     class="min-h-[46px] flex items-center justify-center bg-canvas border-[1.5px] border-borderLine hover:border-avOrange rounded-lg font-mono text-[13px] font-bold text-inkPrimary text-center px-2 transition">
