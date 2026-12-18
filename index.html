@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   :root{
     --paper:#faf8f3; --ink:#1a1714; --muted:#6f6a61; --faint:#a39c90;
@@ -99,7 +101,19 @@
   .wind{font-size:16px; line-height:1.65; margin:10px 0 0; max-width:42ch}
   .wind b{font-weight:700}
   figure{margin:22px 0 0}
-  figure svg{width:100%; height:auto; display:block}
+  #map{height:360px; width:100%; background:var(--rule); z-index:0}
+  .leaflet-container{font-family:inherit}
+  .spot-label{background:transparent; border:none; box-shadow:none;
+    font-size:12px; font-weight:700; color:var(--ink);
+    text-shadow:0 1px 3px var(--paper),0 -1px 3px var(--paper),1px 0 3px var(--paper),-1px 0 3px var(--paper)}
+  .spot-label::before{display:none}
+  .rwy-label{background:transparent; border:none; box-shadow:none;
+    font-size:12px; font-weight:800; color:var(--muted)}
+  .rwy-label::before{display:none}
+  .leaflet-control-attribution{font-size:9.5px !important; background:transparent !important; color:var(--muted) !important}
+  .leaflet-control-attribution a{color:var(--muted) !important}
+  .leaflet-bar{border:1px solid var(--rule) !important; box-shadow:none !important}
+  .leaflet-bar a{background:var(--paper) !important; color:var(--ink) !important; border-color:var(--rule) !important}
   figcaption{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.55}
   .rwy-pick{font-size:13.5px; color:var(--muted); margin-top:16px}
   .rwy-pick button{font-weight:600; color:var(--muted); padding:6px 2px; margin-right:14px;
@@ -153,33 +167,8 @@
     <div class="sec-head"><h2>Airfield</h2><span>YMML · Melbourne</span></div>
     <p class="wind" id="wind">Reading the wind…</p>
     <figure>
-      <svg viewBox="0 0 360 240" role="img" aria-label="Runway diagram for Melbourne Airport">
-        <line x1="168" y1="18" x2="196" y2="222" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-        <line x1="52" y1="138" x2="322" y2="106" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-        <g font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="var(--muted)">
-          <text x="150" y="16">16</text>
-          <text x="200" y="234">34</text>
-          <text x="34" y="144">09</text>
-          <text x="326" y="108">27</text>
-        </g>
-        <g id="rwy-arrow" transform="translate(176,42) rotate(172)">
-          <path d="M0,-13 L6,4 L0,0 L-6,4 Z" fill="var(--accent)"/>
-        </g>
-        <g id="wind-arrow" opacity="0">
-          <line x1="322" y1="22" x2="322" y2="52" stroke="var(--muted)" stroke-width="2"/>
-          <path d="M322,58 L317,46 L327,46 Z" fill="var(--muted)"/>
-          <text x="322" y="14" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="var(--muted)">WIND</text>
-        </g>
-        <g font-family="Inter,sans-serif" font-size="11.5" font-weight="600">
-          <circle id="dot-sunbury" cx="150" cy="34" r="4.5" fill="var(--faint)"/>
-          <text id="label-sunbury" x="140" y="38" text-anchor="end" fill="var(--muted)">Sunbury Rd</text>
-          <circle id="dot-operations" cx="238" cy="88" r="4.5" fill="var(--faint)"/>
-          <text id="label-operations" x="248" y="84" fill="var(--muted)">Operations Rd</text>
-          <circle id="dot-oaklands" cx="222" cy="206" r="4.5" fill="var(--faint)"/>
-          <text id="label-oaklands" x="232" y="210" fill="var(--muted)">Oaklands Rd</text>
-        </g>
-      </svg>
-      <figcaption id="fig-caption">Runways 16/34 and 09/27. The orange arrow marks the likely direction in use; the highlighted dot is the spot that suits it.</figcaption>
+      <div id="map" role="img" aria-label="Map of Melbourne Airport, its runways and spotting locations"></div>
+      <figcaption id="fig-caption">The airport and the three spotting spots, on real roads. The orange marker is the spot that suits the runway in use; tap a marker for directions.</figcaption>
     </figure>
     <div class="rwy-pick" id="rwy-pick">
       Runway in use:
@@ -196,7 +185,7 @@
       refreshed about every ten minutes. Coverage has gaps over the Indian Ocean and the outback,
       so a flight can drop out and reappear — last-seen positions are marked as such.
       ETAs are estimates from live position and speed, not airline times, and there's no gate or
-      cancellation information. Weather from Open-Meteo. Confirm with the airline before heading out.</p>
+      cancellation information. Weather from Open-Meteo, map © OpenStreetMap contributors and CARTO. Confirm with the airline before heading out.</p>
     <div class="foot-actions">
       <button id="theme-btn">Night</button>
       <button id="edit-btn">Edit schedule</button>
@@ -248,11 +237,11 @@ const RUNWAYS = {
 };
 
 const SPOTS = [
-  { key:"sunbury",    name:"Sunbury Road viewing area", forText:"RWY 16 arrivals · 34 departures",
+  { key:"sunbury",    name:"Sunbury Road viewing area", forText:"RWY 16 arrivals · 34 departures", lat:-37.6437, lon:144.8332,
     maps:"https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" },
-  { key:"operations", name:"Operations Road",           forText:"RWY 27 arrivals · 09 departures",
+  { key:"operations", name:"Operations Road",           forText:"RWY 27 arrivals · 09 departures", lat:-37.6897, lon:144.8591,
     maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" },
-  { key:"oaklands",   name:"Oaklands Road / Living Legends", forText:"RWY 34 arrivals",
+  { key:"oaklands",   name:"Oaklands Road / Living Legends", forText:"RWY 34 departures · 16 arrivals overhead", lat:-37.6390, lon:144.8422,
     maps:"https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" }
 ];
 
@@ -502,6 +491,57 @@ function renderTimetable(items, next){
   });
 }
 
+let map = null, tileLayer = null, spotMarkers = {}, runwayLines = {};
+const RUNWAY_LINES = {
+  "1634": [[-37.6579,144.8362],[-37.6887,144.8504]],
+  "0927": [[-37.6733,144.8303],[-37.6733,144.8563]]
+};
+function tileUrl(){
+  const dark = document.documentElement.dataset.theme === "dark";
+  return "https://{s}.basemaps.cartocdn.com/" + (dark ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png";
+}
+function initMap(){
+  if(map || typeof L === "undefined") return;
+  map = L.map("map", { scrollWheelZoom:false, attributionControl:true });
+  tileLayer = L.tileLayer(tileUrl(), {
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    maxZoom:18
+  }).addTo(map);
+  for(const [axis, pts] of Object.entries(RUNWAY_LINES)){
+    runwayLines[axis] = L.polyline(pts, { color:"#8a8378", weight:5, opacity:.75 }).addTo(map);
+  }
+  const labels = [["16",RUNWAY_LINES["1634"][0]],["34",RUNWAY_LINES["1634"][1]],
+                  ["09",RUNWAY_LINES["0927"][0]],["27",RUNWAY_LINES["0927"][1]]];
+  for(const [text, pt] of labels){
+    L.marker(pt, { interactive:false, icon:L.divIcon({ className:"rwy-label", html:text, iconSize:[24,16], iconAnchor:[12,8] }) }).addTo(map);
+  }
+  for(const s of SPOTS){
+    const m = L.circleMarker([s.lat, s.lon], { radius:7, weight:2, color:"#faf8f3", fillColor:"#8a8378", fillOpacity:1 }).addTo(map);
+    m.bindTooltip(s.name.replace(" viewing area","").replace(" / Living Legends",""),
+                  { permanent:true, direction:"top", offset:[0,-8], className:"spot-label" });
+    m.on("click", () => window.open(s.maps, "_blank", "noopener"));
+    spotMarkers[s.key] = m;
+  }
+  const bounds = L.latLngBounds(SPOTS.map(s => [s.lat, s.lon]))
+    .extend(RUNWAY_LINES["1634"][1]).extend(RUNWAY_LINES["0927"][0]);
+  map.fitBounds(bounds.pad(0.12));
+}
+function updateMap(rwy){
+  initMap();
+  if(!map) return;
+  const best = RUNWAYS[rwy].spot;
+  for(const s of SPOTS){
+    const m = spotMarkers[s.key];
+    if(m) m.setStyle({ fillColor: s.key === best ? "#e4571e" : "#8a8378", radius: s.key === best ? 9 : 7 });
+  }
+  const activeAxis = (rwy === "16" || rwy === "34") ? "1634" : "0927";
+  for(const [axis, line] of Object.entries(runwayLines)){
+    line.setStyle(axis === activeAxis
+      ? { color:"#e4571e", weight:6, opacity:.95 }
+      : { color:"#8a8378", weight:5, opacity:.6 });
+  }
+}
+
 function renderAirfield(rwy){
   const windEl = document.getElementById("wind");
   if(weather && weather.windDeg !== null){
@@ -511,22 +551,11 @@ function renderAirfield(rwy){
       weather.windKt + " kt</b>" + gust + ". QNH " + weather.qnh + ", " + weather.temp +
       "°C. Arrivals and departures most likely on <b>runway " + rwy + "</b>" +
       (runwayOverride !== "AUTO" ? " (your override)" : "") + ".";
-    const wa = document.getElementById("wind-arrow");
-    wa.setAttribute("opacity", "1");
-    wa.setAttribute("transform", "rotate(" + ((weather.windDeg + 180) % 360) + " 322 40)");
   } else {
     windEl.innerHTML = "Wind unavailable just now. Runway <b>" + rwy + "</b> assumed.";
   }
-  document.getElementById("rwy-arrow").setAttribute("transform", RUNWAYS[rwy].arrow);
+  updateMap(rwy);
   const best = RUNWAYS[rwy].spot;
-  for(const s of SPOTS){
-    const dot = document.getElementById("dot-" + s.key);
-    const label = document.getElementById("label-" + s.key);
-    const on = s.key === best;
-    dot.setAttribute("fill", on ? "var(--accent)" : "var(--faint)");
-    dot.setAttribute("r", on ? "6" : "4.5");
-    label.setAttribute("fill", on ? "var(--ink)" : "var(--muted)");
-  }
   document.getElementById("spots").innerHTML = SPOTS.map(s =>
     "<a class='spot' href='" + s.maps + "' target='_blank' rel='noopener'>" +
       "<span class='name'>" + esc(s.name) +
@@ -624,6 +653,7 @@ function applyTheme(t){
 })();
 document.getElementById("theme-btn").addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  if(tileLayer) tileLayer.setUrl(tileUrl());
 });
 
 /* ---------- controls ---------- */
