@@ -1,5 +1,5 @@
 // Tulla380 service worker: cache the app shell, never cache live data.
-const CACHE = 'tulla380-v7';
+const CACHE = 'tulla380-v8';
 const SHELL = [
   '.',
   'index.html',

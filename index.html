@@ -169,7 +169,7 @@
     <p class="wind" id="wind">Reading the wind…</p>
     <figure>
       <div id="map" role="img" aria-label="Map of Melbourne Airport, its runways and spotting locations"></div>
-      <figcaption id="fig-caption">The airport and the three spotting spots, on real roads. The orange marker is the spot that suits the runway in use; tap a marker for directions.</figcaption>
+      <figcaption id="fig-caption">The airport and the spotting spots, on real roads. The orange marker is the spot that suits the runway in use; tap a marker for directions.</figcaption>
     </figure>
     <div class="rwy-pick" id="rwy-pick">
       Runway in use:
@@ -232,7 +232,7 @@ const DEFAULT_FLIGHTS = [
 
 const RUNWAYS = {
   "16": { spot:"sunbury",    spotName:"Sunbury Road",    arrow:"translate(176,42) rotate(172)" },
-  "34": { spot:"oaklands",   spotName:"Oaklands Road",   arrow:"translate(190,198) rotate(352)" },
+  "34": { spot:"sunbury",    spotName:"Sunbury Road",   arrow:"translate(190,198) rotate(352)" },
   "27": { spot:"operations", spotName:"Operations Road", arrow:"translate(296,110) rotate(262)" },
   "09": { spot:"operations", spotName:"Operations Road", arrow:"translate(80,134) rotate(82)" }
 };
@@ -241,9 +241,7 @@ const SPOTS = [
   { key:"sunbury",    name:"Sunbury Road viewing area", forText:"RWY 16 arrivals · 34 departures", lat:-37.6437, lon:144.8332,
     maps:"https://www.google.com/maps/search/?api=1&query=Melbourne+Airport+Aircraft+Viewing+Area+Sunbury+Road+Bulla+VIC" },
   { key:"operations", name:"Operations Road",           forText:"RWY 34 arrivals · 16 departures", lat:-37.6908, lon:144.8444,
-    maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" },
-  { key:"oaklands",   name:"Oaklands Road / Living Legends", forText:"RWY 34 departures · 16 arrivals overhead", lat:-37.6390, lon:144.8422,
-    maps:"https://www.google.com/maps/search/?api=1&query=Living+Legends+Woodlands+Historic+Park+Oaklands+Road+Greenvale+VIC" }
+    maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" }
 ];
 
 const ICAO_PREFIX = { EK:"UAE", SQ:"SIA", QR:"QTR", QF:"QFA", EY:"ETD", BA:"BAW", LH:"DLH", KE:"KAL", MH:"MAS" };
