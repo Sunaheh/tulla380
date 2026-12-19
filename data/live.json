@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T23:40:29.925687+00:00",
- "generated_at_mel": "2026-12-20 10:40:29 AEDT",
+ "generated_at": "2026-12-19T23:50:31.624020+00:00",
+ "generated_at_mel": "2026-12-20 10:50:31 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
@@ -25,7 +25,7 @@
    "flight_id": "sq237",
    "scheduled_at": "2026-12-20T12:10:00+11:00",
    "delay_min": 14,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-19T23:40:05.204687+00:00"
   },
   "ek409": {
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 36,
+ "a380_seen_worldwide": 31,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
