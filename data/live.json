@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-19T20:30:41.951734+00:00",
- "generated_at_mel": "2026-12-20 07:30:41 AEDT",
+ "generated_at": "2026-12-19T20:40:31.345550+00:00",
+ "generated_at_mel": "2026-12-20 07:40:31 AEDT",
  "flights": {
   "ek409": {
    "hex": "8964b6",
    "callsign": "UAE67M",
    "reg": "A6-EVH",
    "type": "A388",
-   "lat": -35.612137,
-   "lon": 139.575977,
+   "lat": -34.830917,
+   "lon": 138.190744,
    "alt_ft": 34000,
-   "gs_kt": 509,
-   "track": 304.03,
+   "gs_kt": 504,
+   "track": 304.89,
    "on_ground": false,
-   "seen_pos_s": 0.185,
+   "seen_pos_s": 0.047,
    "source": "adsb.lol",
-   "distance_nm": 282.3,
-   "bearing_from_mel": 294,
+   "distance_nm": 364.4,
+   "bearing_from_mel": 296,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,7 +24,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-20T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-19T20:30:41.766734+00:00"
+   "last_seen_at": "2026-12-19T20:40:31.298550+00:00"
   },
   "ek406": {
    "hex": "8963e4",
@@ -77,7 +77,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 35,
+ "a380_seen_worldwide": 34,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
