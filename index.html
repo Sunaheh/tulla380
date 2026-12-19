@@ -360,12 +360,11 @@ function routeText(f){
 }
 function predictRunway(){
   if(runwayOverride !== "AUTO") return runwayOverride;
+  // A380s use the long north-south runway 99.8% of the time (09/27 is
+  // only 2,286 m), so the real question is just 16 vs 34 by wind.
   if(!weather || weather.windDeg === null || weather.windKt < 5) return "16";
   const d = ((weather.windDeg % 360) + 360) % 360;
-  if(d >= 110 && d <= 220) return "16";
-  if(d >= 221 && d <= 315) return "27";
-  if(d >= 316 || d <= 45) return "34";
-  return "09";
+  return (d >= 80 && d <= 260) ? "16" : "34";
 }
 
 function distText(nm){
