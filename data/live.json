@@ -1,7 +1,31 @@
 {
- "generated_at": "2026-12-19T05:30:44.041026+00:00",
- "generated_at_mel": "2026-12-19 16:30:44 AEDT",
+ "generated_at": "2026-12-19T05:40:34.372151+00:00",
+ "generated_at_mel": "2026-12-19 16:40:34 AEDT",
  "flights": {
+  "sq228": {
+   "hex": "76cd79",
+   "callsign": "SIA228",
+   "reg": "9V-SKY",
+   "type": "A388",
+   "lat": -37.653099,
+   "lon": 144.836562,
+   "alt_ft": 0,
+   "gs_kt": 0,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 0.356,
+   "source": "adsb.fi",
+   "distance_nm": 1.3,
+   "bearing_from_mel": 345,
+   "route": {
+    "origin": "MEL",
+    "dest": "SIN"
+   },
+   "flight_id": "sq228",
+   "scheduled_at": "2026-12-19T16:20:00+11:00",
+   "stale": false,
+   "last_seen_at": "2026-12-19T05:40:34.016151+00:00"
+  },
   "ek407": {
    "hex": "896475",
    "callsign": "UAE67M",
@@ -23,32 +47,8 @@
    },
    "flight_id": "ek407",
    "scheduled_at": "2026-12-19T22:30:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-19T05:30:43.792026+00:00"
-  },
-  "sq228": {
-   "hex": "76cd79",
-   "callsign": "SIA228",
-   "reg": "9V-SKY",
-   "type": "A388",
-   "lat": -37.668651,
-   "lon": 144.842048,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 15.804,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 348,
-   "route": {
-    "origin": "MEL",
-    "dest": "SIN"
-   },
-   "flight_id": "sq228",
-   "scheduled_at": "2026-12-19T16:20:00+11:00",
-   "stale": false,
-   "last_seen_at": "2026-12-19T05:30:28.237026+00:00"
   },
   "ek408": {
    "hex": "8964b6",
@@ -84,19 +84,19 @@
    "callsign": "SIA228",
    "reg": "9V-SKY",
    "type": "A388",
-   "lat": -37.668651,
-   "lon": 144.842048,
+   "lat": -37.653099,
+   "lon": 144.836562,
    "alt_ft": 0,
    "gs_kt": 0,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 15.804,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 348
+   "seen_pos_s": 0.356,
+   "source": "adsb.fi",
+   "distance_nm": 1.3,
+   "bearing_from_mel": 345
   }
  ],
- "a380_seen_worldwide": 43,
+ "a380_seen_worldwide": 39,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
