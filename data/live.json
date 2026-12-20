@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T21:20:32.766821+00:00",
- "generated_at_mel": "2026-12-21 08:20:32 AEDT",
+ "generated_at": "2026-12-20T21:30:42.031143+00:00",
+ "generated_at_mel": "2026-12-21 08:30:42 AEDT",
  "flights": {
   "ek409": {
    "hex": "89655c",
@@ -23,7 +23,7 @@
    },
    "flight_id": "ek409",
    "scheduled_at": "2026-12-21T06:15:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-20T21:20:32.278821+00:00"
   },
   "sq237": {
