@@ -244,6 +244,18 @@ const SPOTS = [
     maps:"https://www.google.com/maps/search/?api=1&query=Operations+Road+Melbourne+Airport+VIC" }
 ];
 
+
+// Best spot depends on the movement, not just the runway: a runway 16
+// arrival comes over Sunbury Road in the north, but a runway 16 departure
+// climbs away to the south over Operations Road (and vice versa on 34).
+function bestSpot(rwy, type){
+  let key;
+  if(rwy === "16") key = type === "DEP" ? "operations" : "sunbury";
+  else if(rwy === "34") key = type === "DEP" ? "sunbury" : "operations";
+  else key = RUNWAYS[rwy].spot;
+  return SPOTS.find(s => s.key === key) || SPOTS[0];
+}
+
 const ICAO_PREFIX = { EK:"UAE", SQ:"SIA", QR:"QTR", QF:"QFA", EY:"ETD", BA:"BAW", LH:"DLH", KE:"KAL", MH:"MAS" };
 
 let schedule = loadSchedule();
@@ -385,7 +397,7 @@ function distText(nm){
   return km.toLocaleString("en-AU") + " km (" + Math.round(nm).toLocaleString("en-AU") + " nm)";
 }
 function heroSentence(item, rwy){
-  const spot = RUNWAYS[rwy].spotName;
+  const spot = bestSpot(rwy, item.type).name.replace(" viewing area","");
   const ac = item.ac;
   const d = delayText(item);
   let lead;
@@ -549,10 +561,10 @@ function initMap(){
     .extend(RUNWAY_LINES["1634"][1]).extend(RUNWAY_LINES["0927"][0]);
   map.fitBounds(bounds.pad(0.12));
 }
-function updateMap(rwy){
+function updateMap(rwy, next){
   initMap();
   if(!map) return;
-  const best = RUNWAYS[rwy].spot;
+  const best = bestSpot(rwy, next && next.type).key;
   for(const s of SPOTS){
     const m = spotMarkers[s.key];
     if(m) m.setStyle({ fillColor: s.key === best ? "#e4571e" : "#8a8378", radius: s.key === best ? 9 : 7 });
@@ -565,7 +577,7 @@ function updateMap(rwy){
   }
 }
 
-function renderAirfield(rwy){
+function renderAirfield(rwy, next){
   const windEl = document.getElementById("wind");
   if(weather && weather.windDeg !== null){
     const gust = weather.gustKt && weather.gustKt > weather.windKt + 2
@@ -577,12 +589,12 @@ function renderAirfield(rwy){
   } else {
     windEl.innerHTML = "Wind unavailable just now. Runway <b>" + rwy + "</b> assumed.";
   }
-  updateMap(rwy);
-  const best = RUNWAYS[rwy].spot;
+  updateMap(rwy, next);
+  const best = bestSpot(rwy, next && next.type).key;
   document.getElementById("spots").innerHTML = SPOTS.map(s =>
     "<a class='spot' href='" + s.maps + "' target='_blank' rel='noopener'>" +
       "<span class='name'>" + esc(s.name) +
-        (s.key === best ? " <span class='best'>— best for runway " + rwy + "</span>" : "") + "</span>" +
+        (s.key === best ? " <span class='best'>— best for " + (next ? next.flight : "runway " + rwy) + "</span>" : "") + "</span>" +
       "<span class='for'>" + esc(s.forText) + " →</span></a>"
   ).join("");
   document.querySelectorAll("#rwy-pick button").forEach(b =>
@@ -620,7 +632,7 @@ function render(force){
     lastRenderKey = key;
     renderHero(next, rwy);
     renderTimetable(items, next);
-    renderAirfield(rwy);
+    renderAirfield(rwy, next);
   } else if(next){
     const cd = document.getElementById("countdown");
     if(cd) cd.firstChild.textContent = fmtCountdown(next.until);
