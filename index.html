@@ -90,7 +90,14 @@
   .row .status .late{color:var(--accent); font-weight:700}
   .row .status .good{color:var(--good); font-weight:600}
   .row .status .sub{color:var(--muted); font-size:12.5px; margin-top:2px; font-variant-numeric:tabular-nums}
-  .detail{padding:2px 0 18px 70px; border-bottom:1px solid var(--rule);
+  .detail{padding:8px 0 18px 0; border-bottom:1px solid var(--rule);
+  .detail{font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:14.5px}
+  .drow{display:grid; grid-template-columns:118px 1fr; gap:12px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.05)}
+  .dlabel{color:#8f8a7f; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding-top:3px}
+  .dvalue{color:#d8d2c6; line-height:1.45}
+  .dlinks{display:flex; gap:22px; margin-top:14px}
+  .dlinks a{font-weight:700; padding-bottom:2px}
+
           font-size:14px; line-height:1.65; color:var(--muted)}
   .detail b{color:var(--ink); font-weight:600}
   .detail .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px}
@@ -457,33 +464,36 @@ function renderHero(next, rwy){
 
 function detailHtml(item){
   const ac = item.ac;
-  let lines = [];
-  lines.push("<b>" + esc(item.airline || "") + "</b> · A380-800 · " +
-             (item.type === "ARR" ? "arrives" : "departs") + " " + item.time +
-             (item.iata ? " · " + esc(item.iata) : ""));
+  const row = (label, value) =>
+    "<div class='drow'><span class='dlabel'>" + label + "</span><span class='dvalue'>" + value + "</span></div>";
+  let html = row("Airline", "<b>" + esc(item.airline || "") + "</b> · A380-800");
+  html += row(item.type === "ARR" ? "Arrives" : "Departs",
+              "<b>" + item.time + "</b>" + (item.iata ? " · " + esc(item.iata) : ""));
   if(ac){
-    const bits = [];
-    if(ac.reg) bits.push("aircraft <b>" + esc(ac.reg) + "</b>");
-    if(ac.callsign) bits.push("callsign <span class='mono'>" + esc(ac.callsign) + "</span>");
+    if(ac.reg) html += row("Aircraft", "<b>" + esc(ac.reg) + "</b>");
+    if(ac.callsign) html += row("Callsign", "<span class='mono'>" + esc(ac.callsign) + "</span>");
     if(typeof ac.distance_nm === "number" && !ac.on_ground)
-      bits.push(distText(ac.distance_nm) + " from Melbourne");
-    if(ac.alt_ft) bits.push(Math.round(ac.alt_ft).toLocaleString("en-AU") + " ft");
-    if(ac.gs_kt) bits.push(ac.gs_kt + " kt");
-    if(bits.length) lines.push("Live: " + bits.join(" · ") + (ac.stale ? " · <b>last seen</b>, in a coverage gap" : ""));
-    if(item.etaMs && item.state === "enroute")
-      lines.push("Estimated touchdown <b>" + fmtClockFromMs(item.etaMs) + "</b>" +
+      html += row("Distance", distText(ac.distance_nm) + " from Melbourne");
+    if(ac.alt_ft || ac.gs_kt)
+      html += row("Altitude · speed",
+        [ac.alt_ft ? Math.round(ac.alt_ft).toLocaleString("en-AU") + " ft" : null,
+         ac.gs_kt ? ac.gs_kt + " kt" : null].filter(Boolean).join(" · "));
+    if(ac.stale) html += row("Position", "<b>Last seen</b> — in a coverage gap");
+    if(item.etaMs && item.state === "enroute" && !etaRough(ac))
+      html += row("Touchdown est.", "<b>" + fmtClockFromMs(item.etaMs) + "</b>" +
                  (typeof ac.delay_min === "number"
-                   ? " (" + (ac.delay_min >= 0 ? "+" : "") + ac.delay_min + " min against the gate schedule)" : ""));
+                   ? " (" + (ac.delay_min >= 0 ? "+" : "") + ac.delay_min + " min vs gate schedule)" : ""));
+    else if(item.state === "enroute" && etaRough(ac))
+      html += row("Touchdown est.", "Too far out for a reliable call yet");
   } else if(!item.done){
-    lines.push("No live position yet.");
+    html += row("Position", "No live position yet");
   }
-  let html = lines.join("<br>");
-  html += "<br><a href='https://www.flightradar24.com/data/flights/" + esc(item.flight.toLowerCase()) +
+  html += "<div class='dlinks'><a href='https://www.flightradar24.com/data/flights/" + esc(item.flight.toLowerCase()) +
           "' target='_blank' rel='noopener'>Flightradar24</a>" +
           "<a href='https://www.flightaware.com/live/flight/" + esc(item.icao || item.flight) +
-          "' target='_blank' rel='noopener'>FlightAware</a>";
+          "' target='_blank' rel='noopener'>FlightAware</a></div>";
   if(item.custom)
-    html += "<br><button class='del' data-del='" + esc(item.id) + "'>Remove this flight</button>";
+    html += "<button class='del' data-del='" + esc(item.id) + "'>Remove this flight</button>";
   return html;
 }
 
