@@ -233,6 +233,13 @@ def match_flights(aircraft, now_utc, errors):
         if abs((best["scheduled_at"] - ref.astimezone(MEL_TZ)).total_seconds()) > 7 * 3600:
             other_mel.append(ac)
             continue
+        # An airborne departure matched to a slot hours in the future is
+        # yesterday's flight still en route (e.g. last night's EK407 seen
+        # over the Indian Ocean the next afternoon), not tonight's.
+        if (best["type"] == "DEP" and not ac["on_ground"]
+                and (best["scheduled_at"] - now_mel).total_seconds() > 90 * 60):
+            other_mel.append(ac)
+            continue
         ac["flight_id"] = best["id"]
         ac["scheduled_at"] = best["scheduled_at"].isoformat()
         if ac.get("eta_at"):
@@ -266,6 +273,16 @@ def carry_forward(matched, now_utc):
         age_h = (now_utc - last_seen).total_seconds() / 3600
         if age_h > 6:
             continue
+        # Same wrong-day guard for carried-forward departures: never project
+        # an airborne aircraft onto a departure slot still hours away.
+        sched = old.get("scheduled_at")
+        kind = next((f["type"] for f in SCHEDULE if f["id"] == fid), None)
+        if kind == "DEP" and sched and not old.get("on_ground"):
+            try:
+                if (datetime.fromisoformat(sched) - now_utc).total_seconds() > 90 * 60:
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
         if eta and (now_utc - eta).total_seconds() > 45 * 60:
             continue  # should have landed by now; stop projecting
         old = {**old, "stale": True}
