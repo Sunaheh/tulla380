@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-20T21:00:47.369484+00:00",
- "generated_at_mel": "2026-12-21 08:00:47 AEDT",
+ "generated_at": "2026-12-20T21:10:30.528762+00:00",
+ "generated_at_mel": "2026-12-21 08:10:30 AEDT",
  "flights": {
   "ek409": {
    "hex": "89655c",
    "callsign": "UAE67M",
    "reg": "A6-EVP",
    "type": "A388",
-   "lat": -32.801638,
-   "lon": 135.785915,
+   "lat": -32.064483,
+   "lon": 134.468901,
    "alt_ft": 34000,
-   "gs_kt": 503,
-   "track": 303.0,
+   "gs_kt": 504,
+   "track": 303.75,
    "on_ground": false,
-   "seen_pos_s": 0.509,
-   "source": "adsb.fi",
-   "distance_nm": 531.4,
-   "bearing_from_mel": 301,
+   "seen_pos_s": 0.204,
+   "source": "adsb.lol",
+   "distance_nm": 611.4,
+   "bearing_from_mel": 300,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,7 +24,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-21T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-20T21:00:46.860484+00:00"
+   "last_seen_at": "2026-12-20T21:10:30.324762+00:00"
   },
   "sq237": {
    "hex": "76cd76",
@@ -55,10 +55,8 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 11,
- "errors": [
-  "adsb.lol: HTTP Error 429: Too Many Requests"
- ],
+ "a380_seen_worldwide": 37,
+ "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
