@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T09:30:41.905302+00:00",
- "generated_at_mel": "2026-12-20 20:30:41 AEDT",
+ "generated_at": "2026-12-20T09:40:47.684379+00:00",
+ "generated_at_mel": "2026-12-20 20:40:47 AEDT",
  "flights": {
   "ek408": {
    "hex": "89655c",
@@ -25,7 +25,7 @@
    "flight_id": "ek408",
    "scheduled_at": "2026-12-20T23:20:00+11:00",
    "delay_min": -8,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-20T09:30:41.153302+00:00"
   },
   "sq228": {
