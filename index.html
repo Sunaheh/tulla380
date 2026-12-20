@@ -301,7 +301,7 @@ function resolveFlights(){
     const sched = schedSeconds(f);
     const ac = live[f.id] || null;
     let target = sched, etaMs = null, state = "scheduled";
-    if(ac && ac.eta_at){
+    if(ac && ac.eta_at && !etaRough(ac)){
       etaMs = Date.parse(ac.eta_at);
       if(!isNaN(etaMs)){
         const parts = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Melbourne",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date(etaMs));
@@ -328,7 +328,20 @@ function resolveFlights(){
   return { items, next, now };
 }
 
+function etaRough(ac){
+  // Far out or long unseen, distance/speed ETAs swing wildly (tonight's
+  // EK408 read 84 min late from 4,700 nm out; it was ~5). Don't present
+  // a precise delay until the aircraft is closer and freshly seen.
+  if(!ac) return false;
+  if(typeof ac.distance_nm === "number" && ac.distance_nm > 2500) return true;
+  if(ac.stale && ac.last_seen_at){
+    const ageMin = (Date.now() - Date.parse(ac.last_seen_at)) / 60000;
+    if(ageMin > 60) return true;
+  }
+  return false;
+}
 function delayText(item){
+  if(etaRough(item.ac)) return null;
   const d = item.ac && typeof item.ac.delay_min === "number" ? item.ac.delay_min : null;
   if(d === null) return null;
   if(d >= 8)  return { cls:"late", text:"~" + d + " min late" };
@@ -343,7 +356,7 @@ function statusFor(item){
   if(item.state === "at-gate")  return { main:"At the gate", sub:fmtIn(item.until) };
   if(item.state === "enroute"){
     const d = delayText(item);
-    const eta = item.etaMs ? "TDWN " + fmtClockFromMs(item.etaMs) : fmtIn(item.until);
+    const eta = etaRough(ac) ? "ETA rough · sched " + item.time : (item.etaMs ? "TDWN " + fmtClockFromMs(item.etaMs) : fmtIn(item.until));
     return { main: d ? d.text : "En route", cls: d ? d.cls : "", sub: eta + (ac.stale ? " · last seen" : "") };
   }
   if(item.done) return { main:"—", sub:"earlier today" };
@@ -376,7 +389,11 @@ function heroSentence(item, rwy){
   const ac = item.ac;
   const d = delayText(item);
   let lead;
-  if(item.state === "enroute" && item.etaMs){
+  if(item.state === "enroute" && etaRough(ac)){
+    lead = "En route for a <b>" + item.time + "</b> scheduled arrival" +
+      (ac && typeof ac.distance_nm === "number" ? " — last seen " + distText(ac.distance_nm) + " out" : "") +
+      ", too far out for a reliable delay call yet.";
+  } else if(item.state === "enroute" && item.etaMs){
     const gateMs = item.etaMs + 10*60000;
     lead = d && d.cls === "late"
       ? "Touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> — but " + item.time + " is its scheduled <i>gate</i> time, so after taxiing in it reaches the gate about <span class='late'>" + fmtClockFromMs(gateMs) + ", " + esc(d.text.replace("~","")) + "</span>."
