@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T17:47:24.792488+00:00",
- "generated_at_mel": "2026-12-21 04:47:24 AEDT",
+ "generated_at": "2026-12-20T17:50:32.707235+00:00",
+ "generated_at_mel": "2026-12-21 04:50:32 AEDT",
  "flights": {
   "ek406": {
    "hex": "8963eb",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 44,
+ "a380_seen_worldwide": 45,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
