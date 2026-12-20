@@ -1,7 +1,31 @@
 {
- "generated_at": "2026-12-20T05:40:46.130214+00:00",
- "generated_at_mel": "2026-12-20 16:40:46 AEDT",
+ "generated_at": "2026-12-20T05:50:31.461234+00:00",
+ "generated_at_mel": "2026-12-20 16:50:31 AEDT",
  "flights": {
+  "sq228": {
+   "hex": "76cd6e",
+   "callsign": "SIA228",
+   "reg": "9V-SKN",
+   "type": "A388",
+   "lat": -37.610275,
+   "lon": 144.583175,
+   "alt_ft": 10350,
+   "gs_kt": 302,
+   "track": 317.69,
+   "on_ground": false,
+   "seen_pos_s": 0.409,
+   "source": "adsb.fi",
+   "distance_nm": 12.9,
+   "bearing_from_mel": 287,
+   "route": {
+    "origin": "MEL",
+    "dest": "SIN"
+   },
+   "flight_id": "sq228",
+   "scheduled_at": "2026-12-20T16:20:00+11:00",
+   "stale": false,
+   "last_seen_at": "2026-12-20T05:50:31.052234+00:00"
+  },
   "ek407": {
    "hex": "8964b6",
    "callsign": "UAE67M",
@@ -23,32 +47,8 @@
    },
    "flight_id": "ek407",
    "scheduled_at": "2026-12-20T22:30:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-20T05:40:45.749214+00:00"
-  },
-  "sq228": {
-   "hex": "76cd6e",
-   "callsign": "SIA228",
-   "reg": "9V-SKN",
-   "type": "A388",
-   "lat": -37.653079,
-   "lon": 144.836451,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.159,
-   "source": "adsb.fi",
-   "distance_nm": 1.3,
-   "bearing_from_mel": 345,
-   "route": {
-    "origin": "MEL",
-    "dest": "SIN"
-   },
-   "flight_id": "sq228",
-   "scheduled_at": "2026-12-20T16:20:00+11:00",
-   "stale": false,
-   "last_seen_at": "2026-12-20T05:40:45.971214+00:00"
   },
   "ek408": {
    "hex": "89655c",
@@ -104,39 +104,23 @@
  "other_a380_mel": [],
  "ground_at_mel": [
   {
-   "hex": "76cd6e",
-   "callsign": "SIA228",
-   "reg": "9V-SKN",
-   "type": "A388",
-   "lat": -37.653079,
-   "lon": 144.836451,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.159,
-   "source": "adsb.fi",
-   "distance_nm": 1.3,
-   "bearing_from_mel": 345
-  },
-  {
    "hex": "8963e4",
    "callsign": "A6EOG",
    "reg": "A6-EOG",
    "type": "A388",
-   "lat": -37.665497,
+   "lat": -37.665504,
    "lon": 144.84581,
    "alt_ft": 0,
    "gs_kt": 0,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 12.199,
+   "seen_pos_s": 16.568,
    "source": "adsb.lol",
    "distance_nm": 0.5,
    "bearing_from_mel": 14
   }
  ],
- "a380_seen_worldwide": 47,
+ "a380_seen_worldwide": 42,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
