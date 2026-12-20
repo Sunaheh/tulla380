@@ -343,7 +343,7 @@ function statusFor(item){
   if(item.state === "at-gate")  return { main:"At the gate", sub:fmtIn(item.until) };
   if(item.state === "enroute"){
     const d = delayText(item);
-    const eta = item.etaMs ? "ETA " + fmtClockFromMs(item.etaMs) : fmtIn(item.until);
+    const eta = item.etaMs ? "TDWN " + fmtClockFromMs(item.etaMs) : fmtIn(item.until);
     return { main: d ? d.text : "En route", cls: d ? d.cls : "", sub: eta + (ac.stale ? " · last seen" : "") };
   }
   if(item.done) return { main:"—", sub:"earlier today" };
@@ -377,9 +377,10 @@ function heroSentence(item, rwy){
   const d = delayText(item);
   let lead;
   if(item.state === "enroute" && item.etaMs){
+    const gateMs = item.etaMs + 10*60000;
     lead = d && d.cls === "late"
-      ? "Running <span class='late'>" + esc(d.text.replace("~","about ")) + "</span> — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> against a " + item.time + " schedule."
-      : "On time — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> for a " + item.time + " schedule.";
+      ? "Touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b> — but " + item.time + " is its scheduled <i>gate</i> time, so after taxiing in it reaches the gate about <span class='late'>" + fmtClockFromMs(gateMs) + ", " + esc(d.text.replace("~","")) + "</span>."
+      : "On time — touchdown around <b>" + fmtClockFromMs(item.etaMs) + "</b>, at the gate about " + fmtClockFromMs(gateMs) + " for a " + item.time + " schedule.";
     if(ac && typeof ac.distance_nm === "number")
       lead += " Currently " + distText(ac.distance_nm) + " out" +
               (ac.stale ? ", last seen a while ago — it may be in a coverage gap." : ".");
