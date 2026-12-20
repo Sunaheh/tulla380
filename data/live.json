@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-20T00:01:02.362840+00:00",
- "generated_at_mel": "2026-12-20 11:01:02 AEDT",
+ "generated_at": "2026-12-20T00:10:35.313662+00:00",
+ "generated_at_mel": "2026-12-20 11:10:35 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
    "callsign": "SIA237",
    "reg": "9V-SKN",
    "type": "A388",
-   "lat": -31.38501,
-   "lon": 139.256394,
+   "lat": -32.276276,
+   "lon": 140.202631,
    "alt_ft": 40000,
-   "gs_kt": 450,
-   "track": 138.06,
+   "gs_kt": 452,
+   "track": 137.51,
    "on_ground": false,
-   "seen_pos_s": 0.435,
-   "source": "adsb.fi",
-   "distance_nm": 467.7,
-   "bearing_from_mel": 322,
+   "seen_pos_s": 0.249,
+   "source": "adsb.lol",
+   "distance_nm": 396.3,
+   "bearing_from_mel": 323,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-20T01:15:53.362840+00:00",
+   "eta_at": "2026-12-20T01:16:37.313662+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-20T12:10:00+11:00",
-   "delay_min": 16,
+   "delay_min": 17,
    "stale": false,
-   "last_seen_at": "2026-12-20T00:01:01.927840+00:00"
+   "last_seen_at": "2026-12-20T00:10:35.064662+00:00"
   },
   "ek409": {
    "hex": "8964b6",
