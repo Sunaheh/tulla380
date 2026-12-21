@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-21T05:40:30.566726+00:00",
- "generated_at_mel": "2026-12-21 16:40:30 AEDT",
+ "generated_at": "2026-12-21T05:50:31.696770+00:00",
+ "generated_at_mel": "2026-12-21 16:50:31 AEDT",
  "flights": {
   "sq228": {
    "hex": "76cd76",
    "callsign": "SIA228",
    "reg": "9V-SKV",
    "type": "A388",
-   "lat": -37.680897,
-   "lon": 144.844364,
-   "alt_ft": 0,
-   "gs_kt": 18,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.225,
+   "lat": -37.529716,
+   "lon": 144.790013,
+   "alt_ft": 3350,
+   "gs_kt": 231,
+   "track": 315.53,
+   "on_ground": false,
+   "seen_pos_s": 0.391,
    "source": "adsb.fi",
-   "distance_nm": 0.5,
-   "bearing_from_mel": 174,
+   "distance_nm": 9.0,
+   "bearing_from_mel": 344,
    "route": {
     "origin": "MEL",
     "dest": "SIN"
@@ -24,7 +24,7 @@
    "flight_id": "sq228",
    "scheduled_at": "2026-12-21T16:20:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-21T05:40:30.341726+00:00"
+   "last_seen_at": "2026-12-21T05:50:31.305770+00:00"
   },
   "sq237": {
    "hex": "76cd76",
@@ -52,25 +52,8 @@
   }
  },
  "other_a380_mel": [],
- "ground_at_mel": [
-  {
-   "hex": "76cd76",
-   "callsign": "SIA228",
-   "reg": "9V-SKV",
-   "type": "A388",
-   "lat": -37.680897,
-   "lon": 144.844364,
-   "alt_ft": 0,
-   "gs_kt": 18,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.225,
-   "source": "adsb.fi",
-   "distance_nm": 0.5,
-   "bearing_from_mel": 174
-  }
- ],
- "a380_seen_worldwide": 39,
+ "ground_at_mel": [],
+ "a380_seen_worldwide": 41,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
