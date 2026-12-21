@@ -1,48 +1,48 @@
 {
- "generated_at": "2026-12-21T19:20:43.731638+00:00",
- "generated_at_mel": "2026-12-22 06:20:43 AEDT",
+ "generated_at": "2026-12-21T19:31:02.615974+00:00",
+ "generated_at_mel": "2026-12-22 06:31:02 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
    "callsign": "SIA237",
    "reg": "9V-SKN",
    "type": "A388",
-   "lat": -7.237337,
-   "lon": 108.240288,
+   "lat": -8.470825,
+   "lon": 109.055507,
    "alt_ft": 37000,
-   "gs_kt": 511,
-   "track": 146.65,
+   "gs_kt": 515,
+   "track": 146.56,
    "on_ground": false,
-   "seen_pos_s": 0.151,
+   "seen_pos_s": 1.514,
    "source": "adsb.lol",
-   "distance_nm": 2700.7,
+   "distance_nm": 2613.2,
    "bearing_from_mel": 303,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-22T01:00:30.731638+00:00",
+   "eta_at": "2026-12-22T00:57:39.615974+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-22T12:10:00+11:00",
-   "delay_min": 1,
+   "delay_min": -2,
    "stale": false,
-   "last_seen_at": "2026-12-21T19:20:43.580638+00:00"
+   "last_seen_at": "2026-12-21T19:31:01.101974+00:00"
   },
   "ek409": {
    "hex": "896472",
    "callsign": "UAE67M",
    "reg": "A6-EUH",
    "type": "A388",
-   "lat": -37.668938,
-   "lon": 144.843662,
+   "lat": -37.670734,
+   "lon": 144.841765,
    "alt_ft": 0,
-   "gs_kt": 0,
+   "gs_kt": 4,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 3.849,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 4,
+   "seen_pos_s": 0.0,
+   "source": "adsb.fi",
+   "distance_nm": 0.2,
+   "bearing_from_mel": 335,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -50,7 +50,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-22T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-21T19:20:39.882638+00:00"
+   "last_seen_at": "2026-12-21T19:31:02.615974+00:00"
   },
   "ek406": {
    "hex": "8964e1",
@@ -73,7 +73,7 @@
    },
    "flight_id": "ek406",
    "scheduled_at": "2026-12-22T06:25:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-21T19:20:43.479638+00:00"
   }
  },
@@ -84,35 +84,19 @@
    "callsign": "UAE67M",
    "reg": "A6-EUH",
    "type": "A388",
-   "lat": -37.668938,
-   "lon": 144.843662,
+   "lat": -37.670734,
+   "lon": 144.841765,
    "alt_ft": 0,
-   "gs_kt": 0,
+   "gs_kt": 4,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 3.849,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 4
-  },
-  {
-   "hex": "8964e1",
-   "callsign": "UAE1CR",
-   "reg": "A6-EVJ",
-   "type": "A388",
-   "lat": -37.666603,
-   "lon": 144.845299,
-   "alt_ft": 0,
-   "gs_kt": 8,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.252,
+   "seen_pos_s": 0.0,
    "source": "adsb.fi",
-   "distance_nm": 0.4,
-   "bearing_from_mel": 13
+   "distance_nm": 0.2,
+   "bearing_from_mel": 335
   }
  ],
- "a380_seen_worldwide": 44,
+ "a380_seen_worldwide": 41,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
