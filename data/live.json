@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T10:00:12.476102+00:00",
- "generated_at_mel": "2026-12-22 21:00:12 AEDT",
+ "generated_at": "2026-12-22T10:10:37.014364+00:00",
+ "generated_at_mel": "2026-12-22 21:10:37 AEDT",
  "flights": {
   "ek406": {
    "hex": "89639f",
@@ -25,7 +25,7 @@
    "flight_id": "ek406",
    "scheduled_at": "2026-12-23T06:25:00+11:00",
    "delay_min": 39,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-22T10:00:07.699102+00:00"
   },
   "sq228": {
@@ -60,19 +60,19 @@
    "callsign": "A6EVJ",
    "reg": "A6-EVJ",
    "type": "A388",
-   "lat": -37.668903,
-   "lon": 144.843692,
+   "lat": -37.668954,
+   "lon": 144.843735,
    "alt_ft": 0,
    "gs_kt": 0,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 0.21,
+   "seen_pos_s": 20.002,
    "source": "adsb.lol",
    "distance_nm": 0.3,
-   "bearing_from_mel": 4
+   "bearing_from_mel": 5
   }
  ],
- "a380_seen_worldwide": 51,
+ "a380_seen_worldwide": 53,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
