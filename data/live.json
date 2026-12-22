@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-22T18:20:35.390706+00:00",
- "generated_at_mel": "2026-12-23 05:20:35 AEDT",
+ "generated_at": "2026-12-22T18:30:52.122722+00:00",
+ "generated_at_mel": "2026-12-23 05:30:52 AEDT",
  "flights": {
   "ek406": {
    "hex": "89639f",
    "callsign": "UAE1CR",
    "reg": "A6-EOF",
    "type": "A388",
-   "lat": -34.009048,
-   "lon": 136.857474,
+   "lat": -34.854675,
+   "lon": 138.356716,
    "alt_ft": 41000,
-   "gs_kt": 531,
-   "track": 124.65,
+   "gs_kt": 528,
+   "track": 123.87,
    "on_ground": false,
-   "seen_pos_s": 0.058,
-   "source": "adsb.lol",
-   "distance_nm": 446.4,
-   "bearing_from_mel": 297,
+   "seen_pos_s": 0.0,
+   "source": "adsb.fi",
+   "distance_nm": 356.6,
+   "bearing_from_mel": 296,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-22T19:23:02.390706+00:00",
+   "eta_at": "2026-12-22T19:23:06.122722+00:00",
    "flight_id": "ek406",
    "scheduled_at": "2026-12-23T06:25:00+11:00",
    "delay_min": 8,
    "stale": false,
-   "last_seen_at": "2026-12-22T18:20:35.332706+00:00"
+   "last_seen_at": "2026-12-22T18:30:52.122722+00:00"
   },
   "sq237": {
    "hex": "76cd6e",
@@ -77,35 +77,11 @@
    "scheduled_at": "2026-12-22T22:30:00+11:00",
    "stale": true,
    "last_seen_at": "2026-12-22T15:20:48.460204+00:00"
-  },
-  "ek408": {
-   "hex": "8964b3",
-   "callsign": "UAE62P",
-   "reg": "A6-EVE",
-   "type": "A388",
-   "lat": -37.668972,
-   "lon": 144.843677,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 41.762,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 4,
-   "route": {
-    "origin": "DXB",
-    "dest": "MEL"
-   },
-   "flight_id": "ek408",
-   "scheduled_at": "2026-12-22T23:20:00+11:00",
-   "stale": true,
-   "last_seen_at": "2026-12-22T12:30:20.054484+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 39,
+ "a380_seen_worldwide": 38,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
