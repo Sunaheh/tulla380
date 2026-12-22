@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T07:31:02.960975+00:00",
- "generated_at_mel": "2026-12-22 18:31:02 AEDT",
+ "generated_at": "2026-12-22T07:40:33.561494+00:00",
+ "generated_at_mel": "2026-12-22 18:40:33 AEDT",
  "flights": {
   "sq228": {
    "hex": "76cd6e",
@@ -23,7 +23,7 @@
    },
    "flight_id": "sq228",
    "scheduled_at": "2026-12-22T16:20:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-22T07:31:02.960975+00:00"
   }
  },
