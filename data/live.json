@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T12:40:35.020550+00:00",
- "generated_at_mel": "2026-12-23 23:40:35 AEDT",
+ "generated_at": "2026-12-23T12:50:43.131935+00:00",
+ "generated_at_mel": "2026-12-23 23:50:43 AEDT",
  "flights": {
   "ek407": {
    "hex": "89639f",
    "callsign": "UAE43P",
    "reg": "A6-EOF",
    "type": "A388",
-   "lat": -34.392328,
-   "lon": 137.529774,
+   "lat": -33.570007,
+   "lon": 136.103678,
    "alt_ft": 34000,
-   "gs_kt": 518,
-   "track": 304.3,
+   "gs_kt": 511,
+   "track": 305.12,
    "on_ground": false,
-   "seen_pos_s": 0.0,
+   "seen_pos_s": 0.219,
    "source": "adsb.lol",
-   "distance_nm": 405.9,
+   "distance_nm": 492.3,
    "bearing_from_mel": 297,
    "route": {
     "origin": "MEL",
@@ -24,7 +24,7 @@
    "flight_id": "ek407",
    "scheduled_at": "2026-12-23T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-23T12:40:35.020550+00:00"
+   "last_seen_at": "2026-12-23T12:50:42.912935+00:00"
   },
   "ek408": {
    "hex": "896473",
@@ -47,7 +47,7 @@
    },
    "flight_id": "ek408",
    "scheduled_at": "2026-12-23T23:20:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-23T12:40:29.129550+00:00"
   },
   "sq228": {
@@ -107,15 +107,15 @@
    "callsign": "SIA228",
    "reg": "9V-SKN",
    "type": "A388",
-   "lat": 0.61961,
-   "lon": 103.887524,
-   "alt_ft": 17375,
-   "gs_kt": 283,
-   "track": 168.37,
+   "lat": 0.675476,
+   "lon": 103.96758,
+   "alt_ft": 11250,
+   "gs_kt": 243,
+   "track": 351.97,
    "on_ground": false,
-   "seen_pos_s": 0.0,
+   "seen_pos_s": 0.325,
    "source": "adsb.lol",
-   "distance_nm": 3228.0,
+   "distance_nm": 3227.5,
    "bearing_from_mel": 306,
    "route": {
     "origin": "MEL",
@@ -123,25 +123,8 @@
    }
   }
  ],
- "ground_at_mel": [
-  {
-   "hex": "896473",
-   "callsign": "UAE62P",
-   "reg": "A6-EUI",
-   "type": "A388",
-   "lat": -37.667587,
-   "lon": 144.846453,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 5.891,
-   "source": "adsb.fi",
-   "distance_nm": 0.4,
-   "bearing_from_mel": 24
-  }
- ],
- "a380_seen_worldwide": 42,
+ "ground_at_mel": [],
+ "a380_seen_worldwide": 37,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
