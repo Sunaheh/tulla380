@@ -1,7 +1,33 @@
 {
- "generated_at": "2026-12-23T20:50:35.457003+00:00",
- "generated_at_mel": "2026-12-24 07:50:35 AEDT",
+ "generated_at": "2026-12-23T21:00:54.736313+00:00",
+ "generated_at_mel": "2026-12-24 08:00:54 AEDT",
  "flights": {
+  "sq237": {
+   "hex": "76cd6d",
+   "callsign": "SIA237",
+   "reg": "9V-SKM",
+   "type": "A388",
+   "lat": -6.144836,
+   "lon": 111.187972,
+   "alt_ft": 37000,
+   "gs_kt": 498,
+   "track": 174.59,
+   "on_ground": false,
+   "seen_pos_s": 4.166,
+   "source": "adsb.lol",
+   "distance_nm": 2636.2,
+   "bearing_from_mel": 307,
+   "route": {
+    "origin": "SIN",
+    "dest": "MEL"
+   },
+   "eta_at": "2026-12-24T02:41:13.736313+00:00",
+   "flight_id": "sq237",
+   "scheduled_at": "2026-12-24T12:10:00+11:00",
+   "delay_min": 101,
+   "stale": false,
+   "last_seen_at": "2026-12-23T21:00:50.570313+00:00"
+  },
   "ek409": {
    "hex": "896473",
    "callsign": "UAE67M",
@@ -23,7 +49,7 @@
    },
    "flight_id": "ek409",
    "scheduled_at": "2026-12-24T06:15:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-23T20:50:35.390003+00:00"
   },
   "ek406": {
@@ -49,37 +75,11 @@
    "scheduled_at": "2026-12-24T06:25:00+11:00",
    "stale": true,
    "last_seen_at": "2026-12-23T20:00:57.242578+00:00"
-  },
-  "sq237": {
-   "hex": "76cd6d",
-   "callsign": "SIA237",
-   "reg": "9V-SKM",
-   "type": "A388",
-   "lat": 1.438019,
-   "lon": 104.169989,
-   "alt_ft": 7475,
-   "gs_kt": 279,
-   "track": 114.36,
-   "on_ground": false,
-   "seen_pos_s": 45.775,
-   "source": "adsb.lol",
-   "distance_nm": 3254.9,
-   "bearing_from_mel": 307,
-   "route": {
-    "origin": "SIN",
-    "dest": "MEL"
-   },
-   "eta_at": "2026-12-24T04:45:24.535507+00:00",
-   "flight_id": "sq237",
-   "scheduled_at": "2026-12-24T12:10:00+11:00",
-   "delay_min": 225,
-   "stale": true,
-   "last_seen_at": "2026-12-23T19:40:09.760507+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 32,
+ "a380_seen_worldwide": 37,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
