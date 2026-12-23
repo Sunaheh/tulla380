@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-23T00:00:55.620530+00:00",
- "generated_at_mel": "2026-12-23 11:00:55 AEDT",
+ "generated_at": "2026-12-23T00:10:53.721869+00:00",
+ "generated_at_mel": "2026-12-23 11:10:53 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
    "callsign": "SIA237",
    "reg": "9V-SKN",
    "type": "A388",
-   "lat": -33.491449,
-   "lon": 141.536361,
+   "lat": -34.587195,
+   "lon": 142.785931,
    "alt_ft": 39000,
-   "gs_kt": 548,
-   "track": 136.78,
+   "gs_kt": 543,
+   "track": 136.19,
    "on_ground": false,
-   "seen_pos_s": 0.136,
+   "seen_pos_s": 0.185,
    "source": "adsb.fi",
-   "distance_nm": 298.5,
-   "bearing_from_mel": 326,
+   "distance_nm": 210.4,
+   "bearing_from_mel": 331,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-23T00:44:13.620530+00:00",
+   "eta_at": "2026-12-23T00:43:25.721869+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-23T12:10:00+11:00",
-   "delay_min": -16,
+   "delay_min": -17,
    "stale": false,
-   "last_seen_at": "2026-12-23T00:00:55.484530+00:00"
+   "last_seen_at": "2026-12-23T00:10:53.536869+00:00"
   },
   "ek409": {
    "hex": "8964b3",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 26,
+ "a380_seen_worldwide": 31,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
