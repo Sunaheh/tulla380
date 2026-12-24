@@ -3,11 +3,10 @@ name: Update live A380 data
 # Free, no API key: fetches community ADS-B data server-side (browsers can't
 # call those APIs directly — no CORS headers) and commits data/live.json,
 # which the static site reads same-origin.
+# Triggered by cron-job.org via workflow_dispatch — GitHub's own schedule
+# was removed because it fired only occasionally and its runs collided
+# with the cron-job.org runs, causing push-race failure notifications.
 on:
-  schedule:
-    # Offset from :00/:10/:20 — GitHub delays/skips scheduled runs most at
-    # round minutes under load.
-    - cron: '3,13,23,33,43,53 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,10 +27,25 @@ jobs:
         run: |
           git config user.name "tulla380-bot"
           git config user.email "actions@github.com"
-          git add data/live.json
-          if git diff --cached --quiet; then
-            echo "No change"
-          else
+          cp data/live.json /tmp/live.json
+          # Conflict-proof: always rebuild the commit on top of the latest
+          # main with this run's freshly fetched file, so overlapping runs
+          # can never merge-conflict on the generated JSON.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/live.json data/live.json
+            git add data/live.json
+            if git diff --cached --quiet; then
+              echo "No change"
+              exit 0
+            fi
             git commit -m "Update live A380 data [skip ci]"
-            git push
-          fi
+            if git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "Push raced another run (attempt $attempt); retrying on latest main"
+          done
+          echo "Push failed after 3 attempts" >&2
+          exit 1
