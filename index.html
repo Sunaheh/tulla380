@@ -376,8 +376,9 @@ function depLateMin(item){
   const ac=item.ac;
   if(item.type!=="DEP"||!ac||ac.stale||!liveGeneratedAt) return null;
   if(typeof ac.distance_nm==="number"&&ac.distance_nm>80) return null;
-  const late=Math.round((liveGeneratedAt/1000-item.sched)/60);
-  return late>15?late:null;
+  const sinceUp=(ac.on_ground||!ac.gs_kt||typeof ac.distance_nm!=="number")?0:ac.distance_nm/(ac.gs_kt/60);
+  const late=Math.round((melNow().seconds-item.sched)/60-sinceUp);
+  return (late>15&&late<720)?late:null;
 }
 function statusFor(item){
   const ac = item.ac;
