@@ -1,7 +1,33 @@
 {
- "generated_at": "2026-12-24T23:50:34.702350+00:00",
- "generated_at_mel": "2026-12-25 10:50:34 AEDT",
+ "generated_at": "2026-12-25T00:00:56.689740+00:00",
+ "generated_at_mel": "2026-12-25 11:00:56 AEDT",
  "flights": {
+  "sq237": {
+   "hex": "76cd6d",
+   "callsign": "SIA237",
+   "reg": "9V-SKM",
+   "type": "A388",
+   "lat": -32.71788,
+   "lon": 134.915845,
+   "alt_ft": 41000,
+   "gs_kt": 476,
+   "track": 121.69,
+   "on_ground": false,
+   "seen_pos_s": 0.082,
+   "source": "adsb.lol",
+   "distance_nm": 570.3,
+   "bearing_from_mel": 298,
+   "route": {
+    "origin": "SIN",
+    "dest": "MEL"
+   },
+   "eta_at": "2026-12-25T01:25:41.689740+00:00",
+   "flight_id": "sq237",
+   "scheduled_at": "2026-12-25T12:10:00+11:00",
+   "delay_min": 26,
+   "stale": false,
+   "last_seen_at": "2026-12-25T00:00:56.607740+00:00"
+  },
   "ek409": {
    "hex": "896476",
    "callsign": "UAE43P",
@@ -25,32 +51,6 @@
    "scheduled_at": "2026-12-25T06:15:00+11:00",
    "stale": true,
    "last_seen_at": "2026-12-24T21:40:45.252151+00:00"
-  },
-  "sq237": {
-   "hex": "76cd6d",
-   "callsign": "SIA237",
-   "reg": "9V-SKM",
-   "type": "A388",
-   "lat": -7.828537,
-   "lon": 108.501908,
-   "alt_ft": 39000,
-   "gs_kt": 494,
-   "track": 145.47,
-   "on_ground": false,
-   "seen_pos_s": 0.439,
-   "source": "adsb.lol",
-   "distance_nm": 2663.9,
-   "bearing_from_mel": 303,
-   "route": {
-    "origin": "SIN",
-    "dest": "MEL"
-   },
-   "eta_at": "2026-12-25T01:37:04.858341+00:00",
-   "flight_id": "sq237",
-   "scheduled_at": "2026-12-25T12:10:00+11:00",
-   "delay_min": 37,
-   "stale": true,
-   "last_seen_at": "2026-12-24T19:50:35.419341+00:00"
   },
   "ek406": {
    "hex": "89647f",
