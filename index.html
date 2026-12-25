@@ -368,11 +368,22 @@ function delayText(item){
   return { cls:"good", text:"On time" };
 }
 
+
+// Minutes past scheduled departure when we can actually see it: aircraft
+// airborne (or still at gate) close to Melbourne on a fresh feed. This is
+// "airborne X min after schedule", not an official pushback delay.
+function depLateMin(item){
+  const ac=item.ac;
+  if(item.type!=="DEP"||!ac||ac.stale||!liveGeneratedAt) return null;
+  if(typeof ac.distance_nm==="number"&&ac.distance_nm>80) return null;
+  const late=Math.round((liveGeneratedAt/1000-item.sched)/60);
+  return late>15?late:null;
+}
 function statusFor(item){
   const ac = item.ac;
   if(item.state === "landed")   return { main:"Landed", sub:"on the ground" };
-  if(item.state === "airborne") return { main:"Departed", sub:"airborne" };
-  if(item.state === "at-gate")  return { main:"At the gate", sub:fmtIn(item.until) };
+  if(item.state === "airborne"){ const late=depLateMin(item); return late?{main:"Departed late",cls:"late",sub:"~"+late+" min late · airborne"}:{main:"Departed",sub:"airborne"}; }
+  if(item.state === "at-gate"){ const late=depLateMin(item); return late?{main:"At the gate",cls:"late",sub:"~"+late+" min late"}:{main:"At the gate",sub:fmtIn(item.until)}; }
   if(item.state === "enroute"){
     const d = delayText(item);
     const eta = etaRough(ac) ? "ETA rough · sched " + item.time : (item.etaMs ? "TDWN " + fmtClockFromMs(item.etaMs) : fmtIn(item.until));
@@ -469,6 +480,8 @@ function detailHtml(item){
   let html = row("Airline", "<b>" + esc(item.airline || "") + "</b> · A380-800");
   html += row(item.type === "ARR" ? "Arrives" : "Departs",
               "<b>" + item.time + "</b>" + (item.iata ? " · " + esc(item.iata) : ""));
+  const lateMin = depLateMin(item);
+  if(lateMin) html += row("Running late", "Airborne about <b>" + lateMin + " min</b> after the " + item.time + " schedule");
   if(ac){
     if(ac.reg) html += row("Aircraft", "<b>" + esc(ac.reg) + "</b>");
     if(ac.callsign) html += row("Callsign", "<span class='mono'>" + esc(ac.callsign) + "</span>");
