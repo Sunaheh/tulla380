@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T09:40:33.842626+00:00",
- "generated_at_mel": "2026-12-26 20:40:33 AEDT",
+ "generated_at": "2026-12-26T09:50:46.331431+00:00",
+ "generated_at_mel": "2026-12-26 20:50:46 AEDT",
  "flights": {
   "ek408": {
    "hex": "8963e4",
@@ -35,21 +35,21 @@
    "callsign": "SIA9237",
    "reg": "9V-SKS",
    "type": "A388",
-   "lat": -35.190652,
-   "lon": 139.332619,
+   "lat": -35.734177,
+   "lon": 140.852737,
    "alt_ft": 39000,
-   "gs_kt": 492,
-   "track": 109.98,
+   "gs_kt": 457,
+   "track": 113.76,
    "on_ground": false,
-   "seen_pos_s": 0.108,
+   "seen_pos_s": 0.172,
    "source": "adsb.fi",
-   "distance_nm": 305.0,
-   "bearing_from_mel": 298,
+   "distance_nm": 224.6,
+   "bearing_from_mel": 300,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-26T10:29:00.842626+00:00"
+   "eta_at": "2026-12-26T10:30:25.331431+00:00"
   }
  ],
  "ground_at_mel": [],
