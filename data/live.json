@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-26T05:20:34.054812+00:00",
- "generated_at_mel": "2026-12-26 16:20:34 AEDT",
+ "generated_at": "2026-12-26T05:30:45.096183+00:00",
+ "generated_at_mel": "2026-12-26 16:30:45 AEDT",
  "flights": {},
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 45,
+ "a380_seen_worldwide": 46,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
