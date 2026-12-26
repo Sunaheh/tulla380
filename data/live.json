@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-26T13:01:03.919401+00:00",
- "generated_at_mel": "2026-12-27 00:01:03 AEDT",
+ "generated_at": "2026-12-26T13:10:34.943936+00:00",
+ "generated_at_mel": "2026-12-27 00:10:34 AEDT",
  "flights": {
   "ek407": {
    "hex": "8964b6",
    "callsign": "UAE43P",
    "reg": "A6-EVH",
    "type": "A388",
-   "lat": -32.400218,
-   "lon": 134.164198,
+   "lat": -31.645065,
+   "lon": 132.986917,
    "alt_ft": 32000,
-   "gs_kt": 475,
-   "track": 306.27,
+   "gs_kt": 483,
+   "track": 307.51,
    "on_ground": false,
-   "seen_pos_s": 14.161,
+   "seen_pos_s": 15.908,
    "source": "adsb.lol",
-   "distance_nm": 612.5,
+   "distance_nm": 687.5,
    "bearing_from_mel": 298,
    "route": {
     "origin": "MEL",
@@ -24,7 +24,7 @@
    "flight_id": "ek407",
    "scheduled_at": "2026-12-26T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-26T13:00:49.758401+00:00"
+   "last_seen_at": "2026-12-26T13:10:19.035936+00:00"
   },
   "ek408": {
    "hex": "8963e4",
@@ -57,16 +57,16 @@
    "callsign": "SIA228",
    "reg": "9V-SKS",
    "type": "A388",
-   "lat": -37.658852,
-   "lon": 144.560255,
-   "alt_ft": 7125,
-   "gs_kt": 358,
-   "track": 332.58,
+   "lat": -36.935058,
+   "lon": 143.501089,
+   "alt_ft": 23675,
+   "gs_kt": 483,
+   "track": 315.42,
    "on_ground": false,
-   "seen_pos_s": 0.0,
-   "source": "adsb.lol",
-   "distance_nm": 13.5,
-   "bearing_from_mel": 274,
+   "seen_pos_s": 0.097,
+   "source": "adsb.fi",
+   "distance_nm": 77.9,
+   "bearing_from_mel": 304,
    "route": {
     "origin": "MEL",
     "dest": "SIN"
@@ -74,7 +74,7 @@
   }
  ],
  "ground_at_mel": [],
- "a380_seen_worldwide": 24,
+ "a380_seen_worldwide": 29,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
