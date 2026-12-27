@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-27T10:50:34.259067+00:00",
- "generated_at_mel": "2026-12-27 21:50:34 AEDT",
+ "generated_at": "2026-12-27T11:00:50.247125+00:00",
+ "generated_at_mel": "2026-12-27 22:00:50 AEDT",
  "flights": {
   "ek408": {
    "hex": "89639d",
    "callsign": "UAE62P",
    "reg": "A6-EOD",
    "type": "A388",
-   "lat": -34.655348,
-   "lon": 137.33511,
+   "lat": -35.097839,
+   "lon": 139.021669,
    "alt_ft": 41000,
-   "gs_kt": 515,
-   "track": 106.92,
+   "gs_kt": 508,
+   "track": 110.04,
    "on_ground": false,
-   "seen_pos_s": 0.028,
+   "seen_pos_s": 0.273,
    "source": "adsb.fi",
-   "distance_nm": 406.4,
-   "bearing_from_mel": 294,
+   "distance_nm": 321.0,
+   "bearing_from_mel": 297,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-27T11:49:48.259067+00:00",
+   "eta_at": "2026-12-27T11:50:06.247125+00:00",
    "flight_id": "ek408",
    "scheduled_at": "2026-12-27T23:20:00+11:00",
    "delay_min": -20,
    "stale": false,
-   "last_seen_at": "2026-12-27T10:50:34.231067+00:00"
+   "last_seen_at": "2026-12-27T11:00:49.974125+00:00"
   },
   "sq228": {
    "hex": "76cd6e",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 56,
+ "a380_seen_worldwide": 60,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
