@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T01:20:39.878691+00:00",
- "generated_at_mel": "2026-12-27 12:20:39 AEDT",
+ "generated_at": "2026-12-27T01:30:43.537380+00:00",
+ "generated_at_mel": "2026-12-27 12:30:43 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 30,
+ "a380_seen_worldwide": 31,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
