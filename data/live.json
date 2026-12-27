@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T21:10:36.029488+00:00",
- "generated_at_mel": "2026-12-28 08:10:36 AEDT",
+ "generated_at": "2026-12-27T21:20:33.935534+00:00",
+ "generated_at_mel": "2026-12-28 08:20:33 AEDT",
  "flights": {
   "ek409": {
    "hex": "89639d",
@@ -23,7 +23,7 @@
    },
    "flight_id": "ek409",
    "scheduled_at": "2026-12-28T06:15:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-27T21:10:32.460488+00:00"
   },
   "sq237": {
@@ -79,19 +79,8 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 29,
- "errors": [
-  "adsb.fi MEL: HTTP Error 503: Service Unavailable",
-  "adsb.fi ADL: HTTP Error 503: Service Unavailable",
-  "adsb.fi PER: HTTP Error 503: Service Unavailable",
-  "adsb.fi SYD: HTTP Error 503: Service Unavailable",
-  "adsb.fi CBR: HTTP Error 503: Service Unavailable",
-  "adsb.fi ASP: HTTP Error 503: Service Unavailable",
-  "adsb.fi DRW: HTTP Error 503: Service Unavailable",
-  "adsb.fi BNE: HTTP Error 503: Service Unavailable",
-  "adsb.fi SIN: HTTP Error 503: Service Unavailable",
-  "adsb.fi DXB: HTTP Error 503: Service Unavailable"
- ],
+ "a380_seen_worldwide": 28,
+ "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
