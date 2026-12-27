@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T05:20:45.871633+00:00",
- "generated_at_mel": "2026-12-27 16:20:45 AEDT",
+ "generated_at": "2026-12-27T05:30:44.306291+00:00",
+ "generated_at_mel": "2026-12-27 16:30:44 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
@@ -33,16 +33,16 @@
    "callsign": "UAE67M",
    "reg": "A6-EOG",
    "type": "A388",
-   "lat": 10.305688,
-   "lon": 77.625796,
+   "lat": 11.398874,
+   "lon": 76.789037,
    "alt_ft": 38000,
-   "gs_kt": 516,
-   "track": 322.95,
+   "gs_kt": 512,
+   "track": 322.86,
    "on_ground": false,
-   "seen_pos_s": 0.917,
+   "seen_pos_s": 23.97,
    "source": "adsb.lol",
-   "distance_nm": 4738.3,
-   "bearing_from_mel": 292,
+   "distance_nm": 4818.8,
+   "bearing_from_mel": 293,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -50,7 +50,7 @@
   }
  ],
  "ground_at_mel": [],
- "a380_seen_worldwide": 37,
+ "a380_seen_worldwide": 44,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
