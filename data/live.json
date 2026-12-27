@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-27T21:00:51.971620+00:00",
- "generated_at_mel": "2026-12-28 08:00:51 AEDT",
+ "generated_at": "2026-12-27T21:10:36.029488+00:00",
+ "generated_at_mel": "2026-12-28 08:10:36 AEDT",
  "flights": {
   "ek409": {
    "hex": "89639d",
    "callsign": "UAE67M",
    "reg": "A6-EOD",
    "type": "A388",
-   "lat": -32.721149,
-   "lon": 134.627754,
-   "alt_ft": 34000,
-   "gs_kt": 456,
-   "track": 307.52,
+   "lat": -31.971937,
+   "lon": 133.487586,
+   "alt_ft": 33975,
+   "gs_kt": 454,
+   "track": 307.3,
    "on_ground": false,
-   "seen_pos_s": 0.283,
+   "seen_pos_s": 3.569,
    "source": "adsb.lol",
-   "distance_nm": 582.2,
+   "distance_nm": 655.3,
    "bearing_from_mel": 298,
    "route": {
     "origin": "MEL",
@@ -24,7 +24,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-28T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-27T21:00:51.688620+00:00"
+   "last_seen_at": "2026-12-27T21:10:32.460488+00:00"
   },
   "sq237": {
    "hex": "76cd6e",
@@ -79,8 +79,19 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 32,
- "errors": [],
+ "a380_seen_worldwide": 29,
+ "errors": [
+  "adsb.fi MEL: HTTP Error 503: Service Unavailable",
+  "adsb.fi ADL: HTTP Error 503: Service Unavailable",
+  "adsb.fi PER: HTTP Error 503: Service Unavailable",
+  "adsb.fi SYD: HTTP Error 503: Service Unavailable",
+  "adsb.fi CBR: HTTP Error 503: Service Unavailable",
+  "adsb.fi ASP: HTTP Error 503: Service Unavailable",
+  "adsb.fi DRW: HTTP Error 503: Service Unavailable",
+  "adsb.fi BNE: HTTP Error 503: Service Unavailable",
+  "adsb.fi SIN: HTTP Error 503: Service Unavailable",
+  "adsb.fi DXB: HTTP Error 503: Service Unavailable"
+ ],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
