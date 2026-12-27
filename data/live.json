@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-27T11:00:50.247125+00:00",
- "generated_at_mel": "2026-12-27 22:00:50 AEDT",
+ "generated_at": "2026-12-27T11:10:41.864459+00:00",
+ "generated_at_mel": "2026-12-27 22:10:41 AEDT",
  "flights": {
   "ek408": {
    "hex": "89639d",
    "callsign": "UAE62P",
    "reg": "A6-EOD",
    "type": "A388",
-   "lat": -35.097839,
-   "lon": 139.021669,
-   "alt_ft": 41000,
-   "gs_kt": 508,
-   "track": 110.04,
+   "lat": -35.623901,
+   "lon": 140.545406,
+   "alt_ft": 37075,
+   "gs_kt": 450,
+   "track": 113.88,
    "on_ground": false,
-   "seen_pos_s": 0.273,
+   "seen_pos_s": 0.0,
    "source": "adsb.fi",
-   "distance_nm": 321.0,
-   "bearing_from_mel": 297,
+   "distance_nm": 240.8,
+   "bearing_from_mel": 299,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-27T11:50:06.247125+00:00",
+   "eta_at": "2026-12-27T11:53:19.864459+00:00",
    "flight_id": "ek408",
    "scheduled_at": "2026-12-27T23:20:00+11:00",
-   "delay_min": -20,
+   "delay_min": -17,
    "stale": false,
-   "last_seen_at": "2026-12-27T11:00:49.974125+00:00"
+   "last_seen_at": "2026-12-27T11:10:41.864459+00:00"
   },
   "sq228": {
    "hex": "76cd6e",
@@ -51,35 +51,11 @@
    "scheduled_at": "2026-12-27T16:20:00+11:00",
    "stale": true,
    "last_seen_at": "2026-12-27T09:20:16.134339+00:00"
-  },
-  "sq237": {
-   "hex": "76cd6e",
-   "callsign": "SIA237",
-   "reg": "9V-SKN",
-   "type": "A388",
-   "lat": -37.666534,
-   "lon": 144.845693,
-   "alt_ft": 0,
-   "gs_kt": 0,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 3.141,
-   "source": "adsb.fi",
-   "distance_nm": 0.4,
-   "bearing_from_mel": 16,
-   "route": {
-    "origin": "SIN",
-    "dest": "MEL"
-   },
-   "flight_id": "sq237",
-   "scheduled_at": "2026-12-27T12:10:00+11:00",
-   "stale": true,
-   "last_seen_at": "2026-12-27T05:10:28.918761+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 60,
+ "a380_seen_worldwide": 58,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
