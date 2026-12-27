@@ -1,37 +1,73 @@
 {
- "generated_at": "2026-12-27T05:00:52.208880+00:00",
- "generated_at_mel": "2026-12-27 16:00:52 AEDT",
+ "generated_at": "2026-12-27T05:10:32.059761+00:00",
+ "generated_at_mel": "2026-12-27 16:10:32 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6e",
    "callsign": "SIA237",
    "reg": "9V-SKN",
    "type": "A388",
-   "lat": -37.522174,
-   "lon": 144.810612,
-   "alt_ft": 2975,
-   "gs_kt": 180,
-   "track": 171.37,
-   "on_ground": false,
-   "seen_pos_s": 0.128,
-   "source": "adsb.lol",
-   "distance_nm": 9.2,
-   "bearing_from_mel": 350,
+   "lat": -37.666534,
+   "lon": 144.845693,
+   "alt_ft": 0,
+   "gs_kt": 0,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 3.141,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 16,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-27T05:06:02.208880+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-27T12:10:00+11:00",
-   "delay_min": 246,
    "stale": false,
-   "last_seen_at": "2026-12-27T05:00:52.080880+00:00"
+   "last_seen_at": "2026-12-27T05:10:28.918761+00:00"
   }
  },
- "other_a380_mel": [],
- "ground_at_mel": [],
- "a380_seen_worldwide": 42,
+ "other_a380_mel": [
+  {
+   "hex": "8963e4",
+   "callsign": "UAE67M",
+   "reg": "A6-EOG",
+   "type": "A388",
+   "lat": 9.112656,
+   "lon": 78.531949,
+   "alt_ft": 38000,
+   "gs_kt": 513,
+   "track": 323.09,
+   "on_ground": false,
+   "seen_pos_s": 11.869,
+   "source": "adsb.lol",
+   "distance_nm": 4650.5,
+   "bearing_from_mel": 292,
+   "route": {
+    "origin": "MEL",
+    "dest": "DXB"
+   }
+  }
+ ],
+ "ground_at_mel": [
+  {
+   "hex": "76cd6e",
+   "callsign": "SIA237",
+   "reg": "9V-SKN",
+   "type": "A388",
+   "lat": -37.666534,
+   "lon": 144.845693,
+   "alt_ft": 0,
+   "gs_kt": 0,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 3.141,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 16
+  }
+ ],
+ "a380_seen_worldwide": 40,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
