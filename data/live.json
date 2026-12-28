@@ -1,7 +1,33 @@
 {
- "generated_at": "2026-12-28T19:01:01.881168+00:00",
- "generated_at_mel": "2026-12-29 06:01:01 AEDT",
+ "generated_at": "2026-12-28T19:10:53.515813+00:00",
+ "generated_at_mel": "2026-12-29 06:10:53 AEDT",
  "flights": {
+  "sq237": {
+   "hex": "76cd7a",
+   "callsign": "SIA237",
+   "reg": "9V-SKZ",
+   "type": "A388",
+   "lat": -5.5047,
+   "lon": 106.720074,
+   "alt_ft": 39000,
+   "gs_kt": 471,
+   "track": 144.59,
+   "on_ground": false,
+   "seen_pos_s": 0.266,
+   "source": "adsb.lol",
+   "distance_nm": 2838.7,
+   "bearing_from_mel": 303,
+   "route": {
+    "origin": "SIN",
+    "dest": "MEL"
+   },
+   "eta_at": "2026-12-29T01:36:57.515813+00:00",
+   "flight_id": "sq237",
+   "scheduled_at": "2026-12-29T12:10:00+11:00",
+   "delay_min": 37,
+   "stale": false,
+   "last_seen_at": "2026-12-28T19:10:53.249813+00:00"
+  },
   "ek406": {
    "hex": "896471",
    "callsign": "UAE1CR",
@@ -23,34 +49,8 @@
    },
    "flight_id": "ek406",
    "scheduled_at": "2026-12-29T06:25:00+11:00",
-   "stale": false,
-   "last_seen_at": "2026-12-28T19:01:01.732168+00:00"
-  },
-  "sq237": {
-   "hex": "76cd7a",
-   "callsign": "SIA237",
-   "reg": "9V-SKZ",
-   "type": "A388",
-   "lat": -1.737305,
-   "lon": 105.69113,
-   "alt_ft": 39000,
-   "gs_kt": 475,
-   "track": 157.86,
-   "on_ground": false,
-   "seen_pos_s": 15.631,
-   "source": "adsb.fi",
-   "distance_nm": 3050.0,
-   "bearing_from_mel": 305,
-   "route": {
-    "origin": "SIN",
-    "dest": "MEL"
-   },
-   "eta_at": "2026-12-29T01:31:14.212717+00:00",
-   "flight_id": "sq237",
-   "scheduled_at": "2026-12-29T12:10:00+11:00",
-   "delay_min": 31,
    "stale": true,
-   "last_seen_at": "2026-12-28T18:40:18.581717+00:00"
+   "last_seen_at": "2026-12-28T19:01:01.732168+00:00"
   },
   "ek407": {
    "hex": "8963e9",
@@ -78,25 +78,8 @@
   }
  },
  "other_a380_mel": [],
- "ground_at_mel": [
-  {
-   "hex": "896471",
-   "callsign": "UAE1CR",
-   "reg": "A6-EUG",
-   "type": "A388",
-   "lat": -37.665125,
-   "lon": 144.839466,
-   "alt_ft": 0,
-   "gs_kt": 9,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.149,
-   "source": "adsb.lol",
-   "distance_nm": 0.5,
-   "bearing_from_mel": 340
-  }
- ],
- "a380_seen_worldwide": 41,
+ "ground_at_mel": [],
+ "a380_seen_worldwide": 39,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
