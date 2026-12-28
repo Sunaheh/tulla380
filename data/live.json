@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-28T22:52:55.018756+00:00",
- "generated_at_mel": "2026-12-29 09:52:55 AEDT",
+ "generated_at": "2026-12-28T23:01:00.157868+00:00",
+ "generated_at_mel": "2026-12-29 10:01:00 AEDT",
  "flights": {
   "ek409": {
    "hex": "89639e",
    "callsign": "UAE67M",
    "reg": "A6-EOE",
    "type": "A388",
-   "lat": -29.226705,
-   "lon": 117.49474,
+   "lat": -28.696243,
+   "lon": 116.397294,
    "alt_ft": 36000,
-   "gs_kt": 485,
-   "track": 298.57,
+   "gs_kt": 491,
+   "track": 299.12,
    "on_ground": false,
-   "seen_pos_s": 0.125,
-   "source": "adsb.lol",
-   "distance_nm": 1454.4,
+   "seen_pos_s": 0.044,
+   "source": "adsb.fi",
+   "distance_nm": 1520.3,
    "bearing_from_mel": 282,
    "route": {
     "origin": "MEL",
@@ -24,7 +24,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-29T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-28T22:52:54.893756+00:00"
+   "last_seen_at": "2026-12-28T23:01:00.113868+00:00"
   },
   "sq237": {
    "hex": "76cd7a",
