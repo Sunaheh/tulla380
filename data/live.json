@@ -1,48 +1,48 @@
 {
- "generated_at": "2026-12-29T19:50:37.617064+00:00",
- "generated_at_mel": "2026-12-30 06:50:37 AEDT",
+ "generated_at": "2026-12-29T20:00:50.143546+00:00",
+ "generated_at_mel": "2026-12-30 07:00:50 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd79",
    "callsign": "SIA237",
    "reg": "9V-SKY",
    "type": "A388",
-   "lat": -7.675003,
-   "lon": 108.284928,
-   "alt_ft": 37000,
-   "gs_kt": 502,
-   "track": 142.86,
+   "lat": -8.817925,
+   "lon": 109.112991,
+   "alt_ft": 39000,
+   "gs_kt": 508,
+   "track": 144.46,
    "on_ground": false,
-   "seen_pos_s": 0.375,
+   "seen_pos_s": 9.392,
    "source": "adsb.lol",
-   "distance_nm": 2679.4,
+   "distance_nm": 2595.5,
    "bearing_from_mel": 303,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-30T01:33:40.617064+00:00",
+   "eta_at": "2026-12-30T01:29:39.143546+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-30T12:10:00+11:00",
-   "delay_min": 34,
+   "delay_min": 30,
    "stale": false,
-   "last_seen_at": "2026-12-29T19:50:37.242064+00:00"
+   "last_seen_at": "2026-12-29T20:00:40.751546+00:00"
   },
   "ek409": {
    "hex": "8964b1",
    "callsign": "UAE67M",
    "reg": "A6-EVC",
    "type": "A388",
-   "lat": -36.896301,
-   "lon": 143.626722,
-   "alt_ft": 24475,
-   "gs_kt": 408,
-   "track": 316.89,
+   "lat": -35.997123,
+   "lon": 142.594942,
+   "alt_ft": 30000,
+   "gs_kt": 440,
+   "track": 317.49,
    "on_ground": false,
    "seen_pos_s": 0.0,
-   "source": "adsb.lol",
-   "distance_nm": 74.5,
-   "bearing_from_mel": 308,
+   "source": "adsb.fi",
+   "distance_nm": 147.6,
+   "bearing_from_mel": 312,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -50,7 +50,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2026-12-30T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-29T19:50:37.617064+00:00"
+   "last_seen_at": "2026-12-29T20:00:50.143546+00:00"
   },
   "ek406": {
    "hex": "896195",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 38,
+ "a380_seen_worldwide": 39,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
