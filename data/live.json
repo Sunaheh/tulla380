@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T17:20:38.060779+00:00",
- "generated_at_mel": "2026-12-30 04:20:38 AEDT",
+ "generated_at": "2026-12-29T17:30:46.519037+00:00",
+ "generated_at_mel": "2026-12-30 04:30:46 AEDT",
  "flights": {
   "ek406": {
    "hex": "896195",
@@ -84,19 +84,19 @@
    "callsign": "A6EVC",
    "reg": "A6-EVC",
    "type": "A388",
-   "lat": -37.66765,
-   "lon": 144.846467,
+   "lat": -37.667592,
+   "lon": 144.846422,
    "alt_ft": 0,
    "gs_kt": 0,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 1.841,
+   "seen_pos_s": 0.029,
    "source": "adsb.fi",
    "distance_nm": 0.4,
-   "bearing_from_mel": 24
+   "bearing_from_mel": 23
   }
  ],
- "a380_seen_worldwide": 44,
+ "a380_seen_worldwide": 41,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
