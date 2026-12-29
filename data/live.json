@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-29T23:40:34.206036+00:00",
- "generated_at_mel": "2026-12-30 10:40:34 AEDT",
+ "generated_at": "2026-12-29T23:50:47.893482+00:00",
+ "generated_at_mel": "2026-12-30 10:50:47 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd79",
    "callsign": "SIA237",
    "reg": "9V-SKY",
    "type": "A388",
-   "lat": -31.773345,
-   "lon": 133.18322,
+   "lat": -32.849304,
+   "lon": 134.894037,
    "alt_ft": 40000,
-   "gs_kt": 570,
-   "track": 127.37,
+   "gs_kt": 582,
+   "track": 125.85,
    "on_ground": false,
-   "seen_pos_s": 54.446,
-   "source": "adsb.lol",
-   "distance_nm": 674.9,
+   "seen_pos_s": 0.193,
+   "source": "adsb.fi",
+   "distance_nm": 566.8,
    "bearing_from_mel": 298,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-30T01:04:27.206036+00:00",
+   "eta_at": "2026-12-30T01:01:33.893482+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-30T12:10:00+11:00",
-   "delay_min": 4,
+   "delay_min": 2,
    "stale": false,
-   "last_seen_at": "2026-12-29T23:39:39.760036+00:00"
+   "last_seen_at": "2026-12-29T23:50:47.700482+00:00"
   },
   "ek409": {
    "hex": "8964b1",
@@ -79,8 +79,10 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 25,
- "errors": [],
+ "a380_seen_worldwide": 11,
+ "errors": [
+  "adsb.lol: HTTP Error 429: Too Many Requests"
+ ],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
