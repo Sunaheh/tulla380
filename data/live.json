@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-29T06:50:33.302034+00:00",
- "generated_at_mel": "2026-12-29 17:50:33 AEDT",
+ "generated_at": "2026-12-29T07:00:50.738443+00:00",
+ "generated_at_mel": "2026-12-29 18:00:50 AEDT",
  "flights": {
   "sq228": {
    "hex": "76cd7a",
    "callsign": "SIA228",
    "reg": "9V-SKZ",
    "type": "A388",
-   "lat": -33.213684,
-   "lon": 139.201007,
+   "lat": -32.303375,
+   "lon": 138.128796,
    "alt_ft": 32000,
-   "gs_kt": 441,
-   "track": 314.82,
+   "gs_kt": 450,
+   "track": 315.45,
    "on_ground": false,
-   "seen_pos_s": 0.367,
-   "source": "adsb.lol",
-   "distance_nm": 384.4,
+   "seen_pos_s": 0.118,
+   "source": "adsb.fi",
+   "distance_nm": 461.3,
    "bearing_from_mel": 312,
    "route": {
     "origin": "MEL",
@@ -24,7 +24,7 @@
    "flight_id": "sq228",
    "scheduled_at": "2026-12-29T16:20:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-29T06:50:32.935034+00:00"
+   "last_seen_at": "2026-12-29T07:00:50.620443+00:00"
   },
   "sq237": {
    "hex": "76cd7a",
