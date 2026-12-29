@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T09:20:35.272587+00:00",
- "generated_at_mel": "2026-12-29 20:20:35 AEDT",
+ "generated_at": "2026-12-29T09:30:43.389515+00:00",
+ "generated_at_mel": "2026-12-29 20:30:43 AEDT",
  "flights": {
   "ek408": {
    "hex": "8964b1",
@@ -25,7 +25,7 @@
    "flight_id": "ek408",
    "scheduled_at": "2026-12-29T23:20:00+11:00",
    "delay_min": -19,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-29T09:20:35.260587+00:00"
   },
   "sq228": {
@@ -49,13 +49,13 @@
    },
    "flight_id": "sq228",
    "scheduled_at": "2026-12-29T16:20:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2026-12-29T09:20:27.145587+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 43,
+ "a380_seen_worldwide": 42,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
