@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-30T11:50:35.083992+00:00",
- "generated_at_mel": "2026-12-30 22:50:35 AEDT",
+ "generated_at": "2026-12-30T12:00:53.694351+00:00",
+ "generated_at_mel": "2026-12-30 23:00:53 AEDT",
  "flights": {
   "ek407": {
    "hex": "896195",
    "callsign": "UAE43P",
    "reg": "A6-EEV",
    "type": "A388",
-   "lat": -37.928901,
-   "lon": 144.298852,
-   "alt_ft": 14350,
-   "gs_kt": 376,
-   "track": 279.81,
+   "lat": -37.729471,
+   "lon": 142.900066,
+   "alt_ft": 28000,
+   "gs_kt": 411,
+   "track": 280.65,
    "on_ground": false,
-   "seen_pos_s": 0.231,
+   "seen_pos_s": 0.161,
    "source": "adsb.lol",
-   "distance_nm": 30.0,
-   "bearing_from_mel": 239,
+   "distance_nm": 92.4,
+   "bearing_from_mel": 267,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,33 +24,31 @@
    "flight_id": "ek407",
    "scheduled_at": "2026-12-30T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-30T11:50:34.852992+00:00"
+   "last_seen_at": "2026-12-30T12:00:53.533351+00:00"
   },
   "ek408": {
    "hex": "89655c",
    "callsign": "UAE62P",
    "reg": "A6-EVP",
    "type": "A388",
-   "lat": -37.652288,
-   "lon": 144.834734,
-   "alt_ft": 475,
-   "gs_kt": 134,
-   "track": 171.38,
-   "on_ground": false,
-   "seen_pos_s": 0.0,
-   "source": "adsb.lol",
-   "distance_nm": 1.3,
-   "bearing_from_mel": 342,
+   "lat": -37.667604,
+   "lon": 144.846467,
+   "alt_ft": 0,
+   "gs_kt": 0,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 9.652,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 24,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-30T11:52:36.083992+00:00",
    "flight_id": "ek408",
    "scheduled_at": "2026-12-30T23:20:00+11:00",
-   "delay_min": -17,
    "stale": false,
-   "last_seen_at": "2026-12-30T11:50:35.083992+00:00"
+   "last_seen_at": "2026-12-30T12:00:44.042351+00:00"
   },
   "ek406": {
    "hex": "8963e4",
@@ -104,8 +102,25 @@
   }
  },
  "other_a380_mel": [],
- "ground_at_mel": [],
- "a380_seen_worldwide": 55,
+ "ground_at_mel": [
+  {
+   "hex": "89655c",
+   "callsign": "UAE62P",
+   "reg": "A6-EVP",
+   "type": "A388",
+   "lat": -37.667604,
+   "lon": 144.846467,
+   "alt_ft": 0,
+   "gs_kt": 0,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 9.652,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 24
+  }
+ ],
+ "a380_seen_worldwide": 46,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
