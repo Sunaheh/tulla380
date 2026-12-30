@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-30T17:30:51.134951+00:00",
- "generated_at_mel": "2026-12-31 04:30:51 AEDT",
+ "generated_at": "2026-12-30T17:40:38.038320+00:00",
+ "generated_at_mel": "2026-12-31 04:40:38 AEDT",
  "flights": {
   "ek406": {
    "hex": "8963e4",
    "callsign": "UAE1CR",
    "reg": "A6-EOG",
    "type": "A388",
-   "lat": -29.101044,
-   "lon": 131.462402,
+   "lat": -30.01246,
+   "lon": 132.929022,
    "alt_ft": 41000,
-   "gs_kt": 568,
-   "track": 125.76,
+   "gs_kt": 566,
+   "track": 125.01,
    "on_ground": false,
-   "seen_pos_s": 9.893,
+   "seen_pos_s": 0.482,
    "source": "adsb.lol",
-   "distance_nm": 844.0,
+   "distance_nm": 750.3,
    "bearing_from_mel": 304,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-30T19:13:34.134951+00:00",
+   "eta_at": "2026-12-30T19:13:21.038320+00:00",
    "flight_id": "ek406",
    "scheduled_at": "2026-12-31T06:25:00+11:00",
-   "delay_min": -1,
+   "delay_min": -2,
    "stale": false,
-   "last_seen_at": "2026-12-30T17:30:41.241951+00:00"
+   "last_seen_at": "2026-12-30T17:40:37.556320+00:00"
   },
   "ek407": {
    "hex": "896195",
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 41,
+ "a380_seen_worldwide": 37,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
