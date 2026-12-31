@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-31T05:30:42.047700+00:00",
- "generated_at_mel": "2026-12-31 16:30:42 AEDT",
+ "generated_at": "2026-12-31T05:40:33.043709+00:00",
+ "generated_at_mel": "2026-12-31 16:40:33 AEDT",
  "flights": {
   "sq228": {
    "hex": "76cd7a",
    "callsign": "SIA228",
    "reg": "9V-SKZ",
    "type": "A388",
-   "lat": -37.657471,
-   "lon": 144.835744,
-   "alt_ft": 0,
-   "gs_kt": 68,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.201,
+   "lat": -37.295884,
+   "lon": 144.30124,
+   "alt_ft": 16150,
+   "gs_kt": 404,
+   "track": 314.5,
+   "on_ground": false,
+   "seen_pos_s": 0.134,
    "source": "adsb.lol",
-   "distance_nm": 1.0,
-   "bearing_from_mel": 339,
+   "distance_nm": 34.4,
+   "bearing_from_mel": 311,
    "route": {
     "origin": "MEL",
     "dest": "SIN"
@@ -24,7 +24,7 @@
    "flight_id": "sq228",
    "scheduled_at": "2026-12-31T16:20:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-31T05:30:41.846700+00:00"
+   "last_seen_at": "2026-12-31T05:40:32.909709+00:00"
   },
   "sq237": {
    "hex": "76cd7a",
@@ -57,15 +57,15 @@
    "callsign": "UAE67M",
    "reg": "A6-EVP",
    "type": "A388",
-   "lat": 10.959595,
-   "lon": 75.780519,
+   "lat": 11.72287,
+   "lon": 74.736344,
    "alt_ft": 40000,
-   "gs_kt": 499,
-   "track": 306.53,
+   "gs_kt": 490,
+   "track": 306.45,
    "on_ground": false,
-   "seen_pos_s": 9.707,
+   "seen_pos_s": 46.407,
    "source": "adsb.lol",
-   "distance_nm": 4845.7,
+   "distance_nm": 4922.1,
    "bearing_from_mel": 292,
    "route": {
     "origin": "MEL",
@@ -73,25 +73,8 @@
    }
   }
  ],
- "ground_at_mel": [
-  {
-   "hex": "76cd7a",
-   "callsign": "SIA228",
-   "reg": "9V-SKZ",
-   "type": "A388",
-   "lat": -37.657471,
-   "lon": 144.835744,
-   "alt_ft": 0,
-   "gs_kt": 68,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.201,
-   "source": "adsb.lol",
-   "distance_nm": 1.0,
-   "bearing_from_mel": 339
-  }
- ],
- "a380_seen_worldwide": 44,
+ "ground_at_mel": [],
+ "a380_seen_worldwide": 46,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
