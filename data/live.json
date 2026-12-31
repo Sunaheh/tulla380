@@ -1,32 +1,30 @@
 {
- "generated_at": "2026-12-31T01:10:37.512698+00:00",
- "generated_at_mel": "2026-12-31 12:10:37 AEDT",
+ "generated_at": "2026-12-31T01:20:36.091256+00:00",
+ "generated_at_mel": "2026-12-31 12:20:36 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd7a",
    "callsign": "SIA237",
    "reg": "9V-SKZ",
    "type": "A388",
-   "lat": -37.497116,
-   "lon": 144.805999,
-   "alt_ft": 3525,
-   "gs_kt": 170,
-   "track": 171.54,
-   "on_ground": false,
-   "seen_pos_s": 0.06,
-   "source": "adsb.lol",
-   "distance_nm": 10.7,
-   "bearing_from_mel": 350,
+   "lat": -37.666521,
+   "lon": 144.846168,
+   "alt_ft": 0,
+   "gs_kt": 7,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 0.166,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 19,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2026-12-31T01:06:40.624464+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2026-12-31T12:10:00+11:00",
-   "delay_min": 7,
-   "stale": true,
-   "last_seen_at": "2026-12-31T01:00:54.564464+00:00"
+   "stale": false,
+   "last_seen_at": "2026-12-31T01:20:35.925256+00:00"
   },
   "ek409": {
    "hex": "896195",
@@ -51,35 +49,28 @@
    "scheduled_at": "2026-12-31T06:15:00+11:00",
    "stale": true,
    "last_seen_at": "2026-12-30T21:40:36.793033+00:00"
-  },
-  "ek406": {
-   "hex": "8963e4",
-   "callsign": "UAE1CR",
-   "reg": "A6-EOG",
-   "type": "A388",
-   "lat": -37.669018,
-   "lon": 144.843282,
-   "alt_ft": 0,
-   "gs_kt": 4,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.023,
-   "source": "adsb.lol",
-   "distance_nm": 0.3,
-   "bearing_from_mel": 360,
-   "route": {
-    "origin": "DXB",
-    "dest": "MEL"
-   },
-   "flight_id": "ek406",
-   "scheduled_at": "2026-12-31T06:25:00+11:00",
-   "stale": true,
-   "last_seen_at": "2026-12-30T19:20:35.401014+00:00"
   }
  },
  "other_a380_mel": [],
- "ground_at_mel": [],
- "a380_seen_worldwide": 41,
+ "ground_at_mel": [
+  {
+   "hex": "76cd7a",
+   "callsign": "SIA237",
+   "reg": "9V-SKZ",
+   "type": "A388",
+   "lat": -37.666521,
+   "lon": 144.846168,
+   "alt_ft": 0,
+   "gs_kt": 7,
+   "track": null,
+   "on_ground": true,
+   "seen_pos_s": 0.166,
+   "source": "adsb.fi",
+   "distance_nm": 0.4,
+   "bearing_from_mel": 19
+  }
+ ],
+ "a380_seen_worldwide": 35,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
