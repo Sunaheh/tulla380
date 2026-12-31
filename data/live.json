@@ -1,47 +1,47 @@
 {
- "generated_at": "2026-12-31T20:00:53.504061+00:00",
- "generated_at_mel": "2027-01-01 07:00:53 AEDT",
+ "generated_at": "2026-12-31T20:10:37.100229+00:00",
+ "generated_at_mel": "2027-01-01 07:10:37 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd75",
    "callsign": "SIA237",
    "reg": "9V-SKU",
    "type": "A388",
-   "lat": -4.865873,
-   "lon": 106.819358,
+   "lat": -6.127853,
+   "lon": 107.282332,
    "alt_ft": 39000,
-   "gs_kt": 494,
-   "track": 158.16,
+   "gs_kt": 508,
+   "track": 157.53,
    "on_ground": false,
-   "seen_pos_s": 0.211,
+   "seen_pos_s": 0.466,
    "source": "adsb.lol",
-   "distance_nm": 2863.5,
-   "bearing_from_mel": 304,
+   "distance_nm": 2788.4,
+   "bearing_from_mel": 303,
    "route": {
     "origin": "SIN",
     "dest": "MEL"
    },
-   "eta_at": "2027-01-01T02:12:35.504061+00:00",
+   "eta_at": "2027-01-01T02:03:07.100229+00:00",
    "flight_id": "sq237",
    "scheduled_at": "2027-01-01T12:10:00+11:00",
-   "delay_min": 73,
+   "delay_min": 63,
    "stale": false,
-   "last_seen_at": "2026-12-31T20:00:53.293061+00:00"
+   "last_seen_at": "2026-12-31T20:10:36.634229+00:00"
   },
   "ek409": {
    "hex": "89655a",
    "callsign": "UAE67M",
    "reg": "A6-EVN",
    "type": "A388",
-   "lat": -36.85231,
-   "lon": 140.478964,
+   "lat": -36.52456,
+   "lon": 138.918963,
    "alt_ft": 34000,
-   "gs_kt": 482,
-   "track": 283.92,
+   "gs_kt": 481,
+   "track": 285.31,
    "on_ground": false,
-   "seen_pos_s": 0.042,
+   "seen_pos_s": 0.0,
    "source": "adsb.fi",
-   "distance_nm": 214.3,
+   "distance_nm": 291.9,
    "bearing_from_mel": 282,
    "route": {
     "origin": "MEL",
@@ -50,7 +50,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2027-01-01T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2026-12-31T20:00:53.462061+00:00"
+   "last_seen_at": "2026-12-31T20:10:37.100229+00:00"
   },
   "ek406": {
    "hex": "896472",
@@ -103,7 +103,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 40,
+ "a380_seen_worldwide": 36,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
