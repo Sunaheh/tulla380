@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T09:10:33.968219+00:00",
- "generated_at_mel": "2026-12-31 20:10:33 AEDT",
+ "generated_at": "2026-12-31T09:20:44.055635+00:00",
+ "generated_at_mel": "2026-12-31 20:20:44 AEDT",
  "flights": {
   "sq228": {
    "hex": "76cd7a",
@@ -34,19 +34,19 @@
    "callsign": "A6EOG",
    "reg": "A6-EOG",
    "type": "A388",
-   "lat": -37.668954,
-   "lon": 144.84369,
+   "lat": -37.668919,
+   "lon": 144.843705,
    "alt_ft": 0,
    "gs_kt": 0,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 0.339,
-   "source": "adsb.lol",
+   "seen_pos_s": 0.226,
+   "source": "adsb.fi",
    "distance_nm": 0.3,
    "bearing_from_mel": 4
   }
  ],
- "a380_seen_worldwide": 36,
+ "a380_seen_worldwide": 32,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
