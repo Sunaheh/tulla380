@@ -1,7 +1,57 @@
 {
- "generated_at": "2026-12-31T10:30:51.450687+00:00",
- "generated_at_mel": "2026-12-31 21:30:51 AEDT",
+ "generated_at": "2026-12-31T10:40:36.396197+00:00",
+ "generated_at_mel": "2026-12-31 21:40:36 AEDT",
  "flights": {
+  "sq228": {
+   "hex": "76cd7a",
+   "callsign": "SIA228",
+   "reg": "9V-SKZ",
+   "type": "A388",
+   "lat": -8.035309,
+   "lon": 114.322474,
+   "alt_ft": 38000,
+   "gs_kt": 504,
+   "track": 301.04,
+   "on_ground": false,
+   "seen_pos_s": 2.054,
+   "source": "adsb.lol",
+   "distance_nm": 2430.7,
+   "bearing_from_mel": 309,
+   "route": {
+    "origin": "MEL",
+    "dest": "SIN"
+   },
+   "flight_id": "sq228",
+   "scheduled_at": "2026-12-31T16:20:00+11:00",
+   "stale": false,
+   "last_seen_at": "2026-12-31T10:40:34.342197+00:00"
+  },
+  "ek408": {
+   "hex": "89655a",
+   "callsign": "UAE62P",
+   "reg": "A6-EVN",
+   "type": "A388",
+   "lat": -33.585577,
+   "lon": 134.018497,
+   "alt_ft": 41000,
+   "gs_kt": 520,
+   "track": 116.86,
+   "on_ground": false,
+   "seen_pos_s": 0.194,
+   "source": "adsb.lol",
+   "distance_nm": 582.0,
+   "bearing_from_mel": 292,
+   "route": {
+    "origin": "DXB",
+    "dest": "MEL"
+   },
+   "eta_at": "2026-12-31T12:00:26.396197+00:00",
+   "flight_id": "ek408",
+   "scheduled_at": "2026-12-31T23:20:00+11:00",
+   "delay_min": -10,
+   "stale": false,
+   "last_seen_at": "2026-12-31T10:40:36.202197+00:00"
+  },
   "ek406": {
    "hex": "896472",
    "callsign": "UAE1CR",
@@ -27,35 +77,11 @@
    "delay_min": 83,
    "stale": true,
    "last_seen_at": "2026-12-31T10:20:36.622502+00:00"
-  },
-  "sq228": {
-   "hex": "76cd7a",
-   "callsign": "SIA228",
-   "reg": "9V-SKZ",
-   "type": "A388",
-   "lat": -27.513071,
-   "lon": 133.153293,
-   "alt_ft": 36000,
-   "gs_kt": 458,
-   "track": 319.52,
-   "on_ground": false,
-   "seen_pos_s": 12.359,
-   "source": "adsb.lol",
-   "distance_nm": 848.2,
-   "bearing_from_mel": 313,
-   "route": {
-    "origin": "MEL",
-    "dest": "SIN"
-   },
-   "flight_id": "sq228",
-   "scheduled_at": "2026-12-31T16:20:00+11:00",
-   "stale": true,
-   "last_seen_at": "2026-12-31T07:20:23.748613+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 46,
+ "a380_seen_worldwide": 49,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
