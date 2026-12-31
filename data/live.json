@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-31T14:50:34.562405+00:00",
- "generated_at_mel": "2027-01-01 01:50:34 AEDT",
+ "generated_at": "2026-12-31T15:00:53.212299+00:00",
+ "generated_at_mel": "2027-01-01 02:00:53 AEDT",
  "flights": {
   "ek407": {
    "hex": "8963e4",
    "callsign": "UAE43P",
    "reg": "A6-EOG",
    "type": "A388",
-   "lat": -30.38269,
-   "lon": 120.215039,
+   "lat": -29.208389,
+   "lon": 117.456471,
    "alt_ft": 34000,
-   "gs_kt": 474,
-   "track": 291.26,
+   "gs_kt": 472,
+   "track": 298.57,
    "on_ground": false,
-   "seen_pos_s": 0.162,
+   "seen_pos_s": 0.005,
    "source": "adsb.fi",
-   "distance_nm": 1296.6,
+   "distance_nm": 1456.7,
    "bearing_from_mel": 282,
    "route": {
     "origin": "MEL",
@@ -23,8 +23,8 @@
    },
    "flight_id": "ek407",
    "scheduled_at": "2026-12-31T22:30:00+11:00",
-   "stale": true,
-   "last_seen_at": "2026-12-31T14:40:34.605680+00:00"
+   "stale": false,
+   "last_seen_at": "2026-12-31T15:00:53.207299+00:00"
   },
   "ek408": {
    "hex": "89655a",
