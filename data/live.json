@@ -1,48 +1,48 @@
 {
- "generated_at": "2027-01-01T11:50:44.896409+00:00",
- "generated_at_mel": "2027-01-01 22:50:44 AEDT",
+ "generated_at": "2027-01-01T12:00:53.283914+00:00",
+ "generated_at_mel": "2027-01-01 23:00:53 AEDT",
  "flights": {
   "ek408": {
    "hex": "896194",
    "callsign": "UAE62P",
    "reg": "A6-EEU",
    "type": "A388",
-   "lat": -35.608475,
-   "lon": 140.484467,
-   "alt_ft": 41000,
-   "gs_kt": 509,
-   "track": 113.75,
+   "lat": -36.140504,
+   "lon": 142.005362,
+   "alt_ft": 33625,
+   "gs_kt": 428,
+   "track": 112.85,
    "on_ground": false,
-   "seen_pos_s": 0.278,
+   "seen_pos_s": 0.05,
    "source": "adsb.fi",
-   "distance_nm": 243.8,
-   "bearing_from_mel": 299,
+   "distance_nm": 164.4,
+   "bearing_from_mel": 303,
    "route": {
     "origin": "DXB",
     "dest": "MEL"
    },
-   "eta_at": "2027-01-01T12:29:31.896409+00:00",
+   "eta_at": "2027-01-01T12:33:11.283914+00:00",
    "flight_id": "ek408",
    "scheduled_at": "2027-01-01T23:20:00+11:00",
-   "delay_min": 20,
+   "delay_min": 23,
    "stale": false,
-   "last_seen_at": "2027-01-01T11:50:44.618409+00:00"
+   "last_seen_at": "2027-01-01T12:00:53.233914+00:00"
   },
   "ek407": {
    "hex": "896472",
    "callsign": "UAE43P",
    "reg": "A6-EUH",
    "type": "A388",
-   "lat": -37.791246,
-   "lon": 144.660207,
-   "alt_ft": 6350,
-   "gs_kt": 271,
-   "track": 242.49,
+   "lat": -37.421036,
+   "lon": 143.434227,
+   "alt_ft": 22325,
+   "gs_kt": 432,
+   "track": 294.61,
    "on_ground": false,
-   "seen_pos_s": 0.146,
-   "source": "adsb.fi",
-   "distance_nm": 11.2,
-   "bearing_from_mel": 231,
+   "seen_pos_s": 0.212,
+   "source": "adsb.lol",
+   "distance_nm": 68.8,
+   "bearing_from_mel": 282,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -50,7 +50,7 @@
    "flight_id": "ek407",
    "scheduled_at": "2027-01-01T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2027-01-01T11:50:44.750409+00:00"
+   "last_seen_at": "2027-01-01T12:00:53.071914+00:00"
   },
   "ek406": {
    "hex": "8964b2",
@@ -105,10 +105,8 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 11,
- "errors": [
-  "adsb.lol: HTTP Error 429: Too Many Requests"
- ],
+ "a380_seen_worldwide": 50,
+ "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
