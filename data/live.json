@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T16:01:07.502018+00:00",
- "generated_at_mel": "2027-01-02 03:01:07 AEDT",
+ "generated_at": "2027-01-01T16:10:47.048340+00:00",
+ "generated_at_mel": "2027-01-02 03:10:47 AEDT",
  "flights": {
   "ek407": {
    "hex": "896472",
@@ -79,10 +79,8 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 3,
- "errors": [
-  "adsb.lol: HTTP Error 429: Too Many Requests"
- ],
+ "a380_seen_worldwide": 45,
+ "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
   "adsb.fi",
