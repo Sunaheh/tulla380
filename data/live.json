@@ -1,22 +1,22 @@
 {
- "generated_at": "2027-01-01T12:40:30.604366+00:00",
- "generated_at_mel": "2027-01-01 23:40:30 AEDT",
+ "generated_at": "2027-01-01T12:50:32.673609+00:00",
+ "generated_at_mel": "2027-01-01 23:50:32 AEDT",
  "flights": {
   "ek407": {
    "hex": "896472",
    "callsign": "UAE43P",
    "reg": "A6-EUH",
    "type": "A388",
-   "lat": -35.66609,
-   "lon": 137.338101,
+   "lat": -35.298514,
+   "lon": 135.801301,
    "alt_ft": 32000,
-   "gs_kt": 475,
-   "track": 285.88,
+   "gs_kt": 470,
+   "track": 286.7,
    "on_ground": false,
-   "seen_pos_s": 0.034,
-   "source": "adsb.fi",
-   "distance_nm": 380.9,
-   "bearing_from_mel": 286,
+   "seen_pos_s": 0.206,
+   "source": "adsb.lol",
+   "distance_nm": 458.9,
+   "bearing_from_mel": 285,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,7 +24,7 @@
    "flight_id": "ek407",
    "scheduled_at": "2027-01-01T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2027-01-01T12:40:30.570366+00:00"
+   "last_seen_at": "2027-01-01T12:50:32.467609+00:00"
   },
   "ek408": {
    "hex": "896194",
@@ -47,7 +47,7 @@
    },
    "flight_id": "ek408",
    "scheduled_at": "2027-01-01T23:20:00+11:00",
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2027-01-01T12:40:29.331366+00:00"
   },
   "ek406": {
@@ -101,26 +101,30 @@
    "last_seen_at": "2027-01-01T07:30:30.902148+00:00"
   }
  },
- "other_a380_mel": [],
- "ground_at_mel": [
+ "other_a380_mel": [
   {
-   "hex": "896194",
-   "callsign": "UAE62P",
-   "reg": "A6-EEU",
+   "hex": "76cd75",
+   "callsign": "SIA228",
+   "reg": "9V-SKU",
    "type": "A388",
-   "lat": -37.643532,
-   "lon": 144.789768,
-   "alt_ft": 0,
-   "gs_kt": 2,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 1.273,
-   "source": "adsb.fi",
-   "distance_nm": 3.1,
-   "bearing_from_mel": 305
+   "lat": 1.096305,
+   "lon": 104.100905,
+   "alt_ft": 7725,
+   "gs_kt": 211,
+   "track": 254.58,
+   "on_ground": false,
+   "seen_pos_s": 0.242,
+   "source": "adsb.lol",
+   "distance_nm": 3241.8,
+   "bearing_from_mel": 306,
+   "route": {
+    "origin": "MEL",
+    "dest": "SIN"
+   }
   }
  ],
- "a380_seen_worldwide": 32,
+ "ground_at_mel": [],
+ "a380_seen_worldwide": 33,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
