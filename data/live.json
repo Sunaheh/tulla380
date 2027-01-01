@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T17:50:31.476817+00:00",
- "generated_at_mel": "2027-01-02 04:50:31 AEDT",
+ "generated_at": "2027-01-01T18:00:48.228783+00:00",
+ "generated_at_mel": "2027-01-02 05:00:48 AEDT",
  "flights": {
   "ek406": {
    "hex": "8964b2",
@@ -25,7 +25,7 @@
    "flight_id": "ek406",
    "scheduled_at": "2027-01-02T06:25:00+11:00",
    "delay_min": 24,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2027-01-01T17:49:49.620817+00:00"
   },
   "ek407": {
@@ -79,7 +79,7 @@
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 36,
+ "a380_seen_worldwide": 39,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
