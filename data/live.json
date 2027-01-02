@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T18:30:39.551682+00:00",
- "generated_at_mel": "2027-01-03 05:30:39 AEDT",
+ "generated_at": "2027-01-02T18:40:29.748552+00:00",
+ "generated_at_mel": "2027-01-03 05:40:29 AEDT",
  "flights": {
   "sq237": {
    "hex": "76cd6d",
@@ -25,7 +25,7 @@
    "flight_id": "sq237",
    "scheduled_at": "2027-01-03T12:10:00+11:00",
    "delay_min": 45,
-   "stale": false,
+   "stale": true,
    "last_seen_at": "2027-01-02T18:30:21.165682+00:00"
   },
   "ek407": {
@@ -51,35 +51,11 @@
    "scheduled_at": "2027-01-02T22:30:00+11:00",
    "stale": true,
    "last_seen_at": "2027-01-02T14:40:29.075447+00:00"
-  },
-  "ek408": {
-   "hex": "896187",
-   "callsign": "UAE62P",
-   "reg": "A6-EEH",
-   "type": "A388",
-   "lat": -37.670734,
-   "lon": 144.842508,
-   "alt_ft": 0,
-   "gs_kt": 16,
-   "track": null,
-   "on_ground": true,
-   "seen_pos_s": 0.093,
-   "source": "adsb.lol",
-   "distance_nm": 0.2,
-   "bearing_from_mel": 346,
-   "route": {
-    "origin": "DXB",
-    "dest": "MEL"
-   },
-   "flight_id": "ek408",
-   "scheduled_at": "2027-01-02T23:20:00+11:00",
-   "stale": true,
-   "last_seen_at": "2027-01-02T12:30:40.921971+00:00"
   }
  },
  "other_a380_mel": [],
  "ground_at_mel": [],
- "a380_seen_worldwide": 36,
+ "a380_seen_worldwide": 34,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
