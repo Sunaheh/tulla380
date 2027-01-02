@@ -1,22 +1,22 @@
 {
- "generated_at": "2027-01-02T12:40:31.917985+00:00",
- "generated_at_mel": "2027-01-02 23:40:31 AEDT",
+ "generated_at": "2027-01-02T12:50:30.436961+00:00",
+ "generated_at_mel": "2027-01-02 23:50:30 AEDT",
  "flights": {
   "ek407": {
    "hex": "8964b2",
    "callsign": "UAE43P",
    "reg": "A6-EVD",
    "type": "A388",
-   "lat": -36.79184,
-   "lon": 140.346909,
+   "lat": -36.351525,
+   "lon": 138.799575,
    "alt_ft": 32000,
-   "gs_kt": 479,
-   "track": 280.7,
+   "gs_kt": 484,
+   "track": 295.88,
    "on_ground": false,
-   "seen_pos_s": 0.279,
+   "seen_pos_s": 0.208,
    "source": "adsb.lol",
-   "distance_nm": 221.3,
-   "bearing_from_mel": 282,
+   "distance_nm": 300.4,
+   "bearing_from_mel": 283,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,7 +24,7 @@
    "flight_id": "ek407",
    "scheduled_at": "2027-01-02T22:30:00+11:00",
    "stale": false,
-   "last_seen_at": "2027-01-02T12:40:31.638985+00:00"
+   "last_seen_at": "2027-01-02T12:50:30.228961+00:00"
   },
   "ek408": {
    "hex": "896187",
@@ -75,9 +75,30 @@
    "last_seen_at": "2027-01-02T11:50:30.161831+00:00"
   }
  },
- "other_a380_mel": [],
+ "other_a380_mel": [
+  {
+   "hex": "76cd76",
+   "callsign": "SIA228",
+   "reg": "9V-SKV",
+   "type": "A388",
+   "lat": 0.697495,
+   "lon": 103.735517,
+   "alt_ft": 10100,
+   "gs_kt": 262,
+   "track": 315.31,
+   "on_ground": false,
+   "seen_pos_s": 0.078,
+   "source": "adsb.lol",
+   "distance_nm": 3237.5,
+   "bearing_from_mel": 306,
+   "route": {
+    "origin": "MEL",
+    "dest": "SIN"
+   }
+  }
+ ],
  "ground_at_mel": [],
- "a380_seen_worldwide": 34,
+ "a380_seen_worldwide": 44,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
