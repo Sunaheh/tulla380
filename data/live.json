@@ -1,22 +1,22 @@
 {
- "generated_at": "2027-01-02T19:30:59.801279+00:00",
- "generated_at_mel": "2027-01-03 06:30:59 AEDT",
+ "generated_at": "2027-01-02T19:40:30.144133+00:00",
+ "generated_at_mel": "2027-01-03 06:40:30 AEDT",
  "flights": {
   "ek409": {
    "hex": "896187",
    "callsign": "UAE67M",
    "reg": "A6-EEH",
    "type": "A388",
-   "lat": -37.666521,
-   "lon": 144.84169,
+   "lat": -37.658592,
+   "lon": 144.835963,
    "alt_ft": 0,
-   "gs_kt": 6,
+   "gs_kt": 81,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 0.102,
-   "source": "adsb.fi",
-   "distance_nm": 0.4,
-   "bearing_from_mel": 349,
+   "seen_pos_s": 0.517,
+   "source": "adsb.lol",
+   "distance_nm": 0.9,
+   "bearing_from_mel": 338,
    "route": {
     "origin": "MEL",
     "dest": "DXB"
@@ -24,7 +24,7 @@
    "flight_id": "ek409",
    "scheduled_at": "2027-01-03T06:15:00+11:00",
    "stale": false,
-   "last_seen_at": "2027-01-02T19:30:59.699279+00:00"
+   "last_seen_at": "2027-01-02T19:40:29.627133+00:00"
   },
   "sq237": {
    "hex": "76cd6d",
@@ -84,19 +84,19 @@
    "callsign": "UAE67M",
    "reg": "A6-EEH",
    "type": "A388",
-   "lat": -37.666521,
-   "lon": 144.84169,
+   "lat": -37.658592,
+   "lon": 144.835963,
    "alt_ft": 0,
-   "gs_kt": 6,
+   "gs_kt": 81,
    "track": null,
    "on_ground": true,
-   "seen_pos_s": 0.102,
-   "source": "adsb.fi",
-   "distance_nm": 0.4,
-   "bearing_from_mel": 349
+   "seen_pos_s": 0.517,
+   "source": "adsb.lol",
+   "distance_nm": 0.9,
+   "bearing_from_mel": 338
   }
  ],
- "a380_seen_worldwide": 32,
+ "a380_seen_worldwide": 33,
  "errors": [],
  "sources": [
   "adsb.lol (ODbL)",
